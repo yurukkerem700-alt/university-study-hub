@@ -1075,12 +1075,12 @@ function initNotoraMotion(){
   document.body.classList.add("motion-ready");
 
   const revealTargets = [
-    ...$(".page-view.active > .panel"),
-    ...$(".page-view.active > .two-col > .panel"),
-    ...$(".quick-card"),
-    ...$(".roadmap-card"),
-    ...$(".catalog-card"),
-    ...$(".catalog-level-overview-card"),
+    ...$$(".page-view.active > .panel"),
+    ...$$(".page-view.active > .two-col > .panel"),
+    ...$$(".quick-card"),
+    ...$$(".roadmap-card"),
+    ...$$(".catalog-card"),
+    ...$$(".catalog-level-overview-card"),
   ];
 
   revealTargets.forEach((element, index)=>{
@@ -1096,7 +1096,7 @@ function initNotoraMotion(){
   }
   revealTargets.forEach((element)=>initNotoraMotion.revealObserver.observe(element));
 
-  const tiltTargets = $(".quick-card,.result-card,.catalog-card,.roadmap-card,.tool-card,.level-card");
+  const tiltTargets = $$(".quick-card,.result-card,.catalog-card,.roadmap-card,.tool-card,.level-card");
   tiltTargets.forEach((element)=>{
     if(element.dataset.motionBound) return;
     element.dataset.motionBound="1";
@@ -1118,7 +1118,7 @@ function initNotoraMotion(){
     });
   });
 
-  $(".primary-btn,.secondary-btn,.ghost-btn,.catalog-tab,.year-tab,.tab").forEach((button)=>{
+  $$(".primary-btn,.secondary-btn,.ghost-btn,.catalog-tab,.year-tab,.tab").forEach((button)=>{
     if(button.dataset.rippleBound) return;
     button.dataset.rippleBound="1";
     button.addEventListener("click",(event)=>{
@@ -1134,7 +1134,7 @@ function initNotoraMotion(){
   });
 
   if(!initNotoraMotion.counterObserver){
-    const counterTargets=$("#statResources,#statNotes,#statEvents,#heroUniversityCount,#catalogUniversityCount,#catalogProgramCount,#catalogOfferCount,#todayMinutes,#todayTasks,#todayStreak,#gpaResult");
+    const counterTargets=$$("#statResources,#statNotes,#statEvents,#heroUniversityCount,#catalogUniversityCount,#catalogProgramCount,#catalogOfferCount,#todayMinutes,#todayTasks,#todayStreak,#gpaResult");
     const animateValue=(element)=>{
       if(!element || element.dataset.counterBusy==="1") return;
       const raw=element.textContent.trim();
@@ -1257,7 +1257,7 @@ function applySharedView() {
 
   if (tab && allowedTabs.has(tab)) {
     state.tab = tab;
-    $(".tab").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+    $$(".tab").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
   }
 }
 
