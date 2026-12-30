@@ -615,7 +615,19 @@
     renderAll();
   }
 
-  window.StudyRoom = { open };
+  // Ders haritasındaki hazır notu yeni bir deftere kopyalar.
+  async function add(title, course, body) {
+    window.location.hash = "#/defter";
+    await open();
+    const row = await insertRow(TABLES.nb, { title, course, body });
+    if (!row) return;
+    S.activeId = row.id;
+    S.view = "read";
+    renderAll();
+    showToast("Not defterine eklendi.");
+  }
+
+  window.StudyRoom = { open, add };
   // Sayfa doğrudan #/defter adresiyle açılırsa app.js bu dosyadan önce çalıştığı için burada başlatılır.
   if (location.hash.startsWith("#/defter")) open();
 })();

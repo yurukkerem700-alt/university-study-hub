@@ -1,0 +1,812 @@
+{
+ "73": {
+  "ozet": "Rekabet analizi, bir işletmenin içinde bulunduğu sektörün ne kadar kârlı olabileceğini ve rakiplerine karşı nasıl üstünlük kuracağını inceler. İş modeli ise şirketin kime, hangi değeri, nasıl sunup para kazandığını açıklar.",
+  "maddeler": [
+   "Porter'ın Beş Gücü: mevcut rakipler arası rekabet, yeni girenlerin tehdidi, ikame ürün tehdidi, alıcıların pazarlık gücü, tedarikçilerin pazarlık gücü.",
+   "Temel rekabet stratejileri: maliyet liderliği, farklılaştırma ve odaklanma (dar bir pazar bölümünde maliyet veya farklılaşma).",
+   "VRIO testi: bir kaynak değerli, nadir, taklidi zor ve örgüt tarafından kullanılabiliyorsa sürdürülebilir üstünlük sağlayabilir.",
+   "İş Modeli Kanvası 9 bloktan oluşur: müşteri segmentleri, değer önerisi, kanallar, müşteri ilişkileri, gelir akışları, temel kaynaklar, temel faaliyetler, temel ortaklar, maliyet yapısı.",
+   "Birim ekonomisi: katkı payı = satış fiyatı − birim değişken maliyet; başabaş adedi = sabit maliyet / katkı payı.",
+   "Analiz sırası: sektörü incele, kendi güçlü ve zayıf yanlarını belirle, stratejik konum seç, iş modelini buna göre kur ve ölç."
+  ],
+  "ornek": "Aylık abonelikli bir kahve kutusu girişimi: fiyat 400 TL, birim değişken maliyet 250 TL, aylık sabit gider 60.000 TL. Katkı payı 150 TL, başabaş noktası 60.000 / 150 = 400 abonedir. Büyük marketler benzer ürün satabildiği için ikame tehdidi yüksektir; girişim taze kavrum ve kişiye özel seçimle farklılaşmayı hedefler.",
+  "sorular": [
+   {
+    "s": "Beş Güç modelindeki güçler nelerdir?",
+    "c": "Mevcut rekabet, yeni giriş tehdidi, ikame tehdidi, alıcı gücü ve tedarikçi gücü."
+   },
+   {
+    "s": "Fiyat 100 TL, değişken maliyet 60 TL, sabit gider 20.000 TL ise başabaş adedi kaçtır?",
+    "c": "500 adet (20.000 / 40)."
+   },
+   {
+    "s": "VRIO'da bir kaynak değerli ama nadir değilse ne beklenir?",
+    "c": "Üstünlük değil, rekabette eşitlik (parite)."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir şirket için Beş Güç analizi ve iş modeli kanvası hazırlayıp başabaş noktasını hesaplayarak bir strateji önerisini gerekçelendirebilirsin."
+ },
+ "26": {
+  "ozet": "Bitirme projesinin bu aşaması, bir yönetim sorusunu veriyle yanıtlayıp sonucu karar vericilere anlaşılır biçimde sunmayı kapsar. İyi bir analiz, net anlatılmazsa karara dönüşmez.",
+  "maddeler": [
+   "Araştırma sorusu dar, ölçülebilir ve karar ile ilişkili olmalıdır; örneğin hangi müşteri grubunda kayıp neden artıyor.",
+   "Veri türleri: birincil veri (anket, görüşme, deney) ve ikincil veri (şirket kayıtları, resmî istatistikler, raporlar).",
+   "Veriyi analizden önce temizle: eksik değerleri, yinelenen kayıtları ve aykırı değerleri kontrol et, yaptığın işlemi not et.",
+   "Piramit ilkesi: önce ana öneriyi söyle, sonra onu destekleyen 2-4 gerekçeyi, en sonda ayrıntılı kanıtı ver.",
+   "Grafik seçimi: karşılaştırma için çubuk, zaman eğilimi için çizgi, iki sayısal değişkenin ilişkisi için saçılım grafiği.",
+   "Her öneride maliyet, beklenen fayda, risk, sorumlu kişi ve zaman planı yer almalıdır."
+  ],
+  "ornek": "Bir e-ticaret şirketinde aylık 10.000 müşterinin 600'ü ayrılıyor, yani kayıp oranı %6. Görüşmeler ve sipariş verileri geç teslimatı öne çıkarıyor. Sunumun ilk cümlesi: İkinci bir kargo firmasıyla pilot uygulama başlatılmalı; hedef 3 ayda kayıp oranını %6'dan %5'e indirmek.",
+  "sorular": [
+   {
+    "s": "Birincil ve ikincil veri farkı nedir?",
+    "c": "Birincil veriyi araştırmacı kendisi toplar; ikincil veri başka amaçla önceden toplanmıştır."
+   },
+   {
+    "s": "Yönetici sunumuna neyle başlanmalıdır?",
+    "c": "Ana öneri veya sonuçla."
+   },
+   {
+    "s": "2.000 müşterinin 90'ı ayrılırsa kayıp oranı kaçtır?",
+    "c": "%4,5."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir işletme sorusunu veriyle analiz edip öneri, kanıt ve uygulama planı içeren 10 dakikalık bir yönetici sunumu yapabilirsin."
+ },
+ "23": {
+  "ozet": "Kinematik, cisimlerin hareketini kuvvetleri düşünmeden konum, hız ve ivme ile tanımlar. Birimler ve vektörler ise fiziksel büyüklükleri doğru yazıp toplamanın temelidir.",
+  "maddeler": [
+   "SI temel birimleri arasında uzunluk için metre (m), kütle için kilogram (kg), zaman için saniye (s) vardır; denklemin iki tarafının boyutu aynı olmalıdır.",
+   "Skaler büyüklüğün yalnız büyüklüğü (kütle, sürat), vektörün büyüklüğü ve yönü vardır (yer değiştirme, hız, ivme).",
+   "Vektör bileşenleri: Ax = A cosθ, Ay = A sinθ; büyüklük A = √(Ax² + Ay²) (θ, x ekseninden ölçülür).",
+   "Sabit ivmeli hareket: v = v0 + at; x = x0 + v0t + ½at²; v² = v0² + 2a(x − x0).",
+   "Eğik atışta (hava direnci yok) yatay hız sabittir, düşey ivme aşağı yönde g ≈ 9,8 m/s² olur.",
+   "Problem çözme: şekil çiz, eksen ve işaret yönü seç, bilinen ve istenenleri yaz, denklemi seç, birimi kontrol et."
+  ],
+  "ornek": "20 m/s hızla giden bir araba 5 m/s² büyüklüğünde yavaşlıyor. Durma süresi t = 20 / 5 = 4 s, durma mesafesi v² = v0² + 2aΔx eşitliğinden 0 = 400 − 10Δx, yani Δx = 40 m olur.",
+  "sorular": [
+   {
+    "s": "72 km/h kaç m/s eder?",
+    "c": "20 m/s (72 / 3,6)."
+   },
+   {
+    "s": "Bileşenleri 3 ve 4 birim olan vektörün büyüklüğü nedir?",
+    "c": "5 birim."
+   },
+   {
+    "s": "Eğik atışın en üst noktasında ivme sıfır mıdır?",
+    "c": "Hayır, aşağı yönde g'dir; yalnız düşey hız sıfırdır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince sabit ivmeli ve eğik atış problemlerini vektör bileşenleri ve doğru birimlerle çözebilirsin."
+ },
+ "77": {
+  "ozet": "Limit, bir fonksiyonun bir noktaya yaklaşırken hangi değere gittiğini; türev ise o noktadaki anlık değişim hızını gösterir. Hız, eğim ve optimizasyon hesaplarının temelidir.",
+  "maddeler": [
+   "x → a için limit, ancak sağdan ve soldan limitler eşitse vardır.",
+   "f, x = a noktasında sürekliyse: f(a) tanımlıdır, limit vardır ve limit f(a)'ya eşittir.",
+   "Türev tanımı: f'(x) = lim (h → 0) [f(x + h) − f(x)] / h.",
+   "Temel kurallar: (xⁿ)' = n·xⁿ⁻¹; (fg)' = f'g + fg'; (f/g)' = (f'g − fg') / g²; zincir kuralı (f(g(x)))' = f'(g(x))·g'(x).",
+   "Türevlenebilen fonksiyon süreklidir ama tersi her zaman doğru değildir; |x| fonksiyonu 0'da süreklidir, türevi yoktur.",
+   "f'(x) > 0 ise fonksiyon artar, f'(x) < 0 ise azalır; kritik noktalarda f'(x) = 0 veya türev tanımsızdır."
+  ],
+  "ornek": "lim (x → 2) (x² − 4) / (x − 2) için pay çarpanlara ayrılır: (x − 2)(x + 2) / (x − 2) = x + 2, limit 4'tür. f(x) = x² için f'(x) = 2x olduğundan x = 3'teki teğetin eğimi 6'dır.",
+  "sorular": [
+   {
+    "s": "f(x) = 5x³ fonksiyonunun türevi nedir?",
+    "c": "15x²."
+   },
+   {
+    "s": "sin(3x) fonksiyonunun türevi nedir?",
+    "c": "3cos(3x)."
+   },
+   {
+    "s": "lim (x → 0) sin x / x kaçtır (x radyan)?",
+    "c": "1."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince limitleri hesaplayabilir, sürekliliği kontrol edebilir ve temel kurallarla türev alıp teğet eğimini bulabilirsin."
+ },
+ "5": {
+  "ozet": "Bu konu elektrik yüklerinin, devrelerdeki akımın ve manyetik alanların davranışını inceler. Motorlardan telefon şarj aletlerine kadar elektrikli sistemlerin temelidir.",
+  "maddeler": [
+   "Coulomb yasası: F = k·|q1·q2| / r², k ≈ 9 × 10⁹ N·m²/C²; aynı işaretli yükler iter, zıt yükler çeker.",
+   "Ohm yasası: V = I·R; elektriksel güç P = V·I = I²R = V²/R.",
+   "Seri dirençler: Reş = R1 + R2; paralel dirençler: 1/Reş = 1/R1 + 1/R2.",
+   "Kirchhoff yasaları: bir düğüme giren akımların toplamı çıkanlara eşittir; kapalı bir ilmekte gerilimlerin cebirsel toplamı sıfırdır.",
+   "Manyetik kuvvet: hareketli yüke F = qvB sinθ, akım taşıyan düz tele F = BIL sinθ.",
+   "Faraday yasası: indüklenen emk, manyetik akının değişim hızıyla orantılıdır (ε = −N·ΔΦ/Δt); eksi işareti Lenz yasasını gösterir."
+  ],
+  "ornek": "12 V'luk bir kaynağa 6 Ω ve 3 Ω dirençler paralel bağlanıyor. Reş = (6 × 3) / (6 + 3) = 2 Ω, toplam akım 12 / 2 = 6 A olur. Kollardaki akımlar 2 A ve 4 A, toplam güç 12 × 6 = 72 W'tır.",
+  "sorular": [
+   {
+    "s": "4 Ω ve 8 Ω seri bağlanırsa eşdeğer direnç nedir?",
+    "c": "12 Ω."
+   },
+   {
+    "s": "220 V'ta 5 A çeken cihazın gücü nedir (omik yük)?",
+    "c": "1100 W."
+   },
+   {
+    "s": "Manyetik alana paralel hareket eden yüke manyetik kuvvet etkir mi?",
+    "c": "Hayır, sinθ = 0 olduğu için kuvvet sıfırdır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince seri-paralel devrelerde akım, gerilim ve gücü hesaplayıp temel manyetik kuvvet ve indüksiyon problemlerini çözebilirsin."
+ },
+ "43": {
+  "ozet": "İntegral, küçük parçaları toplayarak alan, hacim, iş gibi büyüklükleri bulmayı sağlar ve türevin ters işlemidir. Mühendislikte birikimli değişimi hesaplamak için kullanılır.",
+  "maddeler": [
+   "Kuvvet kuralı: ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C (n ≠ −1); ∫(1/x) dx = ln|x| + C.",
+   "Kalkülüsün temel teoremi: F' = f ve f sürekli ise ∫(a'dan b'ye) f(x) dx = F(b) − F(a).",
+   "Değişken değiştirme zincir kuralının tersidir; iç fonksiyon u seçilir ve du yazılır.",
+   "Kısmi integrasyon: ∫u dv = uv − ∫v du.",
+   "İki eğri arasındaki alan ∫(üst − alt) dx; x ekseni etrafında dönen bölgenin hacmi (disk yöntemi) V = π∫[f(x)]² dx.",
+   "Değişken kuvvetin yaptığı iş W = ∫F(x) dx ile bulunur."
+  ],
+  "ornek": "y = x ve y = x² eğrileri x = 0 ve x = 1'de kesişir. Aradaki alan ∫(0'dan 1'e) (x − x²) dx = 1/2 − 1/3 = 1/6 birimkaredir.",
+  "sorular": [
+   {
+    "s": "∫3x² dx nedir?",
+    "c": "x³ + C."
+   },
+   {
+    "s": "∫(0'dan 2'ye) x dx kaçtır?",
+    "c": "2."
+   },
+   {
+    "s": "∫x·eˣ dx hangi yöntemle çözülür ve sonucu nedir?",
+    "c": "Kısmi integrasyonla; xeˣ − eˣ + C."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince uygun integral tekniğini seçip eğriler arası alan, dönel cisim hacmi ve iş hesaplarını yapabilirsin."
+ },
+ "38": {
+  "ozet": "Diferansiyel denklem, bilinmeyen bir fonksiyonla onun türevleri arasındaki ilişkidir. Soğuma, nüfus artışı, elektrik devresi ve titreşim gibi zamanla değişen sistemleri modellemeye yarar.",
+  "maddeler": [
+   "Mertebe, denklemdeki en yüksek türevin derecesidir; başlangıç koşulları genel çözümdeki sabitleri belirler.",
+   "Ayrılabilir denklem: dy/dx = g(x)h(y) ise dy/h(y) = g(x)dx biçiminde integral alınır.",
+   "Birinci mertebe doğrusal: y' + p(x)y = q(x); integrasyon çarpanı μ = e^(∫p dx) ve (μy)' = μq.",
+   "Sabit katsayılı homojen ikinci mertebe ay'' + by' + cy = 0 için karakteristik denklem ar² + br + c = 0 çözülür.",
+   "Kökler gerçek ve farklı: y = C1e^(r1x) + C2e^(r2x); çift kök: y = (C1 + C2x)e^(rx); kompleks α ± iβ: y = e^(αx)(C1cos βx + C2sin βx).",
+   "Homojen olmayan denklemde genel çözüm, homojen çözüm ile bir özel çözümün toplamıdır."
+  ],
+  "ornek": "20 °C'lik odada 90 °C'lik bir içecek soğuyor: dT/dt = −k(T − 20). Çözüm T(t) = 20 + 70e^(−kt). k = 0,1 1/dk ise 10 dakika sonra T = 20 + 70e^(−1) ≈ 45,8 °C olur.",
+  "sorular": [
+   {
+    "s": "y' = 2y denkleminin genel çözümü nedir?",
+    "c": "y = Ce^(2x)."
+   },
+   {
+    "s": "y'' − 5y' + 6y = 0 için kökler ve çözüm nedir?",
+    "c": "r = 2 ve 3; y = C1e^(2x) + C2e^(3x)."
+   },
+   {
+    "s": "y'' + 4y = 0 denkleminin çözümü nedir?",
+    "c": "y = C1cos 2x + C2sin 2x."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince basit bir fiziksel sistemi birinci veya ikinci mertebe denklemle modelleyip başlangıç koşullarıyla çözebilirsin."
+ },
+ "40": {
+  "ozet": "Lineer cebir, vektörler ve matrislerle doğrusal ilişkileri inceler. Denklem sistemleri, bilgisayar grafikleri, veri analizi ve titreşim problemlerinde temel araçtır.",
+  "maddeler": [
+   "Matris çarpımı AB ancak A'nın sütun sayısı B'nin satır sayısına eşitse tanımlıdır; genel olarak AB ≠ BA.",
+   "Ax = b sistemi Gauss eliminasyonu ile çözülür; tek çözüm, sonsuz çözüm veya çözümsüzlük olabilir.",
+   "2×2 [a b; c d] matrisinin determinantı ad − bc'dir; kare matris ancak det ≠ 0 ise terslenebilir.",
+   "Vektörlerden hiçbiri diğerlerinin doğrusal birleşimi değilse küme doğrusal bağımsızdır; rank bağımsız sütun sayısıdır.",
+   "Özdeğer ve özvektör: Av = λv (v ≠ 0); özdeğerler det(A − λI) = 0 denkleminden bulunur.",
+   "Özdeğerlerin toplamı matrisin izine, çarpımı determinantına eşittir."
+  ],
+  "ornek": "A = [2 1; 1 2] için det(A − λI) = (2 − λ)² − 1 = 0, buradan λ = 1 ve λ = 3 bulunur. λ = 3 için özvektör (1, 1), λ = 1 için (1, −1) olur.",
+  "sorular": [
+   {
+    "s": "[1 2; 3 4] matrisinin determinantı kaçtır?",
+    "c": "−2."
+   },
+   {
+    "s": "x + y = 5, x − y = 1 sisteminin çözümü nedir?",
+    "c": "x = 3, y = 2."
+   },
+   {
+    "s": "Determinantı sıfır olan matrisin bir özdeğeri hakkında ne söylenir?",
+    "c": "En az bir özdeğeri sıfırdır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince doğrusal denklem sistemlerini eliminasyonla çözüp 2×2 ve basit 3×3 matrislerin özdeğerlerini bulabilirsin."
+ },
+ "49": {
+  "ozet": "Olasılık belirsiz olayları modeller, istatistik ise örneklem verisinden tüm kütle hakkında sonuç çıkarır. Kalite kontrol, güvenilirlik ve deney analizinde kullanılır.",
+  "maddeler": [
+   "Binom dağılımı: n bağımsız denemede k başarı olasılığı C(n,k)·p^k·(1 − p)^(n−k); ortalama np, varyans np(1 − p).",
+   "Normal dağılımda verilerin yaklaşık %68'i μ ± σ, %95'i μ ± 2σ, %99,7'si μ ± 3σ aralığındadır; z = (x − μ)/σ.",
+   "Örneklem ortalaması kütle ortalamasının tahminidir; standart hatası σ/√n'dir.",
+   "Merkezi limit teoremi: n yeterince büyükse, varyansı sonlu kütlelerde örneklem ortalaması yaklaşık normal dağılır.",
+   "σ biliniyorsa ortalama için %95 güven aralığı: x̄ ± 1,96·σ/√n.",
+   "Hipotez testi: H0 ve H1 kur, anlamlılık düzeyi α seç, test istatistiği ve p-değeri hesapla; p < α ise H0 reddedilir. I. tür hata doğru H0'ı reddetmektir."
+  ],
+  "ornek": "Dolum makinesi için σ = 4 g, n = 64 paket, ortalama 498 g ölçülüyor ve hedef 500 g. z = (498 − 500) / (4/8) = −4. |z| > 1,96 olduğundan %5 düzeyinde ortalamanın 500 g olduğu hipotezi reddedilir.",
+  "sorular": [
+   {
+    "s": "10 adil yazı-tura atışında beklenen tura sayısı nedir?",
+    "c": "5."
+   },
+   {
+    "s": "σ = 10, n = 100 ise standart hata kaçtır?",
+    "c": "1."
+   },
+   {
+    "s": "p = 0,03 ve α = 0,05 ise karar ne olur?",
+    "c": "H0 reddedilir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince uygun dağılımı seçip güven aralığı kurabilir ve bir ortalama için hipotez testini yorumlayabilirsin."
+ },
+ "60": {
+  "ozet": "Malzeme bilimi, bir malzemenin atomik yapısı ve fazları ile dayanım, süneklik gibi özellikleri arasındaki ilişkiyi inceler. Doğru parça için doğru malzemeyi seçmeyi sağlar.",
+  "maddeler": [
+   "Metallerde yaygın yapılar: hacim merkezli kübik (oda sıcaklığında demir), yüzey merkezli kübik (alüminyum, bakır) ve sıkı paket hekzagonal (magnezyum, çinko).",
+   "Faz diyagramı sıcaklık ve bileşime göre hangi fazların bulunduğunu gösterir; iki fazlı bölgede miktarlar kaldıraç kuralıyla bulunur.",
+   "Gerilme σ = F/A, birim uzama ε = ΔL/L0; elastik bölgede Hooke yasası σ = E·ε geçerlidir.",
+   "Akma dayanımı kalıcı şekil değiştirmenin başladığı, çekme dayanımı mühendislik gerilmesinin en yüksek olduğu değerdir.",
+   "Tane küçültme, alaşımlama, soğuk şekil değiştirme ve çökelti sertleştirmesi dislokasyon hareketini zorlaştırarak dayanımı artırır.",
+   "Seçim ölçütleri: yük, yoğunluk, sıcaklık, korozyon, işlenebilirlik ve maliyet; hafiflik için özgül dayanım (dayanım/yoğunluk) kullanılır."
+  ],
+  "ornek": "Kesiti 100 mm², boyu 1 m olan çelik çubuğa 20 kN çekme uygulanıyor. σ = 20.000 / 100 = 200 MPa; E = 200 GPa ise ε = 0,001 ve uzama 1 mm olur. Akma dayanımı 250 MPa olan bir çelikte bu yükleme elastik kalır.",
+  "sorular": [
+   {
+    "s": "Alüminyum hangi kristal yapıdadır?",
+    "c": "Yüzey merkezli kübik (YMK)."
+   },
+   {
+    "s": "Elastisite modülü neyi ölçer?",
+    "c": "Malzemenin elastik şekil değiştirmeye karşı rijitliğini."
+   },
+   {
+    "s": "Tane boyutu küçülünce oda sıcaklığında akma dayanımı ne olur?",
+    "c": "Genellikle artar (Hall-Petch ilişkisi)."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince gerilme-uzama verisini yorumlayıp yük ve ağırlık koşullarına göre iki malzeme arasında gerekçeli seçim yapabilirsin."
+ },
+ "33": {
+  "ozet": "Sayısal yöntemler, analitik olarak çözülmesi zor problemleri adım adım yaklaşık olarak çözer. Mühendislik yazılımlarının temelinde bu algoritmalar vardır.",
+  "maddeler": [
+   "İkiye bölme: f(a) ve f(b) zıt işaretli ve f sürekliyse aralık ortadan bölünür; yavaş ama güvenilirdir.",
+   "Newton-Raphson: x(n+1) = x(n) − f(x(n))/f'(x(n)); basit köke yakın başlanırsa hızlı yakınsar, f' sıfıra yakınsa bozulabilir.",
+   "Lagrange veya Newton interpolasyonu n + 1 farklı noktadan geçen en çok n. derece tek polinomu verir; yüksek derece uçlarda salınıma yol açabilir.",
+   "Yamuk kuralı: ∫ ≈ (h/2)[f0 + 2(f1 + ... + f(n−1)) + fn], hata h² ile orantılıdır.",
+   "Simpson 1/3 kuralı: ∫ ≈ (h/3)[f0 + 4(tek indisli) + 2(çift indisli ara) + fn]; aralık sayısı çift olmalıdır.",
+   "Her hesapta durma ölçütü belirle (tolerans, en çok adım) ve kesme ile yuvarlama hatasını ayır."
+  ],
+  "ornek": "√2'yi bulmak için f(x) = x² − 2 ve x0 = 1,5 alınır. x1 = 1,5 − 0,25/3 = 1,416667 ve x2 ≈ 1,414216 olur; gerçek değer 1,414214'tür.",
+  "sorular": [
+   {
+    "s": "İkiye bölme yönteminin başlangıç koşulu nedir?",
+    "c": "Fonksiyon aralıkta sürekli olmalı ve uçlarda zıt işaret almalıdır."
+   },
+   {
+    "s": "∫(0'dan 1'e) x² dx için tek aralıklı yamuk sonucu nedir?",
+    "c": "0,5 (gerçek değer 1/3)."
+   },
+   {
+    "s": "Simpson 1/3 kuralı hangi dereceye kadar polinomlarda tam sonuç verir?",
+    "c": "3. dereceye kadar."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir denklemin kökünü ve bir integralin yaklaşık değerini belirlenen toleransla hesaplayan yöntemi elle veya kodla uygulayabilirsin."
+ },
+ "25": {
+  "ozet": "Kontrol sistemleri, bir çıkışı istenen değere getirmek için ölçüm ve geri besleme kullanır. Hız sabitleyici, termostat ve robot kolu bu mantıkla çalışır; kararlılık sistemin güvenle çalışmasının ön şartıdır.",
+  "maddeler": [
+   "Negatif geri beslemede kapalı çevrim transfer fonksiyonu T(s) = G(s) / (1 + G(s)H(s)).",
+   "Sürekli zamanlı doğrusal sistem, tüm kapalı çevrim kutupları sol yarı düzlemdeyse (gerçek kısımları negatif) kararlıdır.",
+   "Routh-Hurwitz ölçütü, kökleri hesaplamadan sağ yarı düzlemdeki kök sayısını ilk sütundaki işaret değişimlerinden bulur.",
+   "PID denetleyici: P hataya hızlı tepki verir, I kalıcı durum hatasını giderir, D aşımı azaltır ama gürültüye duyarlıdır.",
+   "Zaman yanıtı ölçütleri: yükselme süresi, yüzde aşım, yerleşme süresi, kalıcı durum hatası.",
+   "Frekans alanında kazanç payı ve faz payı kararlılığa ne kadar yakın olunduğunu gösterir."
+  ],
+  "ornek": "G(s) = K/(s(s + 2)) ve birim geri besleme için karakteristik denklem s² + 2s + K = 0 olur; K > 0 için sistem kararlıdır. K = 4 seçilirse ωn = 2 rad/s, sönüm oranı 0,5 ve yüzde aşım yaklaşık %16'dır.",
+  "sorular": [
+   {
+    "s": "Kutbu s = +1'de olan sistem kararlı mıdır?",
+    "c": "Hayır, kutup sağ yarı düzlemdedir."
+   },
+   {
+    "s": "G(s) = 1/(s + 1), H = 1 için kapalı çevrim transfer fonksiyonu nedir?",
+    "c": "1/(s + 2)."
+   },
+   {
+    "s": "PID'de kalıcı durum hatasını azaltan temel terim hangisidir?",
+    "c": "İntegral (I) terimi."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir geri beslemeli sistemin transfer fonksiyonunu çıkarıp kararlı olduğu kazanç aralığını belirleyebilirsin."
+ },
+ "44": {
+  "ozet": "Mühendislik tasarımı, bir ihtiyacı ölçülebilir gereksinimlere çevirip prototiplerle deneyerek çözüme ulaşma sürecidir. Hataları erken bulmak maliyeti ve riski azaltır.",
+  "maddeler": [
+   "İyi gereksinim açık, ölçülebilir ve test edilebilirdir: hafif olmalı yerine kütle en fazla 1,5 kg olmalı.",
+   "Fonksiyonel gereksinim sistemin ne yaptığını, kısıtlar ve nitelik gereksinimleri maliyet, güvenlik, standart ve performans sınırlarını belirtir.",
+   "Alternatifler ağırlıklı karar matrisiyle karşılaştırılır: toplam puan = Σ(ağırlık × puan).",
+   "Prototip belirli bir belirsizliği sınamak için yapılır; önce en riskli varsayım test edilir.",
+   "Doğrulama ürünü doğru yaptık mı (gereksinime uygunluk), geçerleme doğru ürünü yaptık mı (kullanıcı ihtiyacı) sorusunu yanıtlar.",
+   "FMEA'da olası hatalar şiddet, oluşma ve saptanabilirlik puanlarıyla önceliklendirilir; izlenebilirlik her gereksinimi bir teste bağlar."
+  ],
+  "ornek": "Taşınabilir su filtresi için A ve B tasarımı: maliyet ağırlığı 0,4, debi 0,6. A'nın puanları 5 ve 3, toplamı 3,8; B'nin puanları 3 ve 4, toplamı 3,6. A önde görünür, ancak fark küçük olduğu için ağırlıklar değiştirilerek duyarlılık kontrol edilmeli ve dakikada 1 litre debi gereksinimi prototiple test edilmelidir.",
+  "sorular": [
+   {
+    "s": "Doğrulama ile geçerleme farkı nedir?",
+    "c": "Doğrulama gereksinime, geçerleme kullanıcı ihtiyacına uygunluğu sınar."
+   },
+   {
+    "s": "Hızlı çalışmalı gereksiniminin sorunu nedir?",
+    "c": "Ölçülebilir ve test edilebilir değildir."
+   },
+   {
+    "s": "Ağırlıkları 0,7 ve 0,3, puanları 4 ve 2 olan seçeneğin toplamı nedir?",
+    "c": "3,4."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince ölçülebilir gereksinim listesi, karar matrisi ve her gereksinime bağlı bir test planı hazırlayabilirsin."
+ },
+ "62": {
+  "ozet": "Teknik rapor ve sunum, mühendislik çalışmasının problemini, yöntemini ve sonuçlarını başkalarının denetleyebileceği biçimde aktarır. Bitirme projesinin değeri büyük ölçüde bu anlatımla anlaşılır.",
+  "maddeler": [
+   "Tipik yapı: özet, giriş ve problem, gereksinimler, yöntem ve tasarım, test sonuçları, tartışma, sonuç, kaynaklar, ekler.",
+   "Özet tek başına okunabilmeli: amaç, yöntem, temel sayısal sonuç ve çıkarım.",
+   "Her şekil ve tablo numaralı, başlıklı, eksenleri birimli olmalı ve metinde anılmalıdır.",
+   "Sonuçlar ölçüm belirsizliği ve anlamlı basamaklarla verilir, hedef gereksinimle karşılaştırılır.",
+   "Başkasına ait fikir, veri ve görseller tek bir atıf stiliyle (örneğin IEEE) kaynak gösterilir.",
+   "Sunumda her slayt tek ana mesaj taşımalı; süre provayla ayarlanmalı ve olası jüri soruları hazırlanmalıdır."
+  ],
+  "ornek": "Zayıf cümle: Sistem oldukça iyi çalıştı. İyi cümle: 20 denemede ortalama konum hatası 1,8 mm ölçüldü (standart sapma 0,4 mm); hedeflenen en fazla 2 mm ortalama hata gereksinimi karşılandı, ancak bazı denemeler 2 mm'yi aştı ve bu sınırlılık olarak raporlandı.",
+  "sorular": [
+   {
+    "s": "Özette mutlaka neler bulunmalıdır?",
+    "c": "Amaç, yöntem, temel sonuç ve çıkarım."
+   },
+   {
+    "s": "Grafik eksenlerinde ne unutulmamalıdır?",
+    "c": "Büyüklük adı ve birimi."
+   },
+   {
+    "s": "Başarısız bir test sonucu rapora yazılmalı mıdır?",
+    "c": "Evet, nedeni ve sınırlılıklarıyla birlikte dürüstçe yazılmalıdır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bulgularını sayısal kanıtla destekleyen bir teknik rapor yazıp süreye uyan bir proje sunumu yapabilirsin."
+ },
+ "11": {
+  "ozet": "Anatomi, vücudun yapılarını ve birbirleriyle ilişkilerini inceler. Hareket sistemi, organlar ve organ sistemlerini doğru adlandırmak tüm sağlık derslerinin temelidir.",
+  "maddeler": [
+   "Anatomik pozisyon: vücut dik, yüz öne bakar, kollar yanda, avuç içleri öne dönüktür.",
+   "Yön terimleri: superior/inferior (üst/alt), anterior/posterior (ön/arka), medial/lateral (orta hatta yakın/uzak), proksimal/distal (gövdeye veya başlangıca yakın/uzak).",
+   "Düzlemler: sagittal sağ-sol, frontal (koronal) ön-arka, transvers üst-alt bölümlere ayırır.",
+   "Hareket sistemi kemik, eklem ve kaslardan oluşur; tendon kası kemiğe, bağ (ligament) genellikle kemiği kemiğe bağlar.",
+   "Temel hareketler: fleksiyon-ekstansiyon (bükme-açma), abduksiyon-adduksiyon (orta hattan uzaklaşma-yaklaşma), rotasyon.",
+   "Göğüs boşluğunda kalp ve akciğerler, karın boşluğunda mide, karaciğer, bağırsaklar ve dalak bulunur; diyafram ikisini ayırır."
+  ],
+  "ornek": "Dirsek bükülürken (fleksiyon) biceps brachii ve brachialis kasılır, triceps brachii ise karşıt (antagonist) kas olarak gevşer. Dirsek eklemi el bileğine göre proksimaldedir.",
+  "sorular": [
+   {
+    "s": "Kası kemiğe bağlayan yapı nedir?",
+    "c": "Tendon."
+   },
+   {
+    "s": "Başparmak anatomik pozisyonda serçe parmağın medialinde mi lateralinde midir?",
+    "c": "Lateralinde."
+   },
+   {
+    "s": "Göğüs ve karın boşluğunu hangi yapı ayırır?",
+    "c": "Diyafram."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir yapının yerini yön ve düzlem terimleriyle tarif edip temel eklem hareketlerini ve başlıca organların boşluklarını sayabilirsin."
+ },
+ "45": {
+  "ozet": "Fizyoloji, hücre, organ ve sistemlerin nasıl çalıştığını inceler. Homeostaz, vücudun iç ortamını dar sınırlar içinde tutmasıdır ve bozulması hastalıklarla ilişkilidir.",
+  "maddeler": [
+   "Geri besleme döngüsü: algılayıcı (reseptör), kontrol merkezi ve etkileyici (efektör) bölümlerinden oluşur.",
+   "Negatif geri besleme değişimi azaltır (vücut sıcaklığı, kan şekeri); pozitif geri besleme artırır (doğumda oksitosin, pıhtılaşma).",
+   "Na⁺/K⁺ pompası her ATP ile 3 Na⁺ iyonunu hücre dışına, 2 K⁺ iyonunu içine taşır.",
+   "Kalp debisi = kalp atım hızı × atım hacmi.",
+   "İnsülin kan glukozunu düşürür, glukagon yükseltir; ikisi de pankreas adacıklarından salgılanır.",
+   "Sinir sistemi hızlı ve kısa süreli, endokrin sistem genellikle daha yavaş ve uzun süreli düzenleme yapar."
+  ],
+  "ornek": "Dinlenimde nabız 70/dk ve atım hacmi 70 mL ise kalp debisi 4900 mL/dk, yani yaklaşık 4,9 L/dk olur. Sıcak havada ise sıcaklık artışı algılanır, hipotalamus terlemeyi ve deri damarlarının genişlemesini başlatır.",
+  "sorular": [
+   {
+    "s": "Negatif geri besleme ne yapar?",
+    "c": "Değişimi tersine çevirip değeri ayar noktasına yaklaştırır."
+   },
+   {
+    "s": "Yemekten sonra kan şekeri yükselince hangi hormon artar?",
+    "c": "İnsülin."
+   },
+   {
+    "s": "Nabız 80/dk, atım hacmi 75 mL ise kalp debisi nedir?",
+    "c": "6 L/dk."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir homeostaz örneğini reseptör, kontrol merkezi ve efektör basamaklarıyla açıklayabilirsin."
+ },
+ "63": {
+  "ozet": "Biyokimya, canlılardaki moleküllerin yapısını ve kimyasal tepkimelerini inceler. Proteinler, enzimler ve metabolizma hücrenin nasıl enerji üretip iş gördüğünü açıklar.",
+  "maddeler": [
+   "Protein yapısı dört düzeydedir: birincil (amino asit dizisi), ikincil (α-sarmal, β-tabaka), üçüncül (üç boyutlu katlanma), dördüncül (birden çok alt birim).",
+   "Enzimler aktivasyon enerjisini düşürerek tepkimeyi hızlandırır; dengeyi ve ΔG'yi değiştirmez.",
+   "Michaelis-Menten: v = Vmax[S] / (Km + [S]); Km, hızın Vmax'ın yarısı olduğu substrat derişimidir.",
+   "Yarışmalı inhibitör görünür Km'yi artırır, Vmax'ı değiştirmez; klasik yarışmasız (nonkompetitif) inhibitör Vmax'ı düşürür, Km'yi değiştirmez.",
+   "Glikoliz sitozolde bir glukozdan 2 piruvat, net 2 ATP ve 2 NADH üretir.",
+   "Sitrik asit döngüsü mitokondri matriksinde, oksidatif fosforilasyon iç zarda gerçekleşir ve ATP'nin çoğu burada üretilir."
+  ],
+  "ornek": "Vmax = 100 µmol/dk ve Km = 2 mM olan bir enzimde [S] = 2 mM iken v = 50, [S] = 8 mM iken v = 100 × 8 / 10 = 80 µmol/dk olur.",
+  "sorular": [
+   {
+    "s": "Proteinin birincil yapısı nedir?",
+    "c": "Amino asitlerin peptit bağlarıyla oluşturduğu dizi."
+   },
+   {
+    "s": "Düşük Km neyi düşündürür?",
+    "c": "Düşük substrat derişiminde yarım maksimum hıza ulaşıldığını; çoğu durumda yüksek ilgiyi."
+   },
+   {
+    "s": "Glikolizin net ATP kazancı kaçtır?",
+    "c": "Glukoz başına 2 ATP."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince enzim kinetiği grafiğinden inhibisyon türünü ayırt edip glukozdan ATP üretiminin ana basamaklarını sıralayabilirsin."
+ },
+ "59": {
+  "ozet": "Mikrobiyoloji bakteri, virüs, mantar ve parazitleri; immünoloji ise vücudun bunlara karşı savunmasını inceler. Enfeksiyonun nasıl oluştuğunu ve önlendiğini anlamayı sağlar.",
+  "maddeler": [
+   "Bakteriler çekirdeksiz tek hücreli canlılardır; virüsler hücre değildir ve yalnız canlı hücre içinde çoğalır.",
+   "Gram pozitif bakterilerin peptidoglikan tabakası kalındır ve mor boyanır; Gram negatiflerin tabakası incedir, dış zarları vardır ve pembe görünür.",
+   "Doğuştan bağışıklık hızlıdır: deri ve mukozalar, fagositler, doğal öldürücü hücreler, kompleman.",
+   "Kazanılmış bağışıklık özgüldür ve belleği vardır: B hücreleri antikor üretir, CD4 T hücreleri yanıtı yönetir, CD8 T hücreleri enfekte hücreyi öldürür.",
+   "Aşılar hastalığı geçirmeden bağışıklık belleği oluşturur.",
+   "Antibiyotikler virüslere etki etmez; gereksiz kullanım dirençli bakterilerin seçilmesine yol açar."
+  ],
+  "ornek": "Bir aşının ilk dozundan sonra antikor yanıtı yavaş gelişir ve çoğunlukla IgM ile başlar. Aynı antijenle ikinci karşılaşmada bellek hücreleri sayesinde yanıt daha hızlı, daha güçlü ve ağırlıkla IgG olur.",
+  "sorular": [
+   {
+    "s": "Virüsler neden antibiyotikten etkilenmez?",
+    "c": "Antibiyotiklerin hedeflediği hücre duvarı, bakteri ribozomu gibi yapılar virüste yoktur."
+   },
+   {
+    "s": "Antikor üreten hücre hangisidir?",
+    "c": "B hücresinden farklılaşan plazma hücresi."
+   },
+   {
+    "s": "Gram boyamada mor görünen bakteri hangi gruptadır?",
+    "c": "Gram pozitif."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince mikroorganizma gruplarını ayırt edip bir enfeksiyona karşı doğuştan ve kazanılmış yanıtın sırasını açıklayabilirsin."
+ },
+ "48": {
+  "ozet": "Farmakodinami, ilacın vücutta ne yaptığını ve etkisini hangi mekanizmayla oluşturduğunu inceler. Doz-etki ilişkisi ve güvenlilik bilgisi ilaçların akılcı kullanımının temelidir.",
+  "maddeler": [
+   "Agonist reseptöre bağlanıp etki oluşturur; kısmi agonist en yüksek etkinin altında kalır; antagonist etki oluşturmadan agonisti engeller.",
+   "Potens, belirli bir etki için gereken dozla (EC50 küçükse potens yüksek); etkinlik ise ulaşılabilen en yüksek etkiyle (Emax) ilgilidir.",
+   "Yarışmalı antagonist doz-etki eğrisini sağa kaydırır; yeterince agonistle aynı Emax'a ulaşılabilir.",
+   "Terapötik indeks klasik olarak TD50/ED50 (hayvan çalışmalarında LD50/ED50) oranıdır; dar ise yakın izlem gerekir (ör. warfarin, digoksin, lityum).",
+   "Advers etkiler doza bağlı ve öngörülebilir ya da dozdan büyük ölçüde bağımsız (ör. alerjik) olabilir.",
+   "Güvenlilik: alerji, böbrek ve karaciğer işlevi, gebelik, ilaç etkileşimleri sorgulanır; şüpheli advers etkiler farmakovijilans sistemine bildirilir."
+  ],
+  "ornek": "Nalokson, opioid reseptörlerinde yarışmalı antagonisttir ve opioid aşırı dozunda solunum baskılanmasını geri çevirebilir. Etki süresi bazı opioidlerden kısa olduğu için belirtiler yeniden ortaya çıkabilir ve hasta izlenmelidir.",
+  "sorular": [
+   {
+    "s": "EC50'si küçük ilaç için ne söylenir?",
+    "c": "Daha potenttir."
+   },
+   {
+    "s": "Yarışmalı antagonist Emax'ı değiştirir mi?",
+    "c": "Yeterli agonist dozunda değiştirmez, eğriyi sağa kaydırır."
+   },
+   {
+    "s": "Dar terapötik indeks ne demektir?",
+    "c": "Etkili doz ile toksik doz birbirine yakındır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir doz-etki grafiğinde potens, etkinlik ve antagonizma türünü yorumlayıp temel güvenlilik sorularını sıralayabilirsin."
+ },
+ "79": {
+  "ozet": "Patoloji, hastalıkların nedenlerini, oluşum mekanizmalarını ve hücre ile dokuda yarattığı değişiklikleri inceler. Belirtileri altta yatan süreçle bağlamayı sağlar.",
+  "maddeler": [
+   "Hücresel uyumlar: hipertrofi (hücre büyümesi), hiperplazi (sayı artışı), atrofi (küçülme), metaplazi (bir olgun hücre tipinin diğerine dönüşmesi).",
+   "Nekroz hücre zarının bozulduğu ve genellikle iltihap doğuran ölümdür; apoptoz programlı, zarla çevrili cisimcikler oluşturan ve çoğunlukla iltihapsız ölümdür.",
+   "Akut iltihapta nötrofiller, kronik iltihapta lenfosit ve makrofajlar baskındır.",
+   "İltihabın klasik bulguları: kızarıklık, sıcaklık, şişlik, ağrı ve işlev kaybı.",
+   "İyileşme rejenerasyon (aynı dokunun yenilenmesi) veya onarımla (nedbe, fibrozis) olur.",
+   "İyi huylu tümörler metastaz yapmaz; kötü huylu tümörler çevreye yayılabilir ve metastaz yapabilir."
+  ],
+  "ornek": "Koroner arter tıkanınca kalp kası oksijensiz kalır ve koagülasyon nekrozu gelişir. İlk günlerde nötrofiller, sonra makrofajlar bölgeye gelir; kalp kası yeterince yenilenemediği için alan haftalar içinde nedbe dokusuyla onarılır.",
+  "sorular": [
+   {
+    "s": "Apoptoz ile nekroz arasındaki temel fark nedir?",
+    "c": "Apoptoz programlı ve çoğunlukla iltihapsızdır; nekroz zar hasarlı ve iltihaplı ölümdür."
+   },
+   {
+    "s": "Halter çalışan kişide kas büyümesi hangi uyumdur?",
+    "c": "Hipertrofi."
+   },
+   {
+    "s": "Kötü huylu tümörü ayıran en kesin özellik nedir?",
+    "c": "Metastaz yapabilmesi."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir hastalık örneğinde neden, hücre hasarı, iltihap ve iyileşme basamaklarını doğru sırayla açıklayabilirsin."
+ },
+ "86": {
+  "ozet": "Klinik değerlendirme, hastanın öyküsünü (anamnez) ve temel muayene bulgularını sistematik biçimde toplayıp yorumlamaktır. Tanıya giden akıl yürütmenin ilk ve en bilgi verici adımıdır.",
+  "maddeler": [
+   "Anamnez sırası: başvuru yakınması, şimdiki hastalık öyküsü, özgeçmiş, ilaç ve alerjiler, soygeçmiş, sosyal öykü, sistem sorgusu.",
+   "Ağrı sorgusunda OPQRST: başlangıç, artıran-azaltan etkenler, nitelik, yayılım, şiddet, zamanlama.",
+   "Önce açık uçlu soru sor, sonra kapalı sorularla netleştir; anladığını özetleyip doğrulat.",
+   "Temel yaşam bulguları: vücut sıcaklığı, nabız, solunum sayısı, kan basıncı, oksijen satürasyonu; fizik muayene inspeksiyon, palpasyon, perküsyon ve oskültasyonu içerir.",
+   "Ayırıcı tanı listesi oluştur; önce hayatı tehdit eden olasılıkları ve uyarı bulgularını değerlendir.",
+   "Kimliğini tanıt, onam al, mahremiyeti koru ve el hijyenine uy; öğrenci olarak bulgularını sorumlu klinisyene bildir."
+  ],
+  "ornek": "Eğitim vakası: 55 yaşında bir hasta 30 dakikadır süren, sol kola yayılan baskı tarzında göğüs ağrısı ve terleme tarifliyor. Bu uyarı bulguları akut koroner sendromu düşündürür; ayrıntılı öykü beklemeden sorumlu hekime haber verilmeli ve yaşam bulguları ile EKG değerlendirmesi acilen yapılmalıdır.",
+  "sorular": [
+   {
+    "s": "OPQRST'de R neyi sorgular?",
+    "c": "Ağrının yayılımını (radiation)."
+   },
+   {
+    "s": "Görüşmeye nasıl bir soruyla başlanmalıdır?",
+    "c": "Açık uçlu bir soruyla, örneğin: Sizi bugün buraya ne getirdi?"
+   },
+   {
+    "s": "Ayırıcı tanı nedir?",
+    "c": "Bulguları açıklayabilecek olası tanıların önceliklendirilmiş listesidir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince benzetilmiş bir hastadan yapılandırılmış anamnez alıp uyarı bulgularını ve en az üç ayırıcı olasılığı belirtebilirsin."
+ },
+ "54": {
+  "ozet": "Vaka sunumu, bir hastanın bilgilerini ekibe kısa, düzenli ve güvenli biçimde aktarmaktır. İyi iletişim tıbbi hataları azaltır ve ortak karar almayı kolaylaştırır.",
+  "maddeler": [
+   "SBAR yapısı: Durum (Situation), Geçmiş (Background), Değerlendirme (Assessment), Öneri veya istek (Recommendation).",
+   "SOAP kaydı: öznel yakınmalar, nesnel bulgular, değerlendirme ve plan.",
+   "Sunum sırası: tek cümlelik kimliksizleştirilmiş tanıtım, yakınma, ilgili öykü, bulgular, ayırıcı tanı, plan.",
+   "Kapalı döngü iletişim: alıcı isteği tekrarlar, gönderen doğrular, işlem yapıldıktan sonra bildirilir.",
+   "Gizlilik: eğitim sunumlarında ad, kimlik numarası ve tanınmayı sağlayacak ayrıntılar kullanılmaz.",
+   "Hasta ile konuşurken sade dil kullan, empati göster ve anladığını kendi sözleriyle anlatmasını iste (geri öğretme)."
+  ],
+  "ornek": "Eğitim vakası SBAR: Durum: 68 yaşındaki hastada son bir saatte nefes darlığı arttı. Geçmiş: kalp yetmezliği öyküsü var. Değerlendirme: solunum 28/dk, oksijen satürasyonu %88, sıvı yüklenmesinden şüpheleniyorum. İstek: hastayı hemen değerlendirmenizi rica ediyorum.",
+  "sorular": [
+   {
+    "s": "SBAR'ın açılımı nedir?",
+    "c": "Durum, Geçmiş, Değerlendirme, Öneri."
+   },
+   {
+    "s": "Geri öğretme yöntemi ne işe yarar?",
+    "c": "Hastanın bilgiyi doğru anlayıp anlamadığını kontrol eder."
+   },
+   {
+    "s": "Eğitim sunumunda hangi bilgiler paylaşılmamalıdır?",
+    "c": "Ad, kimlik numarası gibi hastayı tanıtabilecek bilgiler."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir eğitim vakasını kimlik bilgisi kullanmadan SBAR yapısıyla yaklaşık 2 dakikada sunabilirsin."
+ },
+ "88": {
+  "ozet": "Psikoloji, davranışı ve zihinsel süreçleri bilimsel yöntemlerle inceler. Sezgi ve yaygın inanışlar yerine gözlem ve deneye dayanır.",
+  "maddeler": [
+   "Davranış gözlenebilen eylemlerdir; biliş algı, dikkat, bellek, düşünme ve dil gibi zihinsel süreçlerdir.",
+   "Başlıca yaklaşımlar: biyolojik, davranışçı, bilişsel, psikodinamik, hümanist ve sosyo-kültürel.",
+   "Klasik koşullanma uyarıcılar arasında bağ kurar (Pavlov); edimsel koşullanmada davranış sonuçlarıyla biçimlenir (Skinner).",
+   "Bellek süreçleri: kodlama, depolama, geri çağırma; çalışma belleğinin kapasitesi sınırlıdır.",
+   "Deneyde bağımsız değişken değiştirilir, bağımlı değişken ölçülür; rastgele atama neden-sonuç çıkarımını güçlendirir.",
+   "Korelasyon nedensellik göstermez; etik araştırmada bilgilendirilmiş onam, gizlilik ve çekilme hakkı gerekir."
+  ],
+  "ornek": "Uyku ve hatırlama ilişkisini sınamak için 60 öğrenci rastgele iki gruba ayrılır: biri 8 saat, diğeri 4 saat uyur. Ertesi gün kelime testinde hatırlanan sözcük sayısı ölçülür. Uyku süresi bağımsız, test puanı bağımlı değişkendir.",
+  "sorular": [
+   {
+    "s": "Bilimsel psikolojide biliş ne demektir?",
+    "c": "Algı, bellek, düşünme gibi bilgi işleme süreçleri."
+   },
+   {
+    "s": "Ödülle davranışın artması hangi öğrenme türüdür?",
+    "c": "Edimsel koşullanma (pekiştirme)."
+   },
+   {
+    "s": "İki değişken birlikte artıyorsa biri diğerinin nedeni midir?",
+    "c": "Zorunlu olarak değil; üçüncü bir değişken etkili olabilir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir davranışı iki farklı yaklaşımla açıklayıp basit bir deneyde bağımsız ve bağımlı değişkeni belirleyebilirsin."
+ },
+ "51": {
+  "ozet": "Sosyoloji, toplumu, toplumsal ilişkileri ve bunların bireyleri nasıl etkilediğini inceler. Kişisel görünen sorunların toplumsal nedenlerini görmeyi sağlar.",
+  "maddeler": [
+   "Sosyolojik tahayyül (C. Wright Mills): kişisel sıkıntıları kamusal sorunlar ve tarihsel koşullarla ilişkilendirmektir.",
+   "Toplumsal kurumlar aile, eğitim, ekonomi, din ve siyaset gibi yerleşik kural ve ilişki düzenleridir.",
+   "Kültür paylaşılan değerler, normlar, semboller, dil ve maddi ürünlerden oluşur.",
+   "Sosyalleşme, bireyin aile, okul, akran ve medya aracılığıyla norm ve rolleri öğrenmesidir.",
+   "Üç temel bakış: işlevselcilik (düzen ve işlev), çatışma kuramı (güç ve eşitsizlik), sembolik etkileşimcilik (gündelik anlamlar).",
+   "Statü toplumdaki konum, rol ise o konumdan beklenen davranıştır; tabakalaşma kaynakların eşitsiz dağılımıdır."
+  ],
+  "ornek": "Tek bir kişinin işsiz kalması kişisel bir sorun gibi görünür; bir ülkede genç işsizliği yüzde 20'ye çıktığında ekonomi ve eğitim kurumlarına bakmak gerekir. Çatışma kuramı fırsat eşitsizliğini, işlevselcilik eğitim ile iş gücü ihtiyacı arasındaki uyumsuzluğu vurgular.",
+  "sorular": [
+   {
+    "s": "Norm nedir?",
+    "c": "Belirli bir durumda beklenen davranış kuralıdır."
+   },
+   {
+    "s": "Öğrencilik statü müdür, rol müdür?",
+    "c": "Statüdür; derse çalışmak gibi beklentiler ise roldür."
+   },
+   {
+    "s": "Güç ve eşitsizliğe odaklanan yaklaşım hangisidir?",
+    "c": "Çatışma kuramı."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince güncel bir toplumsal olayı kurum ve kültür kavramlarıyla, en az iki sosyolojik bakıştan yorumlayabilirsin."
+ },
+ "76": {
+  "ozet": "Araştırma yöntemleri, bir soruya güvenilir yanıt bulmak için neyin, kimden ve nasıl ölçüleceğini belirler. Okuduğun bir çalışmanın sonucuna ne kadar güveneceğini de buradan anlarsın.",
+  "maddeler": [
+   "Bağımsız değişken olası neden, bağımlı değişken sonuçtur; karıştırıcı değişken ikisini de etkileyip yanıltıcı ilişki yaratabilir.",
+   "Operasyonel tanım soyut kavramı ölçülebilir hale getirir (stres: 10 maddelik ölçekten alınan puan).",
+   "Olasılıklı örnekleme (basit rastgele, tabakalı, küme) genellemeyi destekler; kolayda örnekleme yanlılık riski taşır.",
+   "Deneysel tasarımda müdahale ve rastgele atama vardır; korelasyonel ve kesitsel tasarımlar ilişkiyi gösterir, nedenselliği tek başına kanıtlamaz.",
+   "Güvenirlik ölçümün tutarlılığı, geçerlik ölçülmek isteneni ölçmesidir; güvenilir ölçüm geçersiz olabilir.",
+   "İç geçerlik nedensel çıkarımın sağlamlığı, dış geçerlik sonuçların genellenebilirliğidir."
+  ],
+  "ornek": "1.000 öğrencinin 600'ü birinci, 400'ü üst sınıf. 100 kişilik orantılı tabakalı örneklemde birinci sınıftan 60, üst sınıftan 40 kişi rastgele seçilir.",
+  "sorular": [
+   {
+    "s": "Rastgele örnekleme ile rastgele atama farkı nedir?",
+    "c": "İlki genellemeyi (kim seçilecek), ikincisi nedensel çıkarımı (hangi gruba girecek) destekler."
+   },
+   {
+    "s": "Her ölçümde 2 kg fazla gösteren terazi için ne denir?",
+    "c": "Güvenilir (tutarlı) ama geçerli (doğru) değil."
+   },
+   {
+    "s": "Dondurma satışı ve boğulma vakaları birlikte artıyor; olası karıştırıcı nedir?",
+    "c": "Sıcak hava."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir araştırma sorusu için değişkenleri, örnekleme yöntemini ve tasarımı gerekçesiyle yazabilirsin."
+ },
+ "68": {
+  "ozet": "Betimsel istatistik veriyi özetler, çıkarımsal istatistik ise örneklemden evrene ilişkin sonuç çıkarır. Haberlerdeki ve araştırmalardaki sayıları doğru okumak için gereklidir.",
+  "maddeler": [
+   "Merkezi eğilim: ortalama, ortanca (medyan), tepe değer (mod); aykırı değer varsa ortanca daha temsil edicidir.",
+   "Yayılım: açıklık, varyans, standart sapma ve çeyrekler açıklığı; örneklem varyansında n − 1'e bölünür.",
+   "Korelasyon katsayısı r, −1 ile +1 arasında doğrusal ilişkinin yönünü ve gücünü gösterir.",
+   "%95 güven aralığı, aynı yöntem çok kez tekrarlansa kurulan aralıkların yaklaşık %95'inin gerçek değeri içereceği anlamına gelir.",
+   "p-değeri, H0 doğruyken gözlenen veya daha uç bir sonuç elde etme olasılığıdır; H0'ın doğru olma olasılığı değildir.",
+   "Yaygın testler: iki grup ortalaması için t-testi, üç veya daha çok grup için ANOVA, kategorik değişkenlerin ilişkisi için ki-kare."
+  ],
+  "ornek": "Beş kişinin aylık harcaması (bin TL): 10, 12, 13, 15, 100. Ortalama 150 / 5 = 30, ortanca 13 olur. Tek bir aykırı değer ortalamayı büyütmüştür, tipik harcamayı ortanca daha iyi anlatır.",
+  "sorular": [
+   {
+    "s": "2, 4, 4, 6, 9 dizisinin ortalama, ortanca ve modu nedir?",
+    "c": "Ortalama 5, ortanca 4, mod 4."
+   },
+   {
+    "s": "r = −0,8 ne anlatır?",
+    "c": "Güçlü ve ters yönlü doğrusal ilişki."
+   },
+   {
+    "s": "İstatistiksel olarak anlamlı sonuç pratikte de önemli midir?",
+    "c": "Her zaman değil; etki büyüklüğüne de bakılmalıdır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir veri setini uygun ölçülerle özetleyip bir test sonucunu ve güven aralığını doğru yorumlayabilirsin."
+ },
+ "71": {
+  "ozet": "Politika analizi, kamusal bir problemi tanımlayıp çözüm seçeneklerini kanıta dayanarak karşılaştırır. Sınırlı kaynakların daha etkili ve adil kullanılmasına yardımcı olur.",
+  "maddeler": [
+   "Politika döngüsü: gündeme alma, tasarım, karar, uygulama, değerlendirme; gerçekte adımlar iç içe geçebilir.",
+   "Problem tanımı çözümü içine gizlememeli: otobüs yok yerine işe erişim süresi uzun.",
+   "Seçenekler arasında hiçbir şey yapmama (mevcut durum) da yer almalıdır.",
+   "Ölçütler: etkililik, maliyet/verimlilik, adalet, uygulanabilirlik, siyasi ve toplumsal kabul.",
+   "Paydaş analizi kimin etkilendiğini, kimin karar ve uygulamada gücü olduğunu belirler.",
+   "Etki değerlendirmesi politikayla olanı, politika olmasaydı olacakla (karşı olgusal) kıyaslar; kontrol grubu veya farkların farkı yöntemi kullanılabilir."
+  ],
+  "ornek": "Okul kahvaltısı programı uygulanan okullarda devamsızlık %10'dan %7'ye, benzer uygulamasız okullarda %10'dan %9'a düşüyor. Farkların farkı tahmini (−3) − (−1) = −2 puandır; bu yorum iki grubun programsız benzer eğilim göstereceği varsayımına dayanır.",
+  "sorular": [
+   {
+    "s": "Karşı olgusal nedir?",
+    "c": "Politika uygulanmasaydı ne olacağı."
+   },
+   {
+    "s": "Neden mevcut durum seçeneği eklenir?",
+    "c": "Diğer seçeneklerin ek fayda ve maliyetini karşılaştırmak için."
+   },
+   {
+    "s": "Müdahale grubu 50'den 60'a, kontrol 50'den 54'e çıkarsa etki tahmini nedir?",
+    "c": "6 puan."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir kamu problemi için en az üç seçeneği ölçütlerle karşılaştıran kısa bir politika notu yazabilirsin."
+ },
+ "80": {
+  "ozet": "Bu konu mesajların nasıl üretildiğini, medyada nasıl dolaştığını ve insanları nasıl etkilediğini inceler. Dijital çağda yanlış bilgiyi ayırt etmek için eleştirel okuryazarlık gerekir.",
+  "maddeler": [
+   "Temel iletişim modeli: kaynak, mesaj, kanal, alıcı, geri bildirim ve gürültü.",
+   "Gündem belirleme: medya ne hakkında düşüneceğimizi; çerçeveleme ise bir konuyu hangi açıdan yorumlayacağımızı etkiler.",
+   "Algoritmik akış içeriği etkileşim sinyallerine göre sıralar; benzer görüşlerle karşılaşmayı artırabilir.",
+   "Yanlış bilgi (misinformation) yanıltma kastı olmadan, dezenformasyon bilerek yayılan yanlış içeriktir.",
+   "Doğrulama adımları: kaynağı araştır, başka güvenilir kaynaklarla karşılaştır, tarihi ve bağlamı kontrol et, görseli tersine ara.",
+   "Metni analiz ederken sor: kim üretti, amacı ne, hangi teknikleri kullanıyor, kimin sesi eksik?"
+  ],
+  "ornek": "Aynı zam haberi bir sitede Hayat pahalılığı ezdi, diğerinde Maliyet artışı fiyatlara yansıdı başlığıyla verilir. İlki tüketicinin zorluğunu, ikincisi üretici maliyetini öne çıkaran farklı çerçevelerdir.",
+  "sorular": [
+   {
+    "s": "Gündem belirleme ile çerçeveleme farkı nedir?",
+    "c": "İlki hangi konunun öne çıktığını, ikincisi konunun nasıl sunulduğunu anlatır."
+   },
+   {
+    "s": "Eski bir fotoğrafın yeni olaymış gibi paylaşılması nasıl kontrol edilir?",
+    "c": "Tersine görsel arama ile ilk yayın tarihi ve bağlamı aranır."
+   },
+   {
+    "s": "Dezenformasyonu ayıran unsur nedir?",
+    "c": "Yanıltma kastı."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir haber veya paylaşımın kaynağını doğrulayıp kullandığı çerçeveyi kanıtlarıyla çözümleyebilirsin."
+ },
+ "75": {
+  "ozet": "Nitel araştırma, insanların deneyimlerini ve verdikleri anlamları görüşme, gözlem ve metinlerle derinlemesine inceler. Sayıların tek başına açıklayamadığı neden ve nasıl sorularını yanıtlar.",
+  "maddeler": [
+   "Görüşme türleri: yapılandırılmış, yarı yapılandırılmış, yapılandırılmamış; sorular açık uçlu ve yönlendirmesiz olmalıdır.",
+   "Amaçlı örnekleme, konu hakkında zengin deneyimi olan kişileri seçer; amaç istatistiksel genelleme değildir.",
+   "Kod, veri parçasına verilen kısa etikettir; tema birbiriyle ilişkili kodlardan çıkan anlam örüntüsüdür.",
+   "Tematik analiz (Braun ve Clarke): veriyi tanı, kodla, tema ara, temaları gözden geçir, tanımla ve adlandır, raporla.",
+   "Güvenilirlik için veri ve araştırmacı çeşitlemesi, karşıt örnekleri inceleme, karar günlüğü ve katılımcı teyidi kullanılır.",
+   "Araştırmacı kendi etkisini sorgulamalı (düşünümsellik); onam alınmalı ve kimlikler gizlenmelidir."
+  ],
+  "ornek": "Uzaktan eğitim görüşmesinde bir öğrenci: Kamerayı açınca evim görünecek diye derse katılmak istemedim, diyor. Bu cümle mahremiyet kaygısı ve katılımdan kaçınma diye kodlanır; benzer kodlar Ev ortamının katılımı sınırlaması teması altında birleştirilebilir.",
+  "sorular": [
+   {
+    "s": "Kod ile tema farkı nedir?",
+    "c": "Kod küçük veri parçasının etiketi, tema kodlar arasındaki geniş anlam örüntüsüdür."
+   },
+   {
+    "s": "Uzaktan eğitim kötüydü, değil mi? sorusunun sorunu nedir?",
+    "c": "Yönlendiricidir; Uzaktan eğitim deneyiminizi anlatır mısınız? daha uygundur."
+   },
+   {
+    "s": "Katılımcı teyidi nedir?",
+    "c": "Bulguların veya yorumların katılımcılara kontrol ettirilmesidir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir görüşme dökümünü kodlayıp alıntılarla desteklenen en az iki tema raporlayabilirsin."
+ },
+ "53": {
+  "ozet": "Bitirme araştırmasında mevcut çalışmalar taranıp kendi sorunla ilişkilendirilir ve bulgular açık, dürüst bir akademik dille sunulur. Bu, çalışmanın neye katkı yaptığını gösterir.",
+  "maddeler": [
+   "Literatür taraması veri tabanları, anahtar sözcükler ve dahil etme ölçütleriyle planlı yapılır; arama kaydı tutulur.",
+   "Kaynakları tek tek özetlemek yerine temaya göre sentezle: nerede uzlaşıyorlar, nerede ayrışıyorlar, hangi boşluk var.",
+   "Yaygın rapor yapısı IMRaD: giriş, yöntem, bulgular, tartışma.",
+   "Bulgular bölümü ne bulunduğunu verir; tartışma bunun anlamını, literatürle ilişkisini ve sınırlılıkları açıklar.",
+   "Alıntı, aktarım ve fikirler kaynak gösterilir (örneğin APA); yalnız sözcük değiştirmek atıfsız kullanımı intihal olmaktan çıkarmaz.",
+   "Sonuçlar tasarımın izin verdiğinden güçlü yazılmaz; korelasyonel veride neden oldu yerine ilişkiliydi denir."
+  ],
+  "ornek": "Sosyal medya ve uyku konulu taramada sentez cümlesi: Kesitsel çalışmaların çoğu yoğun gece kullanımı ile kısa uyku arasında ilişki bildirmektedir; ancak tasarımları yönü belirlemeye izin vermez. Bu nedenle boylamsal veriye ihtiyaç vardır.",
+  "sorular": [
+   {
+    "s": "Özetleme ile sentez farkı nedir?",
+    "c": "Özetleme kaynakları tek tek anlatır; sentez onları ortak temalar altında ilişkilendirir."
+   },
+   {
+    "s": "Sınırlılıklar hangi bölümde tartışılır?",
+    "c": "Genellikle tartışma bölümünde."
+   },
+   {
+    "s": "Bir yazarın fikrini kendi sözlerinle yazarsan atıf gerekir mi?",
+    "c": "Evet."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince en az on kaynağı temalara göre sentezleyip bulgularını sınırlılıklarıyla birlikte akademik bir metinde sunabilirsin."
+ }
+}

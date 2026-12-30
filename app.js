@@ -43,7 +43,8 @@ const cache = {
   catalogOffers: [],
 };
 
-const catalogState = { q: "", kind: "programs", level: "all", city: "all", page: 1, pageSize: 48 };
+const PINNED_UNIVERSITY = "TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ";
+const catalogState = { uni: null, dept: null, q: "", kind: "universities", level: "all", city: "all", page: 1, pageSize: 48 };
 let catalogLoaded = false;
 const catalogMeta = { offers: 0, universities: 0, programs: 0, levels: { "Lisans": 0, "Ön Lisans": 0 } };
 const LOCAL_CACHE_PREFIX = "notora_live_cache_v1_";
@@ -221,16 +222,28 @@ function noteCard(note) {
   `;
 }
 
+const isPastEvent = (event) => new Date(event.event_date) < new Date();
+
+// Yaklaşanlar en yakından başlar; geçmişler sonda, en yenisi önde.
+function sortEvents(events) {
+  return [...events].sort((a, b) => {
+    const past = isPastEvent(a) - isPastEvent(b);
+    if (past) return past;
+    const diff = new Date(a.event_date) - new Date(b.event_date);
+    return isPastEvent(a) ? -diff : diff;
+  });
+}
+
 function eventCard(event) {
   const date = new Date(event.event_date);
   return `
-    <article class="event">
+    <article class="event${isPastEvent(event) ? " past" : ""}">
       <div class="event-date">
         ${date.toLocaleDateString("tr-TR", { day: "2-digit" })}
-        <small>${date.toLocaleDateString("tr-TR", { month: "short" })}</small>
+        <small>${date.toLocaleDateString("tr-TR", { month: "short", year: "2-digit" })}</small>
       </div>
       <div class="event-main">
-        <b>${escapeHtml(event.title)}</b>
+        <b>${escapeHtml(event.title)}${isPastEvent(event) ? ' <span class="event-past">Geçmiş</span>' : ""}</b>
         <small>
           ${escapeHtml(event.organizer)} · ${escapeHtml(event.category)}
           ${event.deadline_date ? " · Son tarih " + new Date(event.deadline_date).toLocaleDateString("tr-TR") : ""}
@@ -339,10 +352,10 @@ async function fetchEvents() {
     .from("academic_events")
     .select("*")
     .order("event_date", { ascending: true })
-    .limit(16);
+    .limit(200);
 
   if (error) throw error;
-  return data || [];
+  return sortEvents(data || []);
 }
 
 async function loadAll() {
@@ -379,7 +392,7 @@ async function loadAll() {
   $("#resultsLoading").style.display = "none";
 
   const successful = [resources, notes, events].some((item) => item.status === "fulfilled");
-  $("#lastSync").textContent = successful
+  if ($("#lastSync")) $("#lastSync").textContent = successful
     ? "Canlı veri kontrolü: " +
       new Date().toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" })
     : "Canlı bağlantı bekleniyor · önbellekteki veriler gösteriliyor";
@@ -411,6 +424,8 @@ function renderResults() {
   }
 
   if (state.q && state.tab === "all") {
+    const term = state.q.toLocaleLowerCase("tr-TR");
+    markup += cache.events.filter((item) => item.title.toLocaleLowerCase("tr-TR").includes(term)).map(eventCard).join("");
     markup += cache.catalog.map(catalogCard).join("");
   }
 
@@ -437,10 +452,6 @@ function renderResults() {
 }
 
 function updateStats() {
-  $("#statResources").textContent = compact(cache.resources.length);
-  $("#statNotes").textContent = compact(cache.notes.length);
-  $("#statEvents").textContent = compact(cache.events.length);
-
   $("#officialCount").textContent =
     cache.resources.filter((item) => item.authority === "official").length;
   $("#externalCount").textContent =
@@ -450,7 +461,7 @@ function updateStats() {
 
 function renderEvents() {
   $("#eventsList").innerHTML = cache.events.length
-    ? cache.events.slice(0, 8).map(eventCard).join("")
+    ? cache.events.map(eventCard).join("")
     : '<div class="loading">Yaklaşan kayıt bulunamadı.</div>';
 }
 
@@ -573,6 +584,61 @@ function catalogLevelOverview() {
   ];
   return '<div class="catalog-level-overview">'+cards.map((card)=>'<article class="catalog-level-overview-card"><span class="catalog-level-icon">'+card.icon+'</span><span class="source-badge official">'+escapeHtml(card.status)+'</span><h3>'+escapeHtml(card.title)+'</h3><p>'+escapeHtml(card.text)+'</p><button class="secondary-btn" type="button" data-education-level="'+card.key+'">Bu düzeyi aç</button></article>').join("")+'</div>';
 }
+const noteKey = (value) =>
+  String(value ?? "").toLocaleLowerCase("tr-TR").replace(/\(.*?\)|üniversitesi|üniv\.?|[^a-zçğıöşü0-9]/g, "");
+
+// Seçilen okulun bölümleri; bölüm seçilince o bölüme ait yayınlanmış notlar.
+async function renderUniversity(grid) {
+  const index = catalogState.uni;
+  const university = cache.universities[index];
+  const info = $("#catalogResultInfo");
+  const back = (target, label) => '<button class="secondary-btn" type="button" data-uni-back="' + target + '" style="grid-column:1/-1;justify-self:start">← ' + label + '</button>';
+  const message = (text) => '<div class="loading" style="grid-column:1/-1">' + text + '</div>';
+  renderCatalogPagination(0);
+  $("#catalogPageInfo").textContent = "";
+
+  const departments = new Map();
+  cache.catalogOffers.forEach((offer) => {
+    const program = cache.programs[offer[1]];
+    if (offer[0] === index && program) departments.set(program.name + "|" + program.level, program);
+  });
+
+  if (!catalogState.dept) {
+    const q = catalogState.q.toLocaleLowerCase("tr-TR").trim();
+    const rows = [...departments.values()]
+      .filter((item) => !q || item.name.toLocaleLowerCase("tr-TR").includes(q))
+      .sort((a, b) => a.name.localeCompare(b.name, "tr"));
+    info.textContent = university.name + " · " + rows.length + " bölüm / program";
+    grid.innerHTML = back("list", "Tüm üniversiteler") + (rows.map((item) =>
+      '<article class="catalog-card" role="button" tabindex="0" style="cursor:pointer" data-dept="' + escapeHtml(item.name) + '"><div class="catalog-card-top"><span class="catalog-badge">' + escapeHtml(item.level) + '</span><span class="catalog-city">' + escapeHtml(item.score_type || "—") + '</span></div><h3>' + escapeHtml(item.name) + '</h3><p>Ders notlarını gör →</p></article>'
+    ).join("") || message("Aramana uygun bölüm bulunamadı."));
+    return;
+  }
+
+  const dept = catalogState.dept;
+  info.textContent = university.name + " · " + dept;
+  grid.innerHTML = back("departments", "Bölümler") + message("Notlar yükleniyor…");
+  const { data, error } = await db.from("notes").select("*").eq("status", "published");
+  if (catalogState.uni !== index || catalogState.dept !== dept || catalogState.kind !== "universities") return;
+  if (error) {
+    grid.innerHTML = back("departments", "Bölümler") + message("Notlar şu an yüklenemedi.");
+    return;
+  }
+
+  const uniKey = noteKey(university.name);
+  const notes = (data || []).filter((note) => {
+    const key = noteKey(note.university);
+    return key && (uniKey.includes(key) || key.includes(uniKey)) && noteKey(note.department) === noteKey(dept);
+  });
+
+  grid.innerHTML = back("departments", "Bölümler") + (notes.map((note) => {
+    const link = note.file_path
+      ? '<a class="secondary-btn" target="_blank" rel="noopener" href="' + escapeHtml(SUPABASE_URL + "/storage/v1/object/public/note-files/" + note.file_path.split("/").map(encodeURIComponent).join("/")) + '">Notu aç ↗</a>'
+      : "<small>Dosya eklenmemiş</small>";
+    return '<article class="catalog-card"><div class="catalog-card-top"><span class="catalog-badge">' + escapeHtml(note.content_type) + '</span><span class="catalog-city">' + escapeHtml(note.study_year || "-") + '. sınıf</span></div><h3>' + escapeHtml(note.title) + '</h3><p>' + escapeHtml(note.description || "") + '</p><div class="catalog-meta">' + link + '</div></article>';
+  }).join("") || message("Bu okulun henüz yayınlanmış bir notu yok."));
+}
+
 function renderCatalog() {
   const grid=$("#catalogGrid"); if(!grid||!catalogLoaded)return;
   const q=normalizeSearchTerm(catalogState.q).toLocaleLowerCase("tr-TR");
@@ -580,8 +646,9 @@ function renderCatalog() {
   if(catalogState.kind==="levels"){grid.innerHTML=catalogLevelOverview();$("#catalogResultInfo").textContent="5 eğitim düzeyi";renderCatalogPagination(0);return;}
   const paginate=(rows,renderer)=>{const total=rows.length;const pageCount=Math.max(1,Math.ceil(total/catalogState.pageSize));catalogState.page=Math.min(Math.max(1,catalogState.page),pageCount);const begin=(catalogState.page-1)*catalogState.pageSize;grid.innerHTML=rows.slice(begin,begin+catalogState.pageSize).map(renderer).join("")||'<div class="loading" style="grid-column:1/-1">Aramana uygun kayıt bulunamadı.</div>';renderCatalogPagination(total);};
   if(catalogState.kind==="universities"){
-    const rows=cache.universities.map((item,index)=>({...item,index})).filter((item)=>{const haystack=[item.name,item.city,item.type].join(" ").toLocaleLowerCase("tr-TR");return isTurkey(item)&&(!q||haystack.includes(q))&&(catalogState.city==="all"||item.city===catalogState.city);});
-    paginate(rows,(item)=>{const count=cache.catalogOffers.filter((offer)=>offer[0]===item.index&&isTurkey(item)).length;return '<article class="catalog-card"><div class="catalog-card-top"><span class="catalog-badge">'+escapeHtml(item.type)+'</span><span class="catalog-city">'+escapeHtml(item.city||"—")+'</span></div><h3>'+escapeHtml(item.name)+'</h3><p>'+count.toLocaleString("tr-TR")+' program / tercih kaydı</p><div class="catalog-meta"><span>'+escapeHtml(item.region||"Türkiye")+'</span><span>'+CATALOG_SOURCE_YEAR+' verisi</span></div></article>';});
+    if(catalogState.uni!==null){renderUniversity(grid);return;}
+    const rows=cache.universities.map((item,index)=>({...item,index})).filter((item)=>{const haystack=[item.name,item.city,item.type].join(" ").toLocaleLowerCase("tr-TR");return isTurkey(item)&&(!q||haystack.includes(q))&&(catalogState.city==="all"||item.city===catalogState.city);}).sort((a,b)=>(b.name===PINNED_UNIVERSITY)-(a.name===PINNED_UNIVERSITY));
+    paginate(rows,(item)=>{const count=cache.catalogOffers.filter((offer)=>offer[0]===item.index&&isTurkey(item)).length;return '<article class="catalog-card" role="button" tabindex="0" style="cursor:pointer" data-uni="'+item.index+'"><div class="catalog-card-top"><span class="catalog-badge">'+escapeHtml(item.type)+'</span><span class="catalog-city">'+escapeHtml(item.city||"—")+'</span></div><h3>'+escapeHtml(item.name)+'</h3><p>'+count.toLocaleString("tr-TR")+' program / tercih kaydı · Bölümleri gör →</p><div class="catalog-meta"><span>'+escapeHtml(item.region||"Türkiye")+'</span><span>'+CATALOG_SOURCE_YEAR+' verisi</span></div></article>';});
     $("#catalogResultInfo").textContent=rows.length.toLocaleString("tr-TR")+" Türkiye yükseköğretim kurumu";return;
   }
   if(catalogState.kind==="offers"){
@@ -593,79 +660,6 @@ function renderCatalog() {
   const rows=cache.programs.map((item,index)=>({...item,index})).filter((item)=>{const haystack=[item.name,item.level,item.score_type,...(item.faculties||[])].join(" ").toLocaleLowerCase("tr-TR");return turkeyProgramIndexes.has(item.index)&&(!q||haystack.includes(q))&&(catalogState.level==="all"||item.level===catalogState.level);});
   paginate(rows,(item)=>{const count=cache.catalogOffers.filter((offer)=>offer[1]===item.index&&isTurkey(cache.universities[offer[0]])).length;return '<article class="catalog-card"><div class="catalog-card-top"><span class="catalog-badge">'+escapeHtml(item.level)+'</span><span class="catalog-city">'+escapeHtml(item.score_type||"—")+'</span></div><h3>'+escapeHtml(item.name)+'</h3><p>'+count.toLocaleString("tr-TR")+' Türkiye program kaydında yer alıyor · '+escapeHtml(item.duration_years||"—")+' yıl</p><div class="catalog-meta"><span>'+escapeHtml((item.faculties||[]).slice(0,2).join(" · ")||"Fakülte bilgisi yok")+'</span><span>'+CATALOG_SOURCE_YEAR+'</span></div></article>';});
   $("#catalogResultInfo").textContent=rows.length.toLocaleString("tr-TR")+" Türkiye programı";
-}
-
-async function fetchRoadmap(domain, year) {
-  const { data, error } = await db
-    .from("study_catalog")
-    .select("*")
-    .eq("domain", domain)
-    .eq("year_level", year)
-    .order("semester", { ascending: true })
-    .order("subject", { ascending: true });
-
-  if (error) throw error;
-  return data || [];
-}
-
-async function renderRoadmap() {
-  const grid = $("#roadmapGrid");
-  if (!grid) return;
-
-  grid.innerHTML = '<div class="loading" style="grid-column:1/-1">Ders haritası yükleniyor…</div>';
-
-  try {
-    const domain = $("#roadmapDomain").value;
-    const year = Number(document.querySelector(".year-tab.active")?.dataset.year || 1);
-    const items = await fetchRoadmap(domain, year);
-
-    if (!items.length) {
-      grid.innerHTML = '<div class="loading" style="grid-column:1/-1">Bu alan ve sınıf için henüz yol haritası yok.</div>';
-      return;
-    }
-
-    const grouped = new Map();
-
-    items.forEach((item) => {
-      if (!grouped.has(item.subject)) {
-        grouped.set(item.subject, {
-          subject: item.subject,
-          semester: item.semester,
-          topics: [],
-          skills: new Set(),
-        });
-      }
-
-      const subject = grouped.get(item.subject);
-      subject.topics.push(item);
-      if (item.skill) subject.skills.add(item.skill);
-    });
-
-    grid.innerHTML = [...grouped.values()]
-      .map(
-        (subject) => `
-          <article class="roadmap-card">
-            <span class="semester">${subject.semester}. dönem</span>
-            <div class="subject">${escapeHtml(subject.subject)}</div>
-            ${subject.topics
-              .map(
-                (topic) => `
-                  <div class="roadmap-topic">
-                    <b>${escapeHtml(topic.topic)}</b>
-                    <span>${escapeHtml(topic.level)} · ${escapeHtml(topic.roadmap_type === "genel" ? "genel akademik" : "alan")}</span>
-                  </div>
-                `
-              )
-              .join("")}
-            <div class="roadmap-skill">Odak: ${escapeHtml([...subject.skills].join(" · "))}</div>
-          </article>
-        `
-      )
-      .join("");
-  } catch (error) {
-    console.error(error);
-    grid.innerHTML = '<div class="loading" style="grid-column:1/-1">Ders haritası yüklenemedi.</div>';
-  }
 }
 
 async function requireUser() {
@@ -782,7 +776,6 @@ async function shareNote(event) {
   event.currentTarget.reset();
   showToast("Kaynak yayınlandı.");
   await loadAll();
-  renderRoadmap();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
@@ -1197,7 +1190,7 @@ function renderRoute(){
   if($("#commandPageTitle"))$("#commandPageTitle").textContent=routeTitles[route];
   if(route==="defter")window.StudyRoom?.open();
   if(route==="catalog")loadCatalog();
-  if(route==="roadmap")renderRoadmap();
+  if(route==="roadmap"||route==="home")window.renderRoadmap?.();
   if(route==="discover"||route==="calendar")loadAll();
   window.setTimeout(initNotoraMotion, 0);
 }
@@ -1262,15 +1255,47 @@ function applySharedView() {
 }
 
 
+function openUniversityItem(event) {
+  const uni = event.target.closest("[data-uni]");
+  const dept = event.target.closest("[data-dept]");
+  const back = event.target.closest("[data-uni-back]");
+  if (!uni && !dept && !back) return;
+  if (uni) catalogState.uni = Number(uni.dataset.uni);
+  if (dept) catalogState.dept = dept.dataset.dept;
+  if (back) {
+    if (back.dataset.uniBack === "list") catalogState.uni = null;
+    catalogState.dept = null;
+  }
+  if (uni || back) {
+    catalogState.q = "";
+    $("#catalogSearch").value = "";
+  }
+  renderCatalog();
+}
+
 function bindCatalogEvents() {
+  $("#catalogGrid")?.addEventListener("click", openUniversityItem);
+  $("#catalogGrid")?.addEventListener("keydown", (event) => { if (event.key === "Enter" && event.target.matches("[data-uni],[data-dept]")) openUniversityItem(event); });
   $("#catalogSearch")?.addEventListener("input",(event)=>{catalogState.q=event.target.value;catalogState.page=1;renderCatalog();});
   $("#catalogLevel")?.addEventListener("change",(event)=>{catalogState.level=event.target.value;catalogState.page=1;renderCatalog();});
-  $("#catalogCity")?.addEventListener("change",(event)=>{catalogState.city=event.target.value;catalogState.page=1;renderCatalog();});
-  $$(".catalog-tab").forEach((button)=>button.addEventListener("click",()=>{$$(".catalog-tab").forEach((item)=>item.classList.remove("active"));button.classList.add("active");catalogState.kind=button.dataset.kind;catalogState.page=1;$("#catalogCity")?.classList.toggle("hidden",!["universities","offers"].includes(catalogState.kind));$("#catalogLevel")?.classList.toggle("hidden",catalogState.kind==="universities"||catalogState.kind==="levels");renderCatalog();}));
+  $("#catalogCity")?.addEventListener("change",(event)=>{catalogState.city=event.target.value;catalogState.page=1;catalogState.uni=null;catalogState.dept=null;renderCatalog();});
+  $$(".catalog-tab").forEach((button)=>button.addEventListener("click",()=>{$$(".catalog-tab").forEach((item)=>item.classList.remove("active"));button.classList.add("active");catalogState.kind=button.dataset.kind;catalogState.page=1;catalogState.uni=null;catalogState.dept=null;catalogState.q="";if($("#catalogSearch"))$("#catalogSearch").value="";$("#catalogCity")?.classList.toggle("hidden",!["universities","offers"].includes(catalogState.kind));$("#catalogLevel")?.classList.toggle("hidden",catalogState.kind==="universities"||catalogState.kind==="levels");renderCatalog();}));
   $("#catalogPagination")?.addEventListener("click",(event)=>{const button=event.target.closest("[data-catalog-page]");if(!button||button.disabled)return;catalogState.page=Number(button.dataset.catalogPage);renderCatalog();});
   $("#catalogGrid")?.addEventListener("click",(event)=>{const levelButton=event.target.closest("[data-education-level]");if(!levelButton)return;const key=levelButton.dataset.educationLevel;if(key==="undergrad"||key==="associate"){catalogState.kind="programs";catalogState.level=key==="associate"?"Ön Lisans":"Lisans";catalogState.page=1;$$(".catalog-tab").forEach((item)=>item.classList.toggle("active",item.dataset.kind==="programs"));if($("#catalogLevel"))$("#catalogLevel").value=catalogState.level;renderCatalog();}else showToast("Bu düzey için resmî veri eklenmeden sayı gösterilmiyor; kaynak alanı hazır.");});
   $$(".level-card").forEach((button)=>button.addEventListener("click",()=>{$$(".level-card").forEach((item)=>item.classList.remove("active"));button.classList.add("active");const view=button.dataset.levelView;if(view==="undergraduate"){catalogState.kind="programs";catalogState.level="all";}else catalogState.kind="levels";catalogState.page=1;$$(".catalog-tab").forEach((item)=>item.classList.toggle("active",item.dataset.kind===catalogState.kind));renderCatalog();}));
 }
+// Arama ana sayfadan yapılınca sonuçların olduğu Keşfet sayfasına geçer.
+function runSearch(query) {
+  state.q = query.trim();
+  state.tab = "all";
+  $$(".tab").forEach((button) => button.classList.toggle("active", button.dataset.tab === "all"));
+  if (currentRoute() === "discover") loadAll();
+  else {
+    window.location.hash = "#/discover";
+    window.scrollTo(0, 0);
+  }
+}
+
 function bindEvents() {
   [
     ["department", "departmentSelect"],
@@ -1291,15 +1316,13 @@ function bindEvents() {
 
   $("#searchForm").addEventListener("submit", (event) => {
     event.preventDefault();
-    state.q = $("#searchInput").value.trim();
-    loadAll();
+    runSearch($("#searchInput").value);
   });
 
   $$(".hint").forEach((button) => {
     button.addEventListener("click", () => {
       $("#searchInput").value = button.dataset.query;
-      state.q = button.dataset.query;
-      loadAll();
+      runSearch(button.dataset.query);
     });
   });
 
@@ -1309,15 +1332,6 @@ function bindEvents() {
       button.classList.add("active");
       state.tab = button.dataset.tab;
       loadAll();
-    });
-  });
-
-  $("#roadmapDomain")?.addEventListener("change", renderRoadmap);
-  document.querySelectorAll(".year-tab").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".year-tab").forEach((item) => item.classList.remove("active"));
-      button.classList.add("active");
-      renderRoadmap();
     });
   });
 
@@ -1366,10 +1380,8 @@ function bindEvents() {
     if (saveButton) toggleSave(Number(saveButton.dataset.noteSave));
     if (rateButton) rateNote(Number(rateButton.dataset.noteRate));
     if (roadmapButton) {
-      $("#roadmapDomain").value = roadmapButton.dataset.domain;
-      document.querySelectorAll(".year-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.year === roadmapButton.dataset.year));
-      document.querySelector("#roadmap")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      renderRoadmap();
+      setPath({ domain: roadmapButton.dataset.domain, year: Number(roadmapButton.dataset.year) });
+      window.location.hash = "#/roadmap";
     }
   });
 
@@ -1422,7 +1434,7 @@ function bindEvents() {
   $("#authProfileBtn")?.addEventListener("click", () => $("#authBtn")?.click());
   window.addEventListener("hashchange", renderRoute);
 
-  $("#reportBtn").addEventListener("click", () => {
+  $("#reportBtn")?.addEventListener("click", () => {
     showToast("Kaynak raporlama modülü yönetim paneline bağlanacak.");
   });
 
@@ -1484,5 +1496,5 @@ authSubscription = db.auth.onAuthStateChange((_event, session) => {
   await refreshAuthUi();
   await loadPreferences();
   renderTodayFocus();
-  await Promise.allSettled([loadAll(), renderRoadmap(), loadCatalog()]);
+  await Promise.allSettled([loadAll(), loadCatalog()]);
 })();

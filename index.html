@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="styles.css?v=11"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=13"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body data-theme="light">
 <div class="shell">
@@ -36,67 +36,17 @@
   </div>
 </aside>
 <div class="app-content">
-<header class="command-bar">
-  <div class="command-left"><span class="command-kicker">NOTORA / STUDENT WORKSPACE</span><span class="command-title" id="commandPageTitle">Ana Sayfa</span></div>
-  <div class="command-right"><span class="command-status"><i></i> Sistem hazır</span></div>
-</header>
-
-
 <main>
 <section class="page-view" data-route="home" id="pageHome">
-  <section class="hero panel">
-    <div class="hero-main">
-      <div class="eyebrow">Kişisel öğrenci merkezi · kaynak + plan + ilerleme</div>
-      <h1>Bugünkü adımını bil,<br><em>hedefe doğru ilerle.</em></h1>
-      <p>Notora; bölümünü, sınıfını ve hedefini seçtiğinde sana uygun kaynakları, yol haritasını ve günlük çalışma adımlarını tek çalışma alanında toplar.</p>
-      <div class="personal-welcome" id="personalWelcome">
-        <div><strong>Hoş geldin</strong><span>Profilini tamamladığında ana sayfa sana göre şekillenecek.</span></div>
-        <a class="secondary-btn" href="#/profile" data-route-link="profile">Profilimi ayarla</a>
-      </div>
-      <form class="global-search" id="searchForm">
-        <span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Örn. “lineer cebir”, “staj”, “burs”, “ALES”…" aria-label="Notora'da ara"><button class="primary-btn" type="submit">Ara</button>
-      </form>
-      <div class="search-hints"><button class="hint" data-query="lineer cebir">lineer cebir</button><button class="hint" data-query="staj">staj</button><button class="hint" data-query="burs">burs</button><button class="hint" data-query="ALES">ALES</button><button class="hint" data-query="algoritma">algoritma</button></div>
-      <div class="trust-strip"><span>RESMÎ kaynaklar etiketlenir</span><span>ÖĞRENCİ katkıları ayrı gösterilir</span><span>İLERLEME cihazında korunur</span></div>
-    </div>
-    <aside class="hero-side">
-      <div class="hero-motion" aria-hidden="true">
-        <div class="motion-orbit orbit-one"></div>
-        <div class="motion-orbit orbit-two"></div>
-        <div class="motion-core"></div>
-        <span class="motion-dot dot-one"></span>
-        <span class="motion-dot dot-two"></span>
-        <span class="motion-dot dot-three"></span>
-        <div class="motion-label"><span>FOCUS LOOP</span><b>25 → 5 → 25</b></div>
-      </div>
-      <div class="status-card status-card-live"><div><span class="live-dot"></span><b>Bilgi akışı</b><span class="status-chip">CANLI</span></div><small id="lastSync">Kaynaklar yükleniyor…</small></div>
-      <div class="hero-stats">
-        <div><small>Doğrulanmış kaynak</small><strong id="statResources">—</strong><span>akademik bağlantı</span></div>
-        <div><small>Öğrenci notları</small><strong id="statNotes">—</strong><span>topluluk kaynağı</span></div>
-        <div><small>Yaklaşan</small><strong id="statEvents">—</strong><span>sınav & fırsat</span></div>
-        <div><small>Türkiye kurumları</small><strong id="heroUniversityCount">—</strong><span>yükseköğretim kataloğu</span></div>
-      </div>
-    </aside>
+  <section class="panel home-search">
+    <h1>Bölümünü ve sınıfını seç, ders notların hazır.</h1>
+    <form class="global-search" id="searchForm">
+      <span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Konu, sınav veya kaynak ara" aria-label="Notora'da ara"><button class="primary-btn" type="submit">Ara</button>
+    </form>
   </section>
-
-  <section class="quick-grid">
-    <a class="quick-card" href="#/discover" data-route-link="discover"><span>01</span><div><b>Kaynak bul</b><small>Ders, konu ve sınav kaynaklarını tek yerde keşfet.</small></div>↗</a>
-    <a class="quick-card" href="#/roadmap" data-route-link="roadmap"><span>02</span><div><b>Yol haritanı aç</b><small>Sınıfını seç ve hangi konunun sıradaki adım olduğunu gör.</small></div>↗</a>
-    <a class="quick-card" href="#/tools" data-route-link="tools"><span>03</span><div><b>Çalışma oturumu başlat</b><small>Pomodoro, GANO ve günlük görevlerini yönet.</small></div>↗</a>
-    <a class="quick-card" href="#/profile" data-route-link="profile"><span>04</span><div><b>Kendine göre ayarla</b><small>Hedef, bölüm, tempo ve görünümü kişiselleştir.</small></div>↗</a>
-  </section>
-
-  <section class="panel progress-panel">
-    <div class="section-head"><div><span class="eyebrow">Bugünün basamağı</span><h2>Başarıyı tek büyük hedef değil, küçük adımlar olarak kur.</h2><p>Notora sana her girişte bir sonraki uygulanabilir adımı göstermek için kişisel hedeflerini ve çalışma tercihlerini kullanır.</p></div></div>
-    <div class="progress-steps" id="homeProgressSteps">
-      <div class="progress-step active"><span>1</span><div><b>Hedefini belirle</b><small>Ne için çalıştığını netleştir.</small></div></div>
-      <div class="progress-line"></div>
-      <div class="progress-step"><span>2</span><div><b>Bölümünü seç</b><small>İlgili kaynakları daralt.</small></div></div>
-      <div class="progress-line"></div>
-      <div class="progress-step"><span>3</span><div><b>Günlük oturumunu tamamla</b><small>25–50 dk odakla ilerle.</small></div></div>
-      <div class="progress-line"></div>
-      <div class="progress-step"><span>4</span><div><b>Eksiklerini kapat</b><small>Yol haritasından sıradaki konuyu aç.</small></div></div>
-    </div>
+  <section class="panel">
+    <div class="roadmap-controls"><select class="path-domain" aria-label="Alan"><option value="Genel Akademik">Genel Akademik</option><option value="Bilgisayar">Bilgisayar</option><option value="Mühendislik">Mühendislik</option><option value="Elektrik-Elektronik">Elektrik-Elektronik</option><option value="İktisat">İktisat</option><option value="İşletme">İşletme</option><option value="Hukuk">Hukuk</option><option value="Sağlık">Sağlık</option><option value="Fen Bilimleri">Fen Bilimleri</option><option value="Sosyal Bilimler">Sosyal Bilimler</option></select><div class="year-tabs"><button class="year-tab active" type="button" data-year="1">1. sınıf</button><button class="year-tab" type="button" data-year="2">2. sınıf</button><button class="year-tab" type="button" data-year="3">3. sınıf</button><button class="year-tab" type="button" data-year="4">4. sınıf</button></div></div>
+    <div class="path-board"></div>
   </section>
 </section>
 
@@ -129,21 +79,14 @@
       <div><span>Program–üniversite kaydı</span><strong id="catalogOfferCount">—</strong></div>
       <div><span>Veri yılı</span><strong>2025</strong></div>
     </div>
-    <div class="catalog-level-strip" id="catalogLevelStrip">
-      <button class="level-card active" data-level-view="undergraduate"><span>01</span><b>Ön Lisans + Lisans</b><small>Mevcut katalog verisi</small></button>
-      <button class="level-card" data-level-view="graduate"><span>02</span><b>Yüksek Lisans</b><small>Veri katmanı hazır</small></button>
-      <button class="level-card" data-level-view="doctorate"><span>03</span><b>Doktora</b><small>Veri katmanı hazır</small></button>
-      <button class="level-card" data-level-view="highschool"><span>04</span><b>Lise</b><small>Kaynak merkezi</small></button>
-    </div>
     <div class="catalog-toolbar">
       <div class="catalog-tabs">
-        <button class="catalog-tab active" data-kind="programs" type="button">Bölümler / Programlar</button>
-        <button class="catalog-tab" data-kind="universities" type="button">Üniversiteler</button>
+        <button class="catalog-tab" data-kind="programs" type="button">Bölümler / Programlar</button>
+        <button class="catalog-tab active" data-kind="universities" type="button">Üniversiteler</button>
         <button class="catalog-tab" data-kind="offers" type="button">Program–Üniversite</button>
-        <button class="catalog-tab" data-kind="levels" type="button">Eğitim düzeyleri</button>
       </div>
       <input id="catalogSearch" type="search" placeholder="Örn. Bilgisayar Mühendisliği, İstanbul, Koç…" aria-label="Üniversite ve bölüm kataloğunda ara">
-      <select id="catalogLevel"><option value="all">Tüm yükseköğretim</option><option value="Lisans">Lisans</option><option value="Ön Lisans">Ön Lisans</option></select>
+      <select id="catalogLevel" class="hidden"><option value="all">Tüm yükseköğretim</option><option value="Lisans">Lisans</option><option value="Ön Lisans">Ön Lisans</option></select>
       <select id="catalogCity"><option value="all">Tüm şehirler</option></select>
     </div>
     <div class="catalog-result-line"><span id="catalogResultInfo">Katalog yükleniyor…</span><span id="catalogPageInfo">—</span></div>
@@ -155,17 +98,16 @@
 
 <section class="page-view" data-route="roadmap" id="pageRoadmap">
   <section class="panel roadmap-panel">
-    <div class="section-head"><div><span class="eyebrow">Ders haritası</span><h2>Sınıfını ve alanını seç; sıradaki öğrenme basamağını gör.</h2><p>Bu harita genel akademik yol haritasıdır. Üniversite ve programa göre ders içerikleri değişebilir.</p></div></div>
-    <div class="roadmap-controls"><select id="roadmapDomain"><option value="Genel Akademik">Genel Akademik</option><option value="Bilgisayar">Bilgisayar</option><option value="Mühendislik">Mühendislik</option><option value="Elektrik-Elektronik">Elektrik-Elektronik</option><option value="İktisat">İktisat</option><option value="İşletme">İşletme</option><option value="Hukuk">Hukuk</option><option value="Sağlık">Sağlık</option><option value="Fen Bilimleri">Fen Bilimleri</option><option value="Sosyal Bilimler">Sosyal Bilimler</option></select><div class="year-tabs"><button class="year-tab active" data-year="1">1. sınıf</button><button class="year-tab" data-year="2">2. sınıf</button><button class="year-tab" data-year="3">3. sınıf</button><button class="year-tab" data-year="4">4. sınıf</button></div></div>
-    <div id="roadmapGrid" class="roadmap-grid"></div>
+    <div class="section-head"><div><span class="eyebrow">Ders haritası</span><h2>Konu konu ilerle.</h2><p>Her konuda not, örnek ve kendini sınama soruları var. Genel bir haritadır; okulunun ders planı farklı olabilir.</p></div></div>
+    <div class="roadmap-controls"><select id="roadmapDomain" class="path-domain" aria-label="Alan"><option value="Genel Akademik">Genel Akademik</option><option value="Bilgisayar">Bilgisayar</option><option value="Mühendislik">Mühendislik</option><option value="Elektrik-Elektronik">Elektrik-Elektronik</option><option value="İktisat">İktisat</option><option value="İşletme">İşletme</option><option value="Hukuk">Hukuk</option><option value="Sağlık">Sağlık</option><option value="Fen Bilimleri">Fen Bilimleri</option><option value="Sosyal Bilimler">Sosyal Bilimler</option></select><div class="year-tabs"><button class="year-tab active" type="button" data-year="1">1. sınıf</button><button class="year-tab" type="button" data-year="2">2. sınıf</button><button class="year-tab" type="button" data-year="3">3. sınıf</button><button class="year-tab" type="button" data-year="4">4. sınıf</button></div></div>
+    <div class="path-board"></div>
   </section>
-  <section class="panel ladder-panel"><div class="section-head"><div><span class="eyebrow">Başarı sistemi</span><h2>Her gün tek basamak.</h2></div></div><div class="ladder-grid"><div><span>01</span><b>Keşfet</b><small>Doğru kaynağı bul.</small></div><div><span>02</span><b>Planla</b><small>Konuyu küçük görevlere böl.</small></div><div><span>03</span><b>Odaklan</b><small>Zaman bloklarıyla çalış.</small></div><div><span>04</span><b>Tekrarla</b><small>Eksiklerini kapat ve ölç.</small></div><div><span>05</span><b>Paylaş</b><small>İşe yarayan notu topluluğa bırak.</small></div></div></section>
 </section>
 
 <section class="page-view" data-route="calendar" id="pageCalendar">
   <section class="two-col">
     <section class="panel calendar-panel"><div class="section-head"><div><span class="eyebrow">Yaklaşanlar</span><h2>Takvim, sınav ve fırsatları kaçırma.</h2><p>Resmî kaynaklardan gelen önemli tarihleri tek çalışma ekranına getir.</p></div><a class="secondary-btn" href="https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR" target="_blank" rel="noopener">ÖSYM takvimini aç</a></div><div id="eventsList" class="events-list"><div class="loading">Takvim yükleniyor…</div></div></section>
-    <aside class="panel source-panel"><span class="eyebrow">Kaynak güveni</span><h2>Bilginin izini kaybetme.</h2><p>Kaynağın türünü, tarihini ve topluluk katkısı olup olmadığını açıkça gör.</p><div class="source-stats"><div><b id="officialCount">—</b><span>resmî</span></div><div><b id="externalCount">—</b><span>doğrulanmış dış</span></div><div><b id="communityCount">—</b><span>öğrenci</span></div></div><button class="secondary-btn full" id="reportBtn">Bozuk / eski kaynak bildir</button></aside>
+    <aside class="panel source-panel"><span class="eyebrow">Kaynak güveni</span><h2>Bilginin izini kaybetme.</h2><p>Kaynağın türünü, tarihini ve topluluk katkısı olup olmadığını açıkça gör.</p><div class="source-stats"><div><b id="officialCount">—</b><span>resmî</span></div><div><b id="externalCount">—</b><span>doğrulanmış dış</span></div><div><b id="communityCount">—</b><span>öğrenci</span></div></div></aside>
   </section>
 </section>
 
@@ -204,21 +146,18 @@
       <div class="section-head"><div><span class="eyebrow">Kişisel merkez</span><h2>Sana göre ayarla.</h2><p>Bu tercihler hesabına bağlanır; giriş yapmadan da cihazında çalışmaya devam eder.</p></div></div>
       <form id="preferencesForm" class="preferences-form">
         <div class="form-grid">
-          <label>Eğitim düzeyi<select id="prefEducationLevel"><option>Lise</option><option>Ön Lisans</option><option>Lisans</option><option>Yüksek Lisans</option><option>Doktora</option></select></label>
           <label>Üniversite<input id="prefUniversity" placeholder="Örn. Kocaeli Üniversitesi"></label>
           <label>Bölüm / alan<input id="prefDepartment" placeholder="Örn. Kimya"></label>
           <label>Sınıf / seviye<select id="prefYear"><option value="">Belirtmek istemiyorum</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
           <label>Hedef<input id="prefGoal" placeholder="Örn. GANO 3.20 / YKS / ALES / staj"></label>
           <label>Günlük çalışma süresi<select id="prefDailyMinutes"><option value="25">25 dk</option><option value="50">50 dk</option><option value="90">90 dk</option><option value="120">120 dk</option><option value="180">180 dk+</option></select></label>
-          <label>Odak modu<select id="prefFocusMode"><option value="pomodoro">Pomodoro 25 dk</option><option value="deep">Derin çalışma 50 dk</option><option value="short">Kısa sprint 15 dk</option></select></label>
           <label>Görünüm<select id="prefTheme"><option value="system">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label>
-          <label class="full">Öncelikli konular<input id="prefTopics" placeholder="Virgülle ayır: matematik, programlama, kimya"></label>
         </div>
         <button class="primary-btn" type="submit">Tercihleri kaydet</button>
         <span class="form-status" id="preferencesStatus"></span>
       </form>
     </section>
-    <aside class="panel profile-side"><span class="eyebrow">Kişisel alan</span><h3 id="profileTitle">Öğrenci</h3><p id="profileSummary">Profilini doldurduğunda önerilerin daha kişisel hale gelir.</p><div class="profile-actions"><button class="secondary-btn" id="authProfileBtn">Giriş / Hesap</button><button class="ghost-btn" id="shareProfileBtn">Profil görünümünü paylaş</button><button class="text-btn" id="signOutBtn" type="button">Çıkış yap</button></div><div class="preference-chips" id="preferenceChips"></div></aside>
+    <aside class="panel profile-side"><span class="eyebrow">Kişisel alan</span><h3 id="profileTitle">Öğrenci</h3><p id="profileSummary">Profilini doldurduğunda önerilerin daha kişisel hale gelir.</p><div class="profile-actions"><button class="secondary-btn" id="authProfileBtn">Giriş / Hesap</button><button class="text-btn" id="signOutBtn" type="button">Çıkış yap</button></div><div class="preference-chips" id="preferenceChips"></div></aside>
   </section>
 </section>
 </main>
@@ -228,7 +167,9 @@
 <div class="modal hidden" id="authModal"><div class="modal-backdrop" data-close></div><div class="modal-card"><button class="modal-close" data-close>×</button><span class="eyebrow">Notora hesabı</span><h3 id="authTitle">Giriş yap</h3><p class="modal-sub">Kaynak paylaşmak ve kişisel çalışma alanını senkronlamak için hesabını kullan.</p><form id="authForm"><label>E-posta<input id="authEmail" type="email" required autocomplete="email"></label><label>Şifre<div class="password-field"><input id="authPassword" type="password" minlength="6" required autocomplete="current-password"><button type="button" id="authPasswordToggle" class="password-toggle">Göster</button></div></label><label id="authNameWrap" class="hidden">Ad Soyad<input id="authName" autocomplete="name"></label><button class="primary-btn full" id="authSubmit" type="submit">Giriş Yap</button></form><div id="authMessage" class="auth-message" aria-live="polite"></div><button class="text-btn switch" id="authSwitch">Hesabın yok mu? Kayıt ol</button></div></div>
 <div class="modal hidden" id="shareModal"><div class="modal-backdrop" data-close></div><div class="modal-card wide"><button class="modal-close" data-close>×</button><span class="eyebrow">Topluluğa katkı</span><h3>Kaynak paylaş</h3><form id="shareForm"><div class="form-grid"><label>Başlık<input name="title" required></label><label>Bölüm<input name="department" required placeholder="Örn. Bilgisayar Mühendisliği"></label><label>Sınıf<select name="study_year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Konu<input name="topic"></label><label>Tür<select name="content_type"><option>Ders Notu</option><option>Sınav Hazırlık</option><option>Özet</option><option>Slayt</option></select></label><label>Üniversite<input name="university"></label><label class="full">Açıklama<textarea name="description" rows="3"></textarea></label><label class="file full">Dosya<input name="file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" required><small>PDF, Word, PowerPoint veya TXT</small></label></div><button class="primary-btn full" type="submit">Yükle ve yayınla</button></form></div></div>
 <div class="modal hidden" id="readerModal"><div class="modal-backdrop" data-close></div><div class="modal-card wide reader-card"><button class="modal-close" data-close>×</button><span class="eyebrow">Notora içi görüntüleme</span><h3 id="readerTitle">Kaynak</h3><p id="readerMeta" class="modal-sub"></p><iframe id="readerFrame" title="Not görüntüleyici"></iframe><div id="readerFallback" class="reader-fallback hidden"></div></div></div>
+<div class="modal hidden" id="topicModal"><div class="modal-backdrop" data-close></div><div class="modal-card wide topic-card"><button class="modal-close" data-close>×</button><span class="eyebrow" id="topicMeta"></span><h3 id="topicTitle"></h3><div id="topicBody"></div><div class="topic-actions"><button class="primary-btn" id="topicDone" type="button"></button><button class="secondary-btn" id="topicSave" type="button">Defterime ekle</button></div></div></div>
 <div class="toast" id="toast" aria-live="polite"></div>
-<script src="app.js?v=11"></script>
-<script src="study-room.js?v=10"></script>
+<script src="app.js?v=15"></script>
+<script src="study-room.js?v=11"></script>
+<script src="roadmap.js?v=1"></script>
 </body></html>

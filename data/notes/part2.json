@@ -1,0 +1,810 @@
+{
+ "65": {
+  "ozet": "Akademik yazıda her paragraf tek bir fikri savunur ve başkasına ait bilgiler kaynağıyla verilir. Bu, yazını hem anlaşılır hem de denetlenebilir yapar.",
+  "maddeler": [
+   "Paragraf yapısı: konu cümlesi (ana iddia), destek (kanıt, veri, alıntı), açıklama (kanıt iddiayı nasıl destekliyor) ve kapanış ya da geçiş cümlesi.",
+   "Bir paragrafta bir ana fikir olur; yeni bir fikre geçince yeni paragraf açılır.",
+   "Doğrudan alıntı tırnak içinde verilir ve sayfa numarası yazılır; başka sözlerle aktarımda (parafraz) da kaynak gösterilir.",
+   "Metin içinde gösterilen her kaynak kaynakçada yer alır.",
+   "Net yazmak için kısa cümleler kur, terimi ilk geçtiği yerde tanımla ve dayanağı olmayan genellemelerden kaçın."
+  ],
+  "ornek": "Konu cümlesi: Düzenli uyku öğrenmeyi destekler. Destek: Derste okuduğun bir araştırmanın bulgusunu yazar soyadı ve yılıyla aktarırsın. Açıklama: Uyku sırasında bellek pekiştiği için sınav öncesi sabahlamak verimi düşürebilir. Geçiş: Bu nedenle çalışma planı uyku saatini de içermelidir.",
+  "sorular": [
+   {
+    "s": "Konu cümlesi ne işe yarar?",
+    "c": "Paragrafın ana iddiasını baştan bildirir."
+   },
+   {
+    "s": "Parafraz yaparken kaynak gösterilir mi?",
+    "c": "Evet, fikir başkasına ait olduğu için gösterilir."
+   },
+   {
+    "s": "İyi bir paragrafta kanıttan sonra ne gelmelidir?",
+    "c": "Kanıtın iddiayı nasıl desteklediğini anlatan kendi açıklaman."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince konu cümlesi, kanıt ve açıklaması olan, en az bir kaynağı doğru gösterilmiş 150 kelimelik bir paragraf yazabilirsin."
+ },
+ "57": {
+  "ozet": "Bilgi okuryazarlığı, ihtiyacın olan bilgiyi doğru yerde aramak ve bulduğunun güvenilir olup olmadığını denetlemektir. Ödevde ve günlük hayatta yanlış bilgiye dayanmanı önler.",
+  "maddeler": [
+   "Aramaya net bir soruyla ve 2-3 anahtar kavramla başla; eş anlamlıları ve İngilizce karşılıklarını da dene.",
+   "Arama işleçleri: AND daraltır, OR genişletir, NOT dışlar; tırnak içindeki ifade aynen aranır; site:edu.tr gibi süzgeçler alan adını sınırlar.",
+   "Kaynağı sorgula: Kim yazmış, ne zaman, hangi kurum yayımlamış, amacı ne, dayanağı ne?",
+   "Yanal okuma yap: sayfanın kendi iddialarıyla yetinmeyip yazarı ve siteyi başka bağımsız kaynaklardan araştır.",
+   "Hakemli dergi, resmi istatistik ve üniversite yayını genellikle blog ya da isimsiz paylaşımdan daha güvenilirdir, ama yine de eleştirel okunur.",
+   "Çarpıcı bir iddiada asıl kaynağa (özgün araştırma veya resmi açıklama) kadar geri git."
+  ],
+  "ornek": "Sosyal medyada bir paylaşım, bir yiyeceğin hafızayı iki katına çıkardığını söylüyor. Asıl araştırmayı arıyorsun ve çalışmanın fareler üzerinde yapıldığını görüyorsun. Sonuç: iddia insanlar için kanıtlanmış sayılamaz, paylaşım bulguyu abartmıştır.",
+  "sorular": [
+   {
+    "s": "Aramada OR ne yapar?",
+    "c": "Terimlerden en az birini içeren sonuçları getirerek aramayı genişletir."
+   },
+   {
+    "s": "Yanal okuma nedir?",
+    "c": "Bir kaynağı değerlendirmek için başka bağımsız kaynaklara bakmaktır."
+   },
+   {
+    "s": "Güncel tarih her konuda yeterli güvence midir?",
+    "c": "Hayır; yazar, yayıncı ve kanıt da kontrol edilmelidir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir iddiayı en az iki bağımsız kaynaktan doğrulayıp güvenilirlik kararını gerekçesiyle yazabilirsin."
+ },
+ "19": {
+  "ozet": "Ortalama ve dağılım ölçüleri çok sayıda veriyi birkaç sayıyla özetler, grafikler de bunu görünür kılar. Bunları bilmek yanıltıcı istatistikleri fark etmeni sağlar.",
+  "maddeler": [
+   "Aritmetik ortalama = değerlerin toplamı / değer sayısı; uç değerlerden çok etkilenir.",
+   "Medyan sıralı verinin ortasındaki değerdir, mod en sık görülen değerdir; çarpık veride medyan tipik durumu daha iyi anlatır.",
+   "Açıklık = en büyük değer - en küçük değer; standart sapma değerlerin ortalama çevresinde ne kadar yayıldığını gösterir.",
+   "Grafik seçimi: kategoriler için sütun grafiği, zaman içindeki değişim için çizgi grafiği, sayısal dağılım için histogram, iki değişken ilişkisi için saçılım grafiği.",
+   "Grafiği okurken eksenin sıfırdan başlayıp başlamadığına, birimlere, örneklem büyüklüğüne ve veri kaynağına bak."
+  ],
+  "ornek": "Beş kişinin aylık geliri (bin TL): 20, 22, 23, 25, 60. Ortalama = 150 / 5 = 30, medyan = 23. Tek bir yüksek gelir ortalamayı yukarı çekmiştir; tipik geliri medyan daha iyi anlatır.",
+  "sorular": [
+   {
+    "s": "2, 4, 4, 6, 9 verisinin ortalaması, medyanı ve modu nedir?",
+    "c": "Ortalama 5, medyan 4, mod 4."
+   },
+   {
+    "s": "Standart sapmanın küçük olması ne demektir?",
+    "c": "Değerler ortalamaya yakın toplanmıştır."
+   },
+   {
+    "s": "Sütun grafiğinde dikey eksen sıfırdan başlamazsa ne olabilir?",
+    "c": "Küçük farklar olduğundan büyük görünebilir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir veri setinin ortalamasını, medyanını ve açıklığını hesaplayıp uygun grafikle yorumlayabilirsin."
+ },
+ "30": {
+  "ozet": "İyi bir akademik sunum, tek bir ana mesajı mantıklı bir akışla ve sade slaytlarla anlatır. Bilgini başkalarına aktarabilmek derslerde, projelerde ve iş hayatında gereklidir.",
+  "maddeler": [
+   "Hikâye akışı: problem veya soru, neden önemli, ne yaptın, ne buldun, ne sonuç çıkıyor.",
+   "Bir slayta bir fikir koy; başlığı mümkünse sonucu söyleyen kısa bir cümle yap.",
+   "Uzun paragraf yerine anahtar sözcük, şema ve grafik kullan; yazı arka sıradan okunacak kadar büyük ve kontrastlı olsun.",
+   "Slaytı okuma; dinleyiciye bakarak anlat, önemli noktadan önce kısa bir duraklama yap.",
+   "Süreyi prova ederek ayarla ve olası sorular için kısa yanıtlar hazırla.",
+   "Kullandığın görsel ve verilerin kaynağını slaytta göster."
+  ],
+  "ornek": "5 dakikalık sunum planı: 30 saniye dikkat çekici soru (Sınıfta kaç kişi ders notunu son gece çalışıyor?), 1 dakika problem, 1,5 dakika yöntem (40 öğrencilik anket), 1,5 dakika bulgu grafiği, 30 saniye sonuç ve öneri.",
+  "sorular": [
+   {
+    "s": "Bir slaytta kaç ana fikir olmalı?",
+    "c": "Bir."
+   },
+   {
+    "s": "Sunum süresini nasıl kontrol edersin?",
+    "c": "Sesli prova yapıp süre tutarak."
+   },
+   {
+    "s": "Yanıtını bilmediğin bir soru gelirse ne yaparsın?",
+    "c": "Bilmediğini dürüstçe söyler, araştırıp döneceğini belirtirsin."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince net bir ana mesajı olan, 5 dakikalık ve en fazla 6 slaytlık bir sunum hazırlayıp süresinde anlatabilirsin."
+ },
+ "28": {
+  "ozet": "Araştırma tasarımı, neyi öğrenmek istediğini ve bunu hangi yolla sınayacağını baştan planlamaktır. İyi kurulmamış bir soru, çok veri toplansa bile güvenilir yanıt vermez.",
+  "maddeler": [
+   "İyi araştırma sorusu odaklı, yanıtlanabilir ve sınırları belli olur (kim, nerede, ne zaman).",
+   "Hipotez sınanabilir bir tahmindir; H0 fark ya da ilişki olmadığını, H1 olduğunu söyler.",
+   "Bağımsız değişken etkisi incelenen, bağımlı değişken ölçülen sonuçtur; karıştırıcı değişken ikisini birden etkileyebilir.",
+   "Nicel yöntem (anket, deney) sayısal ölçüm yapar; nitel yöntem (görüşme, gözlem) anlam ve deneyimi derinlemesine inceler.",
+   "Neden-sonuç iddiası için rastgele atamalı deney en güçlü yoldur; yalnız ilişki görmek nedenselliği kanıtlamaz.",
+   "Planda örneklem, veri toplama aracı, analiz yöntemi ve etik onay yer alır."
+  ],
+  "ornek": "Soru: Aralıklı tekrar, birinci sınıf öğrencilerinin terim hatırlamasını artırır mı? Hipotez: Aralıklı çalışan grup bir hafta sonraki testte daha yüksek puan alır. Yöntem: 60 öğrenci rastgele iki gruba ayrılır, toplam süre eşit tutulur, iki grubun test ortalamaları karşılaştırılır.",
+  "sorular": [
+   {
+    "s": "H0 hipotezi ne der?",
+    "c": "İncelenen fark ya da ilişkinin olmadığını söyler."
+   },
+   {
+    "s": "Örnekteki bağımlı değişken nedir?",
+    "c": "Bir hafta sonraki hatırlama testi puanı."
+   },
+   {
+    "s": "Korelasyon nedenselliği kanıtlar mı?",
+    "c": "Hayır; ters nedensellik veya karıştırıcı değişken olabilir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir araştırma sorusu, sınanabilir bir hipotez ve yöntem planı içeren bir sayfalık öneri yazabilirsin."
+ },
+ "55": {
+  "ozet": "Atıf, yararlandığın fikir ve sözlerin kime ait olduğunu belirtmektir. APA ve MLA bunun düzenli biçimleridir; doğru atıf intihalden korur ve okurun kaynağa ulaşmasını sağlar.",
+  "maddeler": [
+   "APA (7. sürüm) yazar-tarih sistemini kullanır: (Yılmaz, 2020); doğrudan alıntıda sayfa da eklenir: (Yılmaz, 2020, s. 15).",
+   "MLA yazar-sayfa sistemini kullanır: (Yılmaz 15); beşeri bilimlerde, özellikle dil ve edebiyatta yaygındır.",
+   "APA'da liste Kaynakça (References), MLA'da Works Cited adını alır; ikisinde de alfabetik sıralanır.",
+   "İntihal; kaynak göstermeden kopyalamak, fikri sahiplenmek ya da yalnız birkaç sözcük değiştirip aktarmaktır.",
+   "Kendi eski ödevini izinsiz yeniden teslim etmek de kendinden intihal sayılır.",
+   "Not alırken alıntıyı, parafrazı ve kendi yorumunu ayrı işaretle; kaynağın bilgisini hemen kaydet."
+  ],
+  "ornek": "Kaynak: Ayşe Yılmaz'ın 2020 tarihli kitabının 15. sayfasından bir cümle alıyorsun. APA: Yılmaz'a (2020) göre \"...\" (s. 15). MLA: Yılmaz'a göre \"...\" (15). İki biçimde de kitabın tam künyesi metin sonundaki listeye yazılır.",
+  "sorular": [
+   {
+    "s": "APA metin içi atıfta temel iki bilgi nedir?",
+    "c": "Yazar soyadı ve yayın yılı."
+   },
+   {
+    "s": "Cümlenin birkaç sözcüğünü değiştirip kaynak göstermemek intihal midir?",
+    "c": "Evet."
+   },
+   {
+    "s": "Bir bilgi için atıf gerekmeyen durum nedir?",
+    "c": "Herkesçe bilinen ve tartışmasız genel bilgi olması."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince üç farklı kaynağı APA ya da MLA ile metin içinde ve kaynakçada tutarlı biçimde gösterebilirsin."
+ },
+ "9": {
+  "ozet": "CV, mülakat ve portföy, yetkinliklerini işverene kanıtlarla anlatmanın üç yoludur. Mezuniyetten önce hazırlanmaları staj ve iş başvurularında fırsat sağlar.",
+  "maddeler": [
+   "CV kısa (yeni mezunda genellikle 1 sayfa), düzenli ve başvurulan ilana göre uyarlanmış olmalı: iletişim, eğitim, deneyim ve projeler, beceriler.",
+   "Deneyim maddelerini eylem fiiliyle ve ölçülebilir sonuçla yaz: ne yaptın, nasıl yaptın, ne değişti.",
+   "Başvuru takip sistemleri için sade biçim kullan ve ilandaki gerçekten sahip olduğun becerileri aynı terimlerle yaz.",
+   "Mülakatta STAR yöntemi: Durum, Görev, Eylem, Sonuç.",
+   "Portföyde 2-4 güçlü işi; problem, senin rolün, süreç ve sonuçla birlikte göster.",
+   "Mülakat öncesi kurumu araştır ve soracağın en az iki soru hazırla."
+  ],
+  "ornek": "Zayıf madde: Kulüp etkinliklerinde görev aldım. Güçlü madde: 4 kişilik ekiple kariyer günü düzenledim; duyuru planını yöneterek katılımı 80'den 150 kişiye çıkardım. (Yalnızca gerçek rakam yazılır.)",
+  "sorular": [
+   {
+    "s": "STAR neyin kısaltmasıdır?",
+    "c": "Durum, Görev, Eylem, Sonuç."
+   },
+   {
+    "s": "Aynı CV her ilana gönderilmeli mi?",
+    "c": "Hayır, ilana göre uyarlanmalı."
+   },
+   {
+    "s": "Portföyde ekip projesi anlatırken neyi belirtmelisin?",
+    "c": "Kendi rolünü ve katkını."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir ilana uyarlanmış 1 sayfalık CV ve STAR yapısında 3 mülakat yanıtı hazırlayabilirsin."
+ },
+ "39": {
+  "ozet": "Bitirme projesi yönetimi, işi parçalara ayırıp teslim tarihine göre planlamak ve ilerlemeyi izlemektir. İyi yönetim son haftaya yığılmayı ve kapsamın kontrolden çıkmasını önler.",
+  "maddeler": [
+   "Önce kapsamı yaz: neler yapılacak, neler yapılmayacak, teslim edilecek çıktılar neler.",
+   "İşi küçük görevlere böl, her göreve süre ve bitiş ölçütü ver; bağımlı görevleri belirle.",
+   "Gantt şeması ya da görev panosu kullan; teslim tarihinden geriye doğru planla.",
+   "Kritik yol, gecikmesi tüm projeyi geciktiren görev zinciridir.",
+   "Riskleri (veri gelmemesi, cihaz arızası) yedek planla yaz ve en az 1-2 haftalık tampon bırak.",
+   "Danışmanla düzenli görüş, dosyaları sürümleyip yedekle, sunumu ve raporu son güne bırakmadan prova et."
+  ],
+  "ornek": "14 haftalık plan: 1-2 konu ve kapsam, 3-4 literatür, 5 yöntem ve etik izin, 6-8 veri veya prototip, 9-10 analiz, 11-12 rapor, 13 danışman düzeltmeleri, 14 tampon ve sunum provası.",
+  "sorular": [
+   {
+    "s": "Kritik yol nedir?",
+    "c": "Gecikirse projenin bitiş tarihini geciktiren görev zinciri."
+   },
+   {
+    "s": "Tampon süre neden gerekir?",
+    "c": "Beklenmedik gecikmeleri karşılamak için."
+   },
+   {
+    "s": "Danışman yeni özellikler isterse ilk ne yaparsın?",
+    "c": "Kapsama ve takvime etkisini değerlendirip birlikte karar verirsin."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince kilometre taşları, riskleri ve tamponu olan haftalık bir proje takvimi çıkarabilirsin."
+ },
+ "32": {
+  "ozet": "Hukuk kuralları toplum içindeki davranışları düzenleyen ve devlet gücüyle yaptırıma bağlanan kurallardır. Kuralların nereden doğduğunu ve hangisinin üstün olduğunu bilmek her hukuk dersinin temelidir.",
+  "maddeler": [
+   "Hukuk kuralını ahlak, din ve görgü kurallarından ayıran başlıca özellik devlet eliyle uygulanan yaptırımdır.",
+   "Kurallar genellikle genel ve soyuttur; emredici, tamamlayıcı ve yorumlayıcı türleri vardır.",
+   "Yazılı kaynaklar normlar hiyerarşisinde sıralanır: Anayasa en üstte, altında kanunlar ve usulüne göre yürürlüğe konmuş uluslararası antlaşmalar, sonra cumhurbaşkanlığı kararnameleri ve yönetmelikler.",
+   "Alt norm üst norma aykırı olamaz.",
+   "Örf ve âdet hukuku yazılı olmayan kaynaktır; yargı kararları ve öğreti yardımcı kaynaktır.",
+   "Temel yaptırımlar: ceza, cebri icra, tazminat, hükümsüzlük ve iptal."
+  ],
+  "ornek": "Bir yönetmelik, dayandığı kanunun tanımadığı bir yasak getiriyor. Normlar hiyerarşisine göre yönetmelik kanuna aykırı olamaz; yetkili yargı yerinde iptali istenebilir.",
+  "sorular": [
+   {
+    "s": "Normlar hiyerarşisinin en üstünde ne vardır?",
+    "c": "Anayasa."
+   },
+   {
+    "s": "Hukuk kuralını görgü kuralından ayıran temel özellik nedir?",
+    "c": "Devlet gücüyle uygulanan yaptırım."
+   },
+   {
+    "s": "Emredici kuralın aksi taraflarca kararlaştırılabilir mi?",
+    "c": "Hayır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince verilen beş normu hiyerarşideki yerine koyup aralarındaki çatışmada hangisinin üstün geleceğini açıklayabilirsin."
+ },
+ "37": {
+  "ozet": "Anayasa hukuku devletin yapısını, organlarının yetkilerini ve kişilerin temel haklarını inceler. İktidarın sınırlanmasını ve hakların korunmasını sağlayan çerçeveyi gösterir.",
+  "maddeler": [
+   "Devletin klasik unsurları: insan topluluğu, ülke (toprak) ve egemenlik.",
+   "Kuvvetler ayrılığı: yasama kanun yapar, yürütme uygular ve yönetir, yargı uyuşmazlıkları bağımsız mahkemelerle çözer.",
+   "Temel haklar genellikle üç grupta incelenir: kişi hakları, sosyal ve ekonomik haklar, siyasi haklar.",
+   "Haklar sınırlanabilir; sınırlama kanunla yapılmalı, anayasadaki nedenlere uymalı, ölçülü olmalı ve hakkın özüne dokunmamalıdır.",
+   "Hukuk devleti, devletin de hukuka bağlı olması ve işlemlerinin yargı denetimine açık olmasıdır.",
+   "Anayasaya uygunluk denetimi Türkiye'de Anayasa Mahkemesi tarafından yapılır; mahkeme bireysel başvuruları da inceler."
+  ],
+  "ornek": "Bir şehirde tüm toplantıları süresiz yasaklayan bir karar düşün. Sorulacak sorular: Kanuni dayanak var mı, meşru bir sınırlama nedeni var mı, daha hafif bir önlem yeterli olur muydu? Süresiz ve genel bir yasak ölçülülük bakımından ciddi sorun doğurur.",
+  "sorular": [
+   {
+    "s": "Üç kuvvet nelerdir?",
+    "c": "Yasama, yürütme ve yargı."
+   },
+   {
+    "s": "Ölçülülük ilkesi ne ister?",
+    "c": "Sınırlamanın elverişli, gerekli ve amaçla orantılı olmasını."
+   },
+   {
+    "s": "Hukuk devleti ne demektir?",
+    "c": "Devletin de hukuk kurallarına ve yargı denetimine bağlı olmasıdır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir hak sınırlaması örneğini kanunilik, meşru neden, ölçülülük ve öze dokunmama adımlarıyla inceleyebilirsin."
+ },
+ "52": {
+  "ozet": "Medeni hukuk kişilerin hak sahibi olmasını, işlem yapabilmesini ve aile ilişkilerini düzenler. Günlük hayatın neredeyse her hukuki işleminin temelinde bu kavramlar vardır.",
+  "maddeler": [
+   "Gerçek kişiler insanlardır; tüzel kişiler dernek, vakıf, şirket gibi ayrı hak sahibi yapılardır.",
+   "Kişilik tam ve sağ doğumla başlar, ölümle sona erer; cenin sağ doğmak koşuluyla ana rahmine düştüğü andan itibaren hak ehliyetine sahiptir.",
+   "Hak ehliyeti haklara ve borçlara sahip olabilme, fiil ehliyeti kendi işlemiyle hak edinip borç altına girebilme yeteneğidir.",
+   "Tam fiil ehliyeti için kural olarak ayırt etme gücü, erginlik (18 yaş) ve kısıtlı olmamak gerekir.",
+   "Ayırt etme gücü olan küçükler karşılıksız kazanma ve kişiye sıkı sıkıya bağlı hakları kullanma gibi durumlarda tek başına işlem yapabilir.",
+   "Aile hukuku nişanlanma, evlenme, boşanma, eşler arası mal rejimi, soybağı, velayet ve vesayeti kapsar; resmi evlilik yetkili memur önünde kurulur."
+  ],
+  "ornek": "Ayırt etme gücüne sahip 16 yaşındaki biri, yasal temsilcisinden habersiz taksitle motosiklet satın alıyor. Borç altına sokan bu işlem için yasal temsilcinin rızası gerekir; onay verilmezse işlem onu bağlamaz. Oysa kendisine verilen koşulsuz bir hediyeyi tek başına kabul edebilir.",
+  "sorular": [
+   {
+    "s": "Hak ehliyeti ile fiil ehliyetinin farkı nedir?",
+    "c": "Biri hakka sahip olabilme, diğeri kendi işlemiyle hak ve borç doğurabilme yeteneğidir."
+   },
+   {
+    "s": "Tam fiil ehliyetinin koşulları nelerdir?",
+    "c": "Ayırt etme gücü, erginlik ve kısıtlı olmamak."
+   },
+   {
+    "s": "Tüzel kişiye iki örnek ver.",
+    "c": "Dernek ve anonim şirket."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir olaydaki kişinin ehliyet durumunu belirleyip yaptığı işlemin geçerliliğini gerekçeyle açıklayabilirsin."
+ },
+ "1": {
+  "ozet": "Borçlar hukuku kişiler arasındaki borç ilişkilerini, en başta sözleşmeleri düzenler. Alışverişten kiraya kadar pek çok ilişkide kimin neyi yapması gerektiğini ve yapmazsa ne olacağını gösterir.",
+  "maddeler": [
+   "Sözleşme, tarafların karşılıklı ve birbirine uygun irade açıklamalarıyla (öneri ve kabul) kurulur.",
+   "Kural sözleşme özgürlüğü ve şekil serbestisidir; bazı sözleşmeler için kanun geçerlilik şekli arar (örneğin taşınmaz satışı resmi şekle bağlıdır).",
+   "Yanılma, aldatma ve korkutma iradeyi sakatlar; emredici hukuka, ahlaka aykırılık veya imkânsızlık kesin hükümsüzlüğe yol açabilir.",
+   "İfa, borcun gereği gibi yerine getirilmesidir: doğru kişiye, doğru yerde, doğru zamanda.",
+   "Sözleşmeye aykırılıkta tazminat için ihlal, zarar, illiyet bağı ve kusur aranır; sözleşmede kusurun bulunmadığını borçlu ispatlar.",
+   "Sorumluluğun başlıca kaynakları sözleşme, haksız fiil ve sebepsiz zenginleşmedir."
+  ],
+  "ornek": "Bir satıcı 5.000 TL'ye dizüstü bilgisayarı cuma günü teslim etmeyi kabul ediyor, ama teslim etmiyor. Alıcı bu yüzden bir günlüğüne 300 TL'ye cihaz kiralıyor. Çözüm adımları: sözleşme kurulmuş mu, borç muaccel mi, gerekiyorsa ihtar yapılıp temerrüt oluşmuş mu, 300 TL zarar gecikmeden mi doğmuş, satıcı kusursuzluğunu ispatlayabiliyor mu?",
+  "sorular": [
+   {
+    "s": "Sözleşme ne zaman kurulur?",
+    "c": "Öneri ile kabul birbirine uyduğunda."
+   },
+   {
+    "s": "Haksız fiil sorumluluğunun temel unsurları nelerdir?",
+    "c": "Hukuka aykırı fiil, kusur, zarar ve illiyet bağı."
+   },
+   {
+    "s": "İlliyet bağı nedir?",
+    "c": "Davranış ile zarar arasındaki neden-sonuç ilişkisidir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir olayı kuruluş, geçerlilik, ifa ve sorumluluk sırasıyla çözümleyebilirsin."
+ },
+ "61": {
+  "ozet": "Ceza hukuku hangi davranışların suç olduğunu ve bunlara hangi yaptırımların uygulanacağını belirler. Devletin en ağır müdahalesi olduğu için sıkı ilkelerle sınırlanmıştır.",
+  "maddeler": [
+   "Kanunilik ilkesi: kanunda açıkça suç sayılmayan fiil için ceza verilemez; kıyas yoluyla suç yaratılamaz.",
+   "Maddi unsur: fail, fiil (hareket veya ihmal), netice (aranıyorsa), mağdur ve konu ile nedensellik bağı.",
+   "Manevi unsur: kural kast, yani bilerek ve isteyerek işlemektir; taksir dikkat ve özen yükümlülüğüne aykırılıktır ve yalnız kanunda belirtilen hallerde cezalandırılır.",
+   "Hukuka aykırılık, meşru savunma, hakkın kullanılması, görevin yerine getirilmesi ve geçerli rıza gibi hukuka uygunluk nedenleri varsa ortadan kalkar.",
+   "Yaptırımlar cezalar (hapis, adli para cezası) ve güvenlik tedbirleridir; ceza sorumluluğu şahsidir.",
+   "Masumiyet karinesi: suçluluğu kesin hükümle sabit oluncaya kadar kimse suçlu sayılamaz."
+  ],
+  "ornek": "A, kendisine bıçakla saldıran B'yi iterek uzaklaştırıyor ve B düşüp yaralanıyor. İnceleme sırası: yaralama fiili ve netice var mı, A bilerek mi hareket etti, saldırı halen devam eden haksız bir saldırı mı ve savunma orantılı mı? Koşullar varsa meşru savunma nedeniyle ceza verilmez.",
+  "sorular": [
+   {
+    "s": "Kast ile taksirin farkı nedir?",
+    "c": "Kast bilerek ve isteyerek hareket etmek, taksir özen yükümlülüğünü ihlal ederek neticeye yol açmaktır."
+   },
+   {
+    "s": "Meşru savunmada tepki nasıl olmalıdır?",
+    "c": "Saldırıyla orantılı ve onu savuşturmaya yönelik olmalıdır."
+   },
+   {
+    "s": "Kanunilik ilkesi neyi yasaklar?",
+    "c": "Kanunda suç sayılmayan fiil için ceza verilmesini."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir olayı maddi unsur, manevi unsur ve hukuka aykırılık sırasıyla inceleyip sonuca bağlayabilirsin."
+ },
+ "90": {
+  "ozet": "İdare hukuku kamu yönetiminin yapısını, işlemlerini ve bunların denetimini inceler. Ruhsat, atama veya disiplin cezası gibi kararlara karşı kişilerin nasıl korunacağını gösterir.",
+  "maddeler": [
+   "İdari işlem, idarenin kamu gücüyle tek yanlı olarak hukuki sonuç doğuran irade açıklamasıdır; birel veya düzenleyici olabilir.",
+   "Beş unsur: yetki, şekil, sebep, konu ve amaç; birindeki sakatlık işlemi hukuka aykırı yapar.",
+   "İdari işlemler aksi ortaya konana kadar hukuka uygun sayılır ve kural olarak resen uygulanabilir.",
+   "İptal davası hukuka aykırı işlemi ortadan kaldırmayı, tam yargı davası ihlal edilen hakkın ve zararın giderilmesini amaçlar.",
+   "Davalar süreye bağlıdır; idari yargıda denetim hukuka uygunluk denetimidir, yerindelik denetimi yapılmaz.",
+   "Yargı dışında üst makama başvuru, Kamu Denetçiliği Kurumu ve siyasi denetim gibi yollar da vardır."
+  ],
+  "ornek": "Bir memura savunması alınmadan disiplin cezası veriliyor. Savunma hakkı zorunlu bir usul güvencesi olduğundan işlem şekil (usul) yönünden sakattır; memur süresi içinde iptal davası açabilir.",
+  "sorular": [
+   {
+    "s": "İdari işlemin beş unsuru nelerdir?",
+    "c": "Yetki, şekil, sebep, konu, amaç."
+   },
+   {
+    "s": "Kişisel intikam için verilen kamu kararı hangi unsuru sakatlar?",
+    "c": "Amaç unsurunu."
+   },
+   {
+    "s": "İptal davası ile tam yargı davasının farkı nedir?",
+    "c": "Biri işlemi ortadan kaldırmayı, diğeri hakkı ve zararı gidermeyi hedefler."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir idari işlemi beş unsur yönünden inceleyip uygun başvuru yolunu belirleyebilirsin."
+ },
+ "69": {
+  "ozet": "Ticaret hukuku ticari işletmeyi, tacirleri ve şirketleri düzenler. Ticari ilişkilerde sorumluluğun kimde olduğunu ve uyuşmazlıkta hangi kuralların uygulanacağını belirler.",
+  "maddeler": [
+   "Ticari işletme, esnaf işletmesi sınırını aşan düzeyde gelir sağlamayı hedefleyen, devamlı ve bağımsız yürütülen işletmedir.",
+   "Bir ticari işletmeyi kısmen de olsa kendi adına işleten kişi tacirdir.",
+   "Tacir olmanın sonuçları: basiretli davranma yükümlülüğü, ticaret siciline kayıt, ticaret unvanı kullanma, ticari defter tutma ve iflasa tabi olma.",
+   "Şirket türleri: kollektif ve komandit (şahıs ağırlıklı), anonim ve limited (sermaye şirketleri), ayrıca kooperatif.",
+   "Anonim ve limited şirket kendi borçlarından malvarlığıyla sorumludur; ortaklar kural olarak taahhüt ettikleri sermaye ile sınırlı risk taşır (limited şirkette kamu borçları bakımından istisna vardır).",
+   "Kollektif şirkette ortakların şirket borçları için ikinci derecede sınırsız sorumluluğu vardır."
+  ],
+  "ornek": "Bir limited şirket tedarikçiye olan borcunu ödemiyor. Tedarikçi önce şirkete başvurur; ortağın kişisel malvarlığına sırf ortak olduğu için kural olarak gidemez. Ortak ayrıca kefil olmuşsa kefalet nedeniyle sorumlu tutulabilir.",
+  "sorular": [
+   {
+    "s": "Tacir kimdir?",
+    "c": "Bir ticari işletmeyi kısmen de olsa kendi adına işleten kişidir."
+   },
+   {
+    "s": "Sermaye şirketlerine iki örnek ver.",
+    "c": "Anonim şirket ve limited şirket."
+   },
+   {
+    "s": "Kollektif şirkette ortağın sorumluluğu sınırlı mıdır?",
+    "c": "Hayır, şirket borçlarından ikinci derecede sınırsız sorumludur."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir ticari uyuşmazlıkta tarafların sıfatını, şirket türünü ve kimin sorumlu olduğunu belirleyebilirsin."
+ },
+ "2": {
+  "ozet": "Hukuk araştırması, bir soruya ilişkin yürürlükteki kuralı, mahkeme uygulamasını ve öğretiyi bulup gerekçeli biçimde yazmaktır. Güncel olmayan ya da doğrulanmamış kaynak bütün sonucu yanlışlayabilir.",
+  "maddeler": [
+   "Önce olayı ve hukuki soruyu netleştir, sonra ilgili hukuk dalını ve anahtar kavramları belirle.",
+   "Mevzuatı resmi kaynaktan (Resmî Gazete, Mevzuat Bilgi Sistemi) ve olay tarihinde yürürlükte olan metinle kontrol et.",
+   "İçtihatta yüksek mahkeme kararlarını ara; mahkeme, daire, esas ve karar numarası ile tarihi kaydet.",
+   "Tek bir karardan genel sonuç çıkarma; karşı yöndeki kararları ve içtihadı birleştirme kararlarını da araştır.",
+   "Yazım için IRAC yapısı: Sorun, Kural, Uygulama, Sonuç.",
+   "Her dayanağı tutarlı bir atıf biçimiyle göster; yapay zekâ veya ikincil kaynaktan gördüğün karar ve maddeyi aslından doğrula."
+  ],
+  "ornek": "Soru: Kiracı depozitosunu geri alabilir mi? Sorun: sözleşme sona erdi, kiraya veren ödemiyor. Kural: kira hükümlerindeki güvence bedeli düzenlemesi resmi metinden bulunur. Uygulama: teslim tutanağı, hasar ve borç durumu kurala uygulanır. Sonuç: hasar ve borç yoksa iade istenebileceği gerekçesiyle yazılır.",
+  "sorular": [
+   {
+    "s": "IRAC neyi ifade eder?",
+    "c": "Sorun, Kural, Uygulama, Sonuç."
+   },
+   {
+    "s": "Bir kararı kaynak gösterirken hangi bilgiler yazılır?",
+    "c": "Mahkeme veya daire, esas ve karar numarası, karar tarihi."
+   },
+   {
+    "s": "Mevzuatın hangi tarihteki metni önemlidir?",
+    "c": "Kural olarak olaya uygulanacak tarihte yürürlükte olan metni."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir hukuki soruya mevzuat ve en az iki karara dayanan, IRAC yapısında kaynaklı bir not yazabilirsin."
+ },
+ "12": {
+  "ozet": "Arz-talep modeli, bir malın fiyatının ve satılan miktarının alıcılarla satıcıların davranışından nasıl oluştuğunu açıklar. Vergi, kıtlık veya gelir artışı gibi değişikliklerin etkisini tahmin etmeye yarar.",
+  "maddeler": [
+   "Talep yasası: diğer koşullar sabitken fiyat artarsa talep edilen miktar azalır.",
+   "Arz yasası: diğer koşullar sabitken fiyat artarsa arz edilen miktar artar.",
+   "Denge, talep edilen miktarın arz edilen miktara eşit olduğu noktadır: Qd = Qs.",
+   "Malın kendi fiyatı eğri üzerinde hareket yaratır; gelir, zevkler, ilgili mal fiyatları, maliyet ve teknoloji eğriyi kaydırır.",
+   "Fiyat dengenin üstündeyse arz fazlası, altındaysa talep fazlası oluşur.",
+   "Talebin fiyat esnekliği = miktardaki yüzde değişme / fiyattaki yüzde değişme."
+  ],
+  "ornek": "Qd = 100 - 2P ve Qs = 20 + 2P olsun. Eşitleyince 100 - 2P = 20 + 2P, P = 20 ve Q = 60 bulunur. Fiyat 25 olursa Qd = 50, Qs = 70 olur ve 20 birimlik arz fazlası doğar.",
+  "sorular": [
+   {
+    "s": "Gelir artınca normal malın talep eğrisi ne olur?",
+    "c": "Sağa kayar."
+   },
+   {
+    "s": "Üretim maliyeti artarsa denge fiyatı ve miktarı nasıl değişir?",
+    "c": "Arz sola kayar; diğer koşullar sabitken fiyat artar, miktar azalır."
+   },
+   {
+    "s": "Dengenin altında tavan fiyat ne yaratır?",
+    "c": "Talep fazlası (kıtlık)."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince arz ve talep denklemlerinden dengeyi hesaplayıp bir şokun yönünü grafikte gösterebilirsin."
+ },
+ "15": {
+  "ozet": "Makroekonomi ekonominin bütününü üretim, fiyatlar genel düzeyi ve istihdam göstergeleriyle izler. Bu göstergeler hayat pahalılığını, iş bulma olanaklarını ve politika kararlarını etkiler.",
+  "maddeler": [
+   "GSYH, bir ülke sınırları içinde belirli dönemde üretilen nihai mal ve hizmetlerin piyasa değeridir.",
+   "Harcama yöntemi: Y = C + I + G + (X - M).",
+   "Nominal GSYH cari fiyatlarla, reel GSYH sabit fiyatlarla ölçülür; büyüme reel GSYH ile izlenir.",
+   "Enflasyon oranı = (yeni fiyat endeksi - eski endeks) / eski endeks x 100; fiyatlar genel düzeyindeki sürekli artıştır.",
+   "İşsizlik oranı = işsiz sayısı / işgücü x 100; işgücü çalışanlar ile iş arayan işsizlerin toplamıdır.",
+   "İş aramayanlar işgücüne ve resmi işsiz sayısına dahil edilmez."
+  ],
+  "ornek": "Fiyat endeksi bir yılda 200'den 250'ye çıkıyor: enflasyon (250 - 200) / 200 = yüzde 25. İşgücü 40 milyon, işsiz 4 milyon ise işsizlik oranı yüzde 10'dur. Ücretin yalnızca yüzde 15 arttıysa satın alma gücün azalmıştır.",
+  "sorular": [
+   {
+    "s": "Reel GSYH neyi giderir?",
+    "c": "Fiyat değişimlerinin etkisini."
+   },
+   {
+    "s": "Ara mallar GSYH'ye ayrıca eklenir mi?",
+    "c": "Hayır, çifte sayım olur."
+   },
+   {
+    "s": "Enflasyonun yüzde 40'tan yüzde 30'a inmesi fiyatların düştüğünü mü gösterir?",
+    "c": "Hayır, fiyatlar daha yavaş artmaktadır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince açıklanan verilerden enflasyon, işsizlik ve reel büyümeyi hesaplayıp kısaca yorumlayabilirsin."
+ },
+ "84": {
+  "ozet": "Olasılık belirsizliği sayıyla ifade eder; çıkarım ise bir örneklemden ana kütle hakkında sonuç çıkarır. İktisatta anket, tahmin ve politika değerlendirmesi buna dayanır.",
+  "maddeler": [
+   "Olasılık 0 ile 1 arasındadır; eşit olasılıklı durumlarda P = istenen sonuç sayısı / tüm sonuç sayısı.",
+   "Koşullu olasılık: P(A|B) = P(A ve B) / P(B); bağımsız olaylarda P(A ve B) = P(A) x P(B).",
+   "Beklenen değer: her sonucun olasılığıyla çarpımının toplamıdır.",
+   "Örnek ortalamasının standart hatası s / kök n'dir; örneklem büyüdükçe küçülür.",
+   "Yaklaşık yüzde 95 güven aralığı (büyük örneklemde): ortalama ± 1,96 x standart hata.",
+   "p değeri, sıfır hipotezi doğruyken gözlenen kadar veya daha uç sonuç elde etme olasılığıdır; hipotezin doğru olma olasılığı değildir."
+  ],
+  "ornek": "100 öğrenciden rastgele bir örneklemde aylık yemek harcaması ortalaması 3.000 TL, standart sapma 500 TL. Standart hata = 500 / 10 = 50. Yüzde 95 güven aralığı 3.000 ± 98, yani yaklaşık 2.902 - 3.098 TL.",
+  "sorular": [
+   {
+    "s": "İki kez atılan hilesiz parada iki tura olasılığı nedir?",
+    "c": "0,25."
+   },
+   {
+    "s": "Örneklem dört katına çıkarsa standart hata ne olur?",
+    "c": "Yaklaşık yarıya iner."
+   },
+   {
+    "s": "Büyük örneklem yanlı seçimi düzeltir mi?",
+    "c": "Hayır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir örneklem için güven aralığı hesaplayıp sonucun ne söyleyip ne söylemediğini açıklayabilirsin."
+ },
+ "47": {
+  "ozet": "Regresyon, bir sonucun açıklayıcı değişkenlerle nasıl birlikte değiştiğini denklemle tahmin eder. Ekonometride iktisadi ilişkileri veriyle sınamanın temel aracıdır.",
+  "maddeler": [
+   "Basit model: Y = b0 + b1X + u; b0 sabit terim, b1 eğim, u hata terimidir.",
+   "En küçük kareler (EKK) yöntemi artıkların kareleri toplamını en aza indiren katsayıları seçer.",
+   "b1, X bir birim arttığında Y'de beklenen değişimdir; çoklu regresyonda diğer değişkenler sabit tutulur.",
+   "R kare, Y'deki değişkenliğin model tarafından açıklanan oranıdır; yüksek olması nedensellik kanıtlamaz.",
+   "Katsayının anlamlılığı standart hata, t istatistiği ve p değeriyle değerlendirilir.",
+   "Atlanan değişken, ters nedensellik, çoklu doğrusal bağlantı ve değişen varyans gibi sorunlar kontrol edilmelidir."
+  ],
+  "ornek": "Varsayımsal tahmin: Ücret (bin TL) = 10 + 2 x Eğitim yılı. 12 yıl eğitim için beklenen ücret 34 bin TL'dir; bir yıl fazla eğitim ortalama 2 bin TL yüksek ücretle ilişkilidir. Yetenek modelde yoksa bu fark tamamen eğitimin etkisi sayılamaz.",
+  "sorular": [
+   {
+    "s": "Artık nedir?",
+    "c": "Gözlenen değer ile modelin tahmin ettiği değer arasındaki farktır."
+   },
+   {
+    "s": "R kare 0,60 ne demektir?",
+    "c": "Y'deki değişkenliğin yüzde 60'ı modelce açıklanıyor."
+   },
+   {
+    "s": "Atlanan değişken yanlılığı ne zaman doğar?",
+    "c": "Dışarıda kalan değişken Y'yi etkiliyor ve modeldeki X ile ilişkili olduğunda."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir regresyon çıktısındaki katsayı, p değeri ve R kareyi yorumlayıp en az bir sınırlılık belirtebilirsin."
+ },
+ "35": {
+  "ozet": "Para teorisi paranın nasıl yaratıldığını ve faizin, fiyatların ve üretimin bundan nasıl etkilendiğini inceler. Merkez bankası kararları kredi maliyetini ve enflasyonu etkiler.",
+  "maddeler": [
+   "Paranın işlevleri: değişim aracı, hesap birimi ve değer saklama aracı.",
+   "Ticari bankalar kredi verirken mevduat yaratır; basit çarpan 1 / zorunlu karşılık oranıdır ve bu teorik bir üst sınır verir.",
+   "Miktar denklemi: M x V = P x Y.",
+   "Merkez bankasının araçları: politika faizi, açık piyasa işlemleri, zorunlu karşılıklar ve sözlü yönlendirme.",
+   "Sıkılaştırma (faiz artışı) kredi ve talebi yavaşlatarak enflasyonu düşürmeyi amaçlar; genişleme bunun tersidir.",
+   "Fisher ilişkisi: reel faiz yaklaşık olarak nominal faiz - beklenen enflasyon."
+  ],
+  "ornek": "Zorunlu karşılık oranı yüzde 10 iken 1.000 TL'lik yeni rezerv, sızıntı yoksa teoride en çok 10.000 TL mevduat yaratabilir. Gerçekte nakit tutma ve atıl rezervler yüzünden etki daha küçüktür.",
+  "sorular": [
+   {
+    "s": "Nominal faiz yüzde 30, beklenen enflasyon yüzde 25 ise reel faiz yaklaşık kaçtır?",
+    "c": "Yüzde 5."
+   },
+   {
+    "s": "Politika faizi artarsa kredi talebi genellikle nasıl değişir?",
+    "c": "Azalır."
+   },
+   {
+    "s": "Açık piyasada tahvil alımı likiditeyi nasıl etkiler?",
+    "c": "Artırır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir faiz kararının kredi, talep, kur ve enflasyona olası aktarımını adım adım açıklayabilirsin."
+ },
+ "85": {
+  "ozet": "Uluslararası iktisat ülkeler arasındaki mal, hizmet ve sermaye akımlarını ve döviz kurunu inceler. Ticaretin kime kazandırıp kime kaybettirdiğini anlamayı sağlar.",
+  "maddeler": [
+   "Karşılaştırmalı üstünlük: bir ülke fırsat maliyeti daha düşük olan malda uzmanlaşırsa ticaretten iki taraf da kazanabilir.",
+   "Kur 1 doların TL değeri olarak yazılırsa kurun yükselmesi TL'nin değer kaybıdır.",
+   "Reel kur yaklaşık olarak nominal kur x yurt dışı fiyat düzeyi / yurt içi fiyat düzeyidir ve rekabet gücünü gösterir.",
+   "Cari işlemler hesabı mal ve hizmet ticareti ile gelir akımlarını kapsar; açık dış finansman gerektirir.",
+   "Gümrük vergisi yerli üreticiyi ve devlet gelirini artırabilir, tüketiciye fiyat yükü bindirir; küçük ülkede net refah kaybı yaratır.",
+   "Ticaretin toplam kazancı olsa da bazı sektör ve çalışanlar kaybedebilir."
+  ],
+  "ornek": "Bir günlük emekle A ülkesi 10 birim kumaş veya 5 birim buğday, B ülkesi 6 birim kumaş veya 6 birim buğday üretiyor. 1 buğdayın fırsat maliyeti A'da 2, B'de 1 kumaştır. A kumaşta, B buğdayda uzmanlaşmalıdır.",
+  "sorular": [
+   {
+    "s": "Karşılaştırmalı üstünlüğü ne belirler?",
+    "c": "Fırsat maliyeti."
+   },
+   {
+    "s": "Dolar kuru 30'dan 36 TL'ye çıkarsa ne olur?",
+    "c": "TL değer kaybeder; diğer koşullar sabitken ithalat pahalılaşır."
+   },
+   {
+    "s": "Gümrük vergisinden tüketici nasıl etkilenir?",
+    "c": "Daha yüksek fiyat öder ve genellikle daha az tüketir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince fırsat maliyetiyle uzmanlaşmayı belirleyip bir kur değişiminin dış ticarete etkisini yorumlayabilirsin."
+ },
+ "83": {
+  "ozet": "Kamu maliyesi devletin nasıl gelir topladığını, harcadığını ve borçlandığını inceler. Bu tercihler gelir dağılımını, kamu hizmetlerini ve ekonominin gidişatını etkiler.",
+  "maddeler": [
+   "Devletin klasik işlevleri: kaynak dağılımı, gelir dağılımı ve ekonomik istikrar.",
+   "Dolaysız vergiler gelir ve servet üzerinden, dolaylı vergiler (KDV, ÖTV) harcama üzerinden alınır.",
+   "Artan oranlı vergide gelir arttıkça ortalama vergi oranı yükselir.",
+   "Bütçe dengesi = gelirler - giderler; faiz dışı denge faiz ödemeleri hariç tutularak hesaplanır.",
+   "Kamu malları tüketimde rakip değildir ve dışlamak zordur (örneğin savunma).",
+   "Durgunlukta harcama artışı veya vergi indirimi talebi destekler, ancak borç ve enflasyon etkisi dikkate alınır."
+  ],
+  "ornek": "Gelir 900, toplam gider 1.000 (bunun 150'si faiz) milyar TL olsun. Bütçe 100 milyar açık verir. Faiz dışı gider 850 olduğundan faiz dışı denge 50 milyar fazladır.",
+  "sorular": [
+   {
+    "s": "KDV dolaylı mı dolaysız mı?",
+    "c": "Dolaylı."
+   },
+   {
+    "s": "Faiz dışı denge nasıl bulunur?",
+    "c": "Gelirlerden faiz dışı giderler çıkarılır."
+   },
+   {
+    "s": "Dolaylı vergiler gelir dağılımını neden bozabilir?",
+    "c": "Düşük gelirli gelirinin daha büyük kısmını tüketime harcadığı için vergi yükü oransal olarak ağır olur."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince basit bir bütçe tablosundan açık ve faiz dışı dengeyi hesaplayıp bir vergi politikasını adalet ve etkinlik açısından tartışabilirsin."
+ },
+ "72": {
+  "ozet": "Ekonomik araştırma bir soruyu önceki çalışmalarla konumlandırır, uygun veriyle inceler ve sonucu raporlar. Bitirme çalışmaları ve politika raporları bu süreci izler.",
+  "maddeler": [
+   "Literatür taraması kaynakları tek tek özetlemek değil; bulguları, yöntemleri ve boşlukları karşılaştırmaktır.",
+   "Veri kaynağına TÜİK, TCMB EVDS, Dünya Bankası ve OECD örnek verilebilir; tanım, birim ve dönemi kaydet.",
+   "Veri türleri: zaman serisi, yatay kesit ve panel.",
+   "Analizden önce eksik gözlem, uç değer, seri kırılması ve nominal-reel ayrımını kontrol et.",
+   "Rapor yapısı: giriş, literatür, veri ve yöntem, bulgular, tartışma, sonuç ve kaynakça.",
+   "Kod ve veri adımlarını saklayarak sonucu yeniden üretilebilir yap; bulgunun ötesinde iddia kurma."
+  ],
+  "ornek": "Soru: Döviz kuru değişimi gıda enflasyonuna nasıl yansıyor? Aylık kur ve gıda fiyat endeksi verileri aynı dönem için alınır, aylık yüzde değişimlere çevrilir, gecikmeli değerlerle regresyon kurulur ve sonuç petrol fiyatı gibi kontrollerle yeniden sınanır.",
+  "sorular": [
+   {
+    "s": "Panel veri nedir?",
+    "c": "Birden çok birimin birden çok dönemde izlendiği veridir."
+   },
+   {
+    "s": "Literatürdeki boşluk ne demektir?",
+    "c": "Henüz yanıtlanmamış veya yeterince incelenmemiş noktadır."
+   },
+   {
+    "s": "Yeniden üretilebilirlik nasıl sağlanır?",
+    "c": "Veri kaynağı, işlem adımları ve kod açıkça kaydedilerek."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir soru, en az beş kaynaklı literatür özeti, veri analizi ve sınırlılıkları içeren kısa bir rapor yazabilirsin."
+ },
+ "78": {
+  "ozet": "İşletme, insan, para ve malzemeyi bir amaca göre bir araya getirip mal veya hizmet üreten sistemdir. Yönetim bu kaynakların etkili ve verimli kullanılmasını sağlar.",
+  "maddeler": [
+   "Yönetim işlevleri: planlama, örgütleme, yöneltme (liderlik) ve kontrol.",
+   "Etkililik doğru hedefe ulaşmak, verimlilik aynı çıktıyı daha az kaynakla (ya da aynı kaynakla daha çok çıktı) elde etmektir.",
+   "Organizasyon yapıları: işlevsel, bölümsel ve matris; yetki, sorumluluk ve iletişim yollarını belirler.",
+   "Karar adımları: sorunu tanımla, seçenek üret, ölçütlere göre değerlendir, seç, uygula ve sonucu izle.",
+   "SWOT analizi güçlü ve zayıf yönler (iç) ile fırsat ve tehditleri (dış) inceler.",
+   "İşletme açık bir sistemdir: girdiyi sürece alır, çıktı üretir ve geri bildirimle düzeltir."
+  ],
+  "ornek": "Bir kampüs kafesinde öğle kuyruğu uzuyor. Planlama: bekleme süresini 10 dakikadan 5 dakikaya indirmek. Örgütleme: kasa ve hazırlık görevlerini ayırmak. Yöneltme: çalışanlara yeni düzeni anlatmak. Kontrol: bir hafta süre ölçüp planı güncellemek.",
+  "sorular": [
+   {
+    "s": "Yönetimin dört temel işlevi nedir?",
+    "c": "Planlama, örgütleme, yöneltme, kontrol."
+   },
+   {
+    "s": "SWOT'ta fırsatlar iç mi dış etken midir?",
+    "c": "Dış."
+   },
+   {
+    "s": "Etkililik ile verimlilik farkı nedir?",
+    "c": "Biri hedefe ulaşma, diğeri kaynağı iyi kullanma ölçüsüdür."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir işletme sorununu karar adımlarıyla çözüp dört yönetim işlevine bağlayabilirsin."
+ },
+ "20": {
+  "ozet": "Finansal tablolar bir işletmenin neye sahip olduğunu, ne kadar kazandığını ve parasının nereye gittiğini gösterir. Yatırımcılar, kredi verenler ve yöneticiler kararlarını bunlara göre alır.",
+  "maddeler": [
+   "Bilanço belirli bir andaki durumu gösterir: Varlıklar = Yabancı kaynaklar (borçlar) + Özkaynaklar.",
+   "Gelir tablosu bir dönemin performansını gösterir: Gelirler - Giderler = Net kâr veya zarar.",
+   "Nakit akış tablosu nakdi işletme, yatırım ve finansman faaliyetlerine ayırır.",
+   "Tahakkuk esasında gelir ve gider, para alınıp ödendiğinde değil, gerçekleştiğinde kaydedilir; bu yüzden kâr nakit demek değildir.",
+   "Dönen varlıklar kural olarak bir yıl içinde paraya dönüşür; cari oran = dönen varlıklar / kısa vadeli borçlar.",
+   "Amortisman, uzun ömürlü varlığın maliyetini yıllara gider olarak dağıtır ve o dönemde nakit çıkışı yaratmaz."
+  ],
+  "ornek": "Bir işletme 30.000 TL'lik hizmeti vadeli satıyor ve 18.000 TL gideri peşin ödüyor. Gelir tablosunda kâr 12.000 TL'dir; ancak tahsilat henüz yapılmadığı için nakit 18.000 TL azalır, bilançoda 30.000 TL alacak görünür.",
+  "sorular": [
+   {
+    "s": "Temel muhasebe denklemi nedir?",
+    "c": "Varlıklar = Borçlar + Özkaynaklar."
+   },
+   {
+    "s": "Kârlı bir işletme nakit sıkıntısı yaşayabilir mi?",
+    "c": "Evet, örneğin alacaklarını tahsil edemezse."
+   },
+   {
+    "s": "Banka kredisi alınması nakit akışında hangi faaliyettir?",
+    "c": "Finansman faaliyeti."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir işlemin üç finansal tabloya etkisini gösterip cari oranı hesaplayabilirsin."
+ },
+ "14": {
+  "ozet": "Segmentasyon pazarı benzer ihtiyaçlı gruplara ayırmak, hedefleme hangi gruba hizmet edileceğini seçmek, konumlandırma ise o grubun zihninde nasıl yer alınacağını belirlemektir. Sınırlı bütçenin doğru müşteriye harcanmasını sağlar.",
+  "maddeler": [
+   "Segmentasyon ölçütleri: coğrafi, demografik, psikografik ve davranışsal.",
+   "İyi bir segment ölçülebilir, yeterince büyük, erişilebilir, diğerlerinden farklı ve uygulanabilir olmalıdır.",
+   "Hedef seçerken segmentin büyüklüğü, büyümesi, rekabet yoğunluğu ve işletmenin yetenekleri değerlendirilir.",
+   "Hedefleme stratejileri: farklılaştırılmamış, farklılaştırılmış, yoğunlaşmış (niş) ve mikro pazarlama.",
+   "Konumlandırma cümlesi: Şu hedef kitle için markamız, şu kategoride, şu faydayı sunar; çünkü şu kanıtı vardır.",
+   "Algı haritası markaları iki önemli özelliğe göre karşılaştırır; konum pazarlama karmasıyla (ürün, fiyat, dağıtım, tutundurma) desteklenir."
+  ],
+  "ornek": "Bir sağlıklı atıştırmalık girişimi pazarı yaş ve yaşam tarzına göre ayırıyor, kampüste yoğun programlı öğrencileri hedefliyor. Konumlandırma: Ders arasında pratik beslenmek isteyen öğrenciler için, uygun fiyatlı ve ilave şekersiz bir bar.",
+  "sorular": [
+   {
+    "s": "Davranışsal segmentasyona bir örnek ver.",
+    "c": "Kullanım sıklığına veya marka bağlılığına göre ayırma."
+   },
+   {
+    "s": "Niş pazarlama nedir?",
+    "c": "Tek ya da dar bir segmente yoğunlaşmaktır."
+   },
+   {
+    "s": "Konumlandırma nerede oluşur?",
+    "c": "Hedef müşterinin zihninde."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir ürün için en az üç segment tanımlayıp birini gerekçeyle seçerek konumlandırma cümlesi yazabilirsin."
+ },
+ "10": {
+  "ozet": "Bugün eldeki para, getiri sağlayabildiği için gelecekteki aynı tutardan daha değerlidir. Kredi, yatırım ve birikim kararları bu ilke ile risk-getiri dengesine dayanır.",
+  "maddeler": [
+   "Gelecek değer: GD = BD x (1 + r)^n.",
+   "Bugünkü değer: BD = GD / (1 + r)^n; r iskonto oranı, n dönem sayısıdır.",
+   "Net bugünkü değer = gelecekteki nakit akışlarının bugünkü değeri - başlangıç yatırımı; pozitifse yatırım beklenen getiri oranının üzerinde değer yaratır.",
+   "Bileşik faizde faiz de faiz kazanır; dönem ve oran aynı zaman biriminde olmalıdır.",
+   "Risk getirinin belirsizliğidir ve çoğu kez standart sapmayla ölçülür; yüksek risk için daha yüksek getiri beklenir, ama garanti edilmez.",
+   "Çeşitlendirme şirkete özgü riski azaltır, piyasa riskini tümüyle yok etmez."
+  ],
+  "ornek": "10.000 TL yıllık yüzde 10 bileşik faizle 3 yılda 10.000 x 1,1^3 = 13.310 TL olur. Bir yıl sonra 11.000 TL alacağın bir yatırımın yüzde 10 iskontoyla bugünkü değeri 10.000 TL'dir; 9.500 TL'ye alınıyorsa NBD 500 TL'dir.",
+  "sorular": [
+   {
+    "s": "Yüzde 20 oranla 1 yıl sonraki 1.200 TL'nin bugünkü değeri kaçtır?",
+    "c": "1.000 TL."
+   },
+   {
+    "s": "İskonto oranı artarsa bugünkü değer ne olur?",
+    "c": "Azalır."
+   },
+   {
+    "s": "NBD negatifse ne anlama gelir?",
+    "c": "Yatırım istenen getiriyi karşılamıyor."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bugünkü değer ve NBD hesaplayıp iki yatırım seçeneğini riskleriyle birlikte karşılaştırabilirsin."
+ },
+ "22": {
+  "ozet": "Operasyon yönetimi girdileri ürün ve hizmete dönüştüren süreçleri tasarlayıp iyileştirir. Bekleme süresi, maliyet ve hata oranı doğrudan bu süreçlere bağlıdır.",
+  "maddeler": [
+   "Süreç akış şeması adımları, bekleme noktalarını ve gereksiz işleri görünür kılar.",
+   "Darboğaz kapasitesi en düşük adımdır ve sürecin toplam kapasitesini sınırlar.",
+   "Kapasite kullanım oranı = gerçek çıktı / kapasite x 100.",
+   "Little yasası (kararlı süreçte): süreçteki iş sayısı = çıktı hızı x akış süresi.",
+   "PUKÖ döngüsü: Planla, Uygula, Kontrol et, Önlem al.",
+   "Kalite araçları: Pareto analizi, balık kılçığı (neden-sonuç) diyagramı ve kontrol grafiği; hatayı sonda ayıklamaktan çok baştan önlemek hedeflenir."
+  ],
+  "ornek": "Üç adımın saatlik kapasitesi 20, 12 ve 30 üründür. Darboğaz ikinci adımdır, süreç saatte en fazla 12 ürün çıkarır. Süreçte 24 yarı mamul varsa ve çıktı 12 ürün/saat ise ortalama akış süresi 2 saattir. Birinci adımı hızlandırmak çıktıyı artırmaz.",
+  "sorular": [
+   {
+    "s": "Darboğaz nedir?",
+    "c": "Süreç kapasitesini sınırlayan en düşük kapasiteli adım."
+   },
+   {
+    "s": "Kapasite 200, çıktı 150 ise kullanım oranı kaçtır?",
+    "c": "Yüzde 75."
+   },
+   {
+    "s": "Balık kılçığı diyagramı ne için kullanılır?",
+    "c": "Bir sorunun olası nedenlerini sınıflandırmak için."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir sürecin akışını çizip darboğazını bulabilir ve ölçülebilir bir iyileştirme önerebilirsin."
+ },
+ "24": {
+  "ozet": "İnsan kaynakları yönetimi doğru kişiyi işe almayı, performansını desteklemeyi ve gelişmesini sağlamayı kapsar. Adil ve tutarlı süreçler hem çalışan bağlılığını hem işletme başarısını etkiler.",
+  "maddeler": [
+   "İşe alım adımları: iş analizi, görev tanımı ve aranan yetkinlikler, ilan, eleme, mülakat, seçim ve işe alıştırma.",
+   "Yapılandırılmış mülakatta her adaya aynı sorular sorulur ve önceden belirlenmiş ölçekle puanlanır; yanlılığı azaltır.",
+   "SMART hedef: belirli, ölçülebilir, ulaşılabilir, ilgili ve süreli.",
+   "Performans yönetimi yıllık tek görüşme değil, düzenli geri bildirim ve takiptir.",
+   "360 derece değerlendirme yönetici, ekip arkadaşı ve kişinin kendisi gibi birden çok kaynaktan görüş toplar.",
+   "Gelişim için eğitim ihtiyacı belirlenir, bireysel gelişim planı yapılır ve eğitimin işe etkisi ölçülür; aday ve çalışan verileri gizli tutulur."
+  ],
+  "ornek": "Müşteri destek uzmanı alımında üç yetkinlik belirlenir: iletişim, problem çözme, sabır. Her adaya zor bir müşteriyle yaşadığı durum sorulur ve 1-5 ölçeğiyle puanlanır. İşe başlayana 90 günlük hedef verilir: 8. haftadan itibaren taleplerin yüzde 90'ını 24 saat içinde yanıtlamak.",
+  "sorular": [
+   {
+    "s": "Yapılandırılmış mülakatın yararı nedir?",
+    "c": "Adayları aynı ölçütlerle karşılaştırır ve yanlılığı azaltır."
+   },
+   {
+    "s": "SMART'taki M neyi ifade eder?",
+    "c": "Ölçülebilir olmayı."
+   },
+   {
+    "s": "Halo etkisi nedir?",
+    "c": "Tek bir olumlu özelliğin diğer değerlendirmeleri de yükseltmesidir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir pozisyon için görev tanımı, puanlamalı mülakat formu ve SMART hedefli bir gelişim planı hazırlayabilirsin."
+ }
+}

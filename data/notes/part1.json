@@ -1,0 +1,812 @@
+{
+ "42": {
+  "ozet": "Koşullar, döngüler ve fonksiyonlar bir programın karar vermesini, işi tekrarlamasını ve parçalara bölünmesini sağlar. Neredeyse her program bu üç yapının birleşimiyle yazılır.",
+  "maddeler": [
+   "if / elif / else: koşul doğruysa ilgili blok çalışır; koşullar yukarıdan aşağıya denenir ve ilk doğru olan seçilir.",
+   "for döngüsü bir dizinin veya aralığın elemanlarını gezer; Python'da range(1,5) 1, 2, 3, 4 üretir, 5 dahil değildir.",
+   "while döngüsü koşul doğru olduğu sürece döner; döngü içinde koşulu değiştirmezsen sonsuz döngü oluşur.",
+   "break döngüyü bitirir, continue ise o turu atlayıp sonraki tura geçer.",
+   "Fonksiyon def ile tanımlanır, parametre alır ve return ile sonuç döndürür; return yoksa None döner.",
+   "Aynı kodu iki üç kez yazıyorsan onu bir fonksiyona dönüştür; test etmek ve düzeltmek kolaylaşır."
+  ],
+  "ornek": "Bir listedeki çift sayıları toplayan fonksiyon: toplam = 0 ile başla, her x için x % 2 == 0 ise toplam += x yap, sonunda toplam değerini döndür. [3, 4, 7, 10] girdisinde yalnız 4 ve 10 eklenir, sonuç 14 olur.",
+  "sorular": [
+   {
+    "s": "range(2,8,2) hangi sayıları üretir?",
+    "c": "2, 4, 6"
+   },
+   {
+    "s": "return ile print arasındaki fark nedir?",
+    "c": "return değeri çağırana verir; print yalnızca ekrana yazar."
+   },
+   {
+    "s": "while döngüsünde sayaç hiç artırılmazsa ne olur?",
+    "c": "Koşul hep doğru kalır ve sonsuz döngü oluşur."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince koşul ve döngü içeren, en az iki fonksiyona bölünmüş küçük bir programı yazıp 3 farklı girdiyle doğru çalıştığını gösterebilirsin."
+ },
+ "64": {
+  "ozet": "Değişkenler veriyi adlandırıp saklar, veri tipi o verinin ne olduğunu, operatörler ise üzerinde ne yapılabileceğini belirler. Hataların önemli bir kısmı yanlış tip veya yanlış işlem önceliğinden kaynaklanır.",
+  "maddeler": [
+   "Temel tipler: tam sayı (int), ondalıklı sayı (float), metin (str) ve mantıksal değer (bool).",
+   "Atama = ile, eşitlik karşılaştırması == ile yapılır.",
+   "Aritmetik: / gerçek bölme, // tabana yuvarlayan bölme, % kalan, ** üs alma (Python). 17 // 5 = 3, 17 % 5 = 2.",
+   "Öncelik sırası: parantez, üs, çarpma/bölme/kalan, toplama/çıkarma, karşılaştırma, not, and, or.",
+   "Tip dönüşümü gerekir: input() metin döndürür, sayı olarak kullanmak için int() veya float() uygula.",
+   "Ondalıklı sayılar tam saklanamayabilir: 0.1 + 0.2 == 0.3 sonucu False olur."
+  ],
+  "ornek": "135 dakikayı saat ve dakikaya çevirme: saat = 135 // 60 = 2, dakika = 135 % 60 = 15. Sonuç 2 saat 15 dakika.",
+  "sorular": [
+   {
+    "s": "Python'da 7 / 2 ve 7 // 2 sonuçları nedir?",
+    "c": "3.5 ve 3"
+   },
+   {
+    "s": "\"5\" + \"3\" ifadesi ne verir?",
+    "c": "\"53\"; metinler birleştirilir."
+   },
+   {
+    "s": "2 + 3 * 4 ** 2 kaçtır?",
+    "c": "50"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince kullanıcıdan veri alıp doğru tipe dönüştüren ve en az üç operatörle hesap yapan bir programı hatasız yazabilirsin."
+ },
+ "16": {
+  "ozet": "Mantık, doğru ya da yanlış olabilen ifadeleri (önermeleri) kesin kurallarla birleştirmeyi ve sonuç çıkarmayı inceler. Program koşullarının, ispatların ve devre tasarımının temelidir.",
+  "maddeler": [
+   "Önerme, doğruluk değeri doğru ya da yanlış olan ifadedir; soru ve emir cümleleri önerme değildir.",
+   "Bağlaçlar: değil (¬), ve (∧), veya (∨), ise (→), ancak ve ancak (↔).",
+   "p → q yalnızca p doğru ve q yanlışken yanlıştır; diğer üç durumda doğrudur.",
+   "p → q ifadesi ¬q → ¬p (karşıt ters) ile denktir; q → p (karşıt) ile denk değildir.",
+   "De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q ve ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+   "Niceleyiciler: ∀ (her), ∃ (en az bir). ¬∀x P(x) ≡ ∃x ¬P(x)."
+  ],
+  "ornek": "\"Yağmur yağarsa yer ıslanır\" önermesinin karşıt tersi \"Yer ıslak değilse yağmur yağmamıştır\" olur ve ilkiyle aynı doğruluk değerine sahiptir. \"Yer ıslaksa yağmur yağmıştır\" ise bundan çıkmaz, çünkü yer sulanmış olabilir.",
+  "sorular": [
+   {
+    "s": "p yanlış, q doğruyken p → q nedir?",
+    "c": "Doğru"
+   },
+   {
+    "s": "¬(x > 0 ∧ x < 10) neye denktir?",
+    "c": "x ≤ 0 veya x ≥ 10"
+   },
+   {
+    "s": "\"Her öğrenci geçti\" ifadesinin olumsuzu nedir?",
+    "c": "En az bir öğrenci geçmedi."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince üç değişkenli bir mantıksal ifadenin 8 satırlık doğruluk tablosunu kurup iki ifadenin denk olup olmadığını gösterebilirsin."
+ },
+ "18": {
+  "ozet": "Kümeler nesne topluluklarını, bağıntılar bu nesneler arasındaki ilişkileri, fonksiyonlar ise her girdiye tek çıktı veren özel bağıntıları anlatır. Veri tabanları ve veri yapıları bu kavramlar üzerine kuruludur.",
+  "maddeler": [
+   "Küme işlemleri: birleşim A∪B, kesişim A∩B, fark A−B, kartezyen çarpım A×B.",
+   "|A∪B| = |A| + |B| − |A∩B|; n elemanlı bir kümenin 2^n alt kümesi vardır.",
+   "A'dan B'ye bağıntı, A×B kümesinin bir alt kümesidir.",
+   "Denklik bağıntısı yansımalı, simetrik ve geçişlidir; kısmi sıralama yansımalı, ters simetrik ve geçişlidir.",
+   "Fonksiyonda tanım kümesinin her elemanı tam olarak bir değere eşlenir.",
+   "Birebir: farklı girdiler farklı çıktı verir. Örten: değer kümesindeki her elemana ulaşılır. İkisi birden sağlanırsa ters fonksiyon vardır."
+  ],
+  "ornek": "Bir sınıfta 30 kişi Python, 20 kişi Java, 12 kişi ikisini de biliyor. En az birini bilenlerin sayısı 30 + 20 − 12 = 38'dir.",
+  "sorular": [
+   {
+    "s": "3 elemanlı kümenin kaç alt kümesi vardır?",
+    "c": "8"
+   },
+   {
+    "s": "f(x)=x² gerçel sayılardan gerçel sayılara birebir midir?",
+    "c": "Hayır, f(2)=f(−2)=4."
+   },
+   {
+    "s": "Tam sayılarda \"aynı 3'e bölüm kalanına sahip olma\" nasıl bir bağıntıdır?",
+    "c": "Denklik bağıntısıdır; üç denklik sınıfı oluşur."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince verilen bir bağıntının özelliklerini inceleyip denklik bağıntısı veya fonksiyon olup olmadığını gerekçesiyle belirleyebilirsin."
+ },
+ "74": {
+  "ozet": "Diziler, listeler ve sözlükler birden çok veriyi tek bir yapıda tutar. Doğru yapıyı seçmek kodu hem sadeleştirir hem hızlandırır.",
+  "maddeler": [
+   "Dizi ve liste sıralıdır; elemanlara indisle erişilir ve indis çoğu dilde 0'dan başlar.",
+   "Klasik dizi sabit boyutlu ve genellikle tek tiplidir; Python listesi boyutu büyüyebilen dinamik bir dizidir.",
+   "Liste işlemleri: sona ekleme append (ortalama O(1)), araya ekleme ve baştan silme O(n).",
+   "Sözlük anahtar-değer çiftleri tutar; anahtarla erişim ortalama O(1)'dir.",
+   "Anahtarlar benzersizdir; aynı anahtara yeniden atama eski değerin üzerine yazar.",
+   "b = a ataması listeyi kopyalamaz, iki ad aynı listeyi gösterir; kopya için a.copy() kullan."
+  ],
+  "ornek": "\"elma armut elma\" metninde kelime sayma: boş bir sözlük aç, her kelime için sayac[k] = sayac.get(k, 0) + 1 yap. Sonuç {\"elma\": 2, \"armut\": 1} olur.",
+  "sorular": [
+   {
+    "s": "5 elemanlı listede son elemanın indisi kaçtır?",
+    "c": "4"
+   },
+   {
+    "s": "Öğrenci numarasından isme hızlı erişim için hangi yapı uygundur?",
+    "c": "Sözlük"
+   },
+   {
+    "s": "a=[1,2]; b=a; b.append(3) sonrası a nedir?",
+    "c": "[1, 2, 3]"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir problem için liste mi sözlük mü kullanacağına karar verip kayıt ekleme, arama ve silme yapan bir program yazabilirsin."
+ },
+ "29": {
+  "ozet": "Arama ve sıralama en sık kullanılan algoritmalardır; karmaşıklık analizi ise girdi büyüdükçe çalışma süresinin nasıl arttığını ölçer. Böylece kodu çalıştırmadan iki çözümü karşılaştırabilirsin.",
+  "maddeler": [
+   "Büyük O üst sınır büyümesini gösterir; sabitler ve küçük terimler atılır: 3n² + 5n → O(n²).",
+   "Doğrusal arama O(n); ikili arama O(log n) ama dizinin sıralı olmasını gerektirir.",
+   "Kabarcık, seçmeli ve eklemeli sıralama en kötü durumda O(n²); eklemeli sıralama neredeyse sıralı veride O(n)'e yaklaşır.",
+   "Birleştirmeli sıralama her durumda O(n log n), ek olarak O(n) bellek ister.",
+   "Hızlı sıralama ortalamada O(n log n), kötü pivot seçiminde O(n²) olur.",
+   "Karşılaştırmaya dayalı sıralama en kötü durumda Ω(n log n) karşılaştırmadan daha iyisini yapamaz."
+  ],
+  "ornek": "Sıralı [2, 5, 8, 12, 16, 23, 38] dizisinde 23 arama: orta 12, hedef büyük, sağ yarıya git; yeni orta 23, bulundu. 2 adım yeterli; doğrusal arama 6 adım gerektirirdi.",
+  "sorular": [
+   {
+    "s": "1.000.000 elemanlı sıralı dizide ikili arama en fazla yaklaşık kaç adım sürer?",
+    "c": "20"
+   },
+   {
+    "s": "İç içe iki n'lik döngünün karmaşıklığı nedir?",
+    "c": "O(n²)"
+   },
+   {
+    "s": "Kararlı sıralama ne demektir?",
+    "c": "Eşit anahtarlı elemanların ilk sırasının korunmasıdır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince ikili arama ve birleştirmeli sıralamayı sıfırdan kodlayıp zaman karmaşıklıklarını açıklayabilirsin."
+ },
+ "36": {
+  "ozet": "Veri yapıları verinin bellekte nasıl düzenleneceğini belirler. Dizi, bağlı liste, yığın ve kuyruk farklı işlemlerde hızlıdır; seçim hangi işlemi sık yaptığına bağlıdır.",
+  "maddeler": [
+   "Dizi: bitişik bellek; indisle erişim O(1), ortaya ekleme ve silme O(n).",
+   "Bağlı liste: her düğüm veriyi ve sonraki düğümün adresini tutar; k. elemana erişim O(n).",
+   "Bağlı listede düğümün yeri biliniyorsa ardına ekleme O(1)'dir.",
+   "Yığın (stack) son giren ilk çıkar (LIFO): push, pop, peek O(1).",
+   "Kuyruk (queue) ilk giren ilk çıkar (FIFO): enqueue, dequeue O(1).",
+   "Kullanım: geri alma ve fonksiyon çağrıları yığın, yazıcı sırası ve genişlik öncelikli arama kuyruk."
+  ],
+  "ornek": "\"{[()]}\" parantez kontrolü: açılan her parantezi yığına at; kapanan gelince tepedekini çıkar ve eşleşiyor mu bak. Sonunda yığın boşsa ifade dengelidir. \"([)]\" örneğinde ) gelince tepede [ olduğu için hata bulunur.",
+  "sorular": [
+   {
+    "s": "Yığına 1, 2, 3 eklenip bir pop yapılırsa ne çıkar?",
+    "c": "3"
+   },
+   {
+    "s": "Sık indisli erişim gereken durumda dizi mi bağlı liste mi?",
+    "c": "Dizi"
+   },
+   {
+    "s": "Tarayıcının geri düğmesi hangi yapıya benzer?",
+    "c": "Yığın"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince verilen bir senaryo için uygun veri yapısını karmaşıklık gerekçesiyle seçip yığın ve kuyruğu kodlayabilirsin."
+ },
+ "3": {
+  "ozet": "İşletim sistemi donanımı yönetir ve programlara işlemci, bellek ve dosya gibi kaynakları paylaştırır. Süreç, thread ve bellek yönetimini bilmek performans ve eşzamanlılık hatalarını anlamayı sağlar.",
+  "maddeler": [
+   "Süreç çalışan programdır ve kendi adres alanına sahiptir.",
+   "Thread süreç içindeki yürütme akışıdır; kod, veri ve heap'i paylaşır, yığını ve yazmaçları kendine aittir.",
+   "Zamanlayıcı işlemciyi süreçler arasında paylaştırır; bağlam değiştirmenin maliyeti vardır.",
+   "Yarış durumu, paylaşılan veriye eşzamansız erişimde sonucun sıraya bağlı olmasıdır; mutex veya semafor ile önlenir.",
+   "Ölümcül kilitlenme için dört koşul birlikte gerekir: karşılıklı dışlama, tut ve bekle, kesintiye uğratılamama, döngüsel bekleme.",
+   "Sanal bellek adresleri sayfalar halinde fiziksel belleğe eşler; sayfa bellekte yoksa sayfa hatası oluşur."
+  ],
+  "ornek": "İki thread sayac = 0 değerini birer artırıyor. İkisi de 0 okuyup 1 yazarsa sonuç 2 yerine 1 olur. Artırma işlemini mutex ile kilitlemek sorunu çözer.",
+  "sorular": [
+   {
+    "s": "Thread'ler hangi alanı paylaşmaz?",
+    "c": "Kendi yığınlarını ve yazmaçlarını"
+   },
+   {
+    "s": "4 KB sayfa boyutunda 10000 adresi hangi sayfadadır (0'dan sayarak)?",
+    "c": "2. sayfada; ofset 1808"
+   },
+   {
+    "s": "Döngüsel bekleme nasıl engellenebilir?",
+    "c": "Kaynakları herkes aynı sırayla kilitlerse."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince iki thread'li bir programda yarış durumunu gösterip kilitle düzeltebilirsin."
+ },
+ "17": {
+  "ozet": "İlişkisel model veriyi satır ve sütunlardan oluşan tablolarda tutar; SQL bu veriyi sorgulayıp değiştirmeye yarar. Web ve kurumsal uygulamaların büyük kısmı bu yapıya dayanır.",
+  "maddeler": [
+   "Birincil anahtar her satırı benzersiz tanımlar ve boş olamaz; yabancı anahtar başka tablodaki anahtara başvurur.",
+   "Temel sorgu: SELECT sütunlar FROM tablo WHERE koşul ORDER BY sütun.",
+   "JOIN tabloları ortak sütunla birleştirir; INNER JOIN eşleşenleri, LEFT JOIN soldaki tüm satırları getirir.",
+   "COUNT, SUM, AVG gibi fonksiyonlar GROUP BY ile kullanılır; grupları süzmek için HAVING yazılır.",
+   "NULL bilinmeyen değerdir; = NULL değil IS NULL ile sınanır.",
+   "Normalizasyon veri tekrarını ve güncelleme tutarsızlığını azaltır; indeks aramayı hızlandırır ama yazmayı yavaşlatır."
+  ],
+  "ornek": "ogrenci(id, ad) ve notlar(ogrenci_id, puan) için ortalaması 70'ten büyükler: SELECT o.ad, AVG(n.puan) FROM ogrenci o JOIN notlar n ON o.id = n.ogrenci_id GROUP BY o.id, o.ad HAVING AVG(n.puan) > 70;",
+  "sorular": [
+   {
+    "s": "WHERE ile HAVING farkı nedir?",
+    "c": "WHERE gruplamadan önce satırları, HAVING sonra grupları süzer."
+   },
+   {
+    "s": "Notu olmayan öğrencileri de listelemek için hangi JOIN gerekir?",
+    "c": "LEFT JOIN (öğrenci tablosu solda)"
+   },
+   {
+    "s": "WHERE koşulu olmadan DELETE ne yapar?",
+    "c": "Tablodaki tüm satırları siler."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince iki ilişkili tablo tasarlayıp JOIN ve GROUP BY içeren sorgularla soruları yanıtlayabilirsin."
+ },
+ "56": {
+  "ozet": "Yapay zekâ, problemleri arama, tahmin ve modelleme yöntemleriyle çözen sistemler kurmayı inceler. Makine öğrenmesi bunun veriden örüntü öğrenen koludur.",
+  "maddeler": [
+   "Arama problemi başlangıç durumu, eylemler, hedef testi ve maliyetle tanımlanır.",
+   "BFS adım maliyetleri eşitse en kısa yolu bulur; A* f(n) = g(n) + h(n) kullanır ve h gerçek maliyeti aşmazsa (ağaç aramasında) en iyi çözümü garanti eder.",
+   "Denetimli öğrenmede etiketli veri vardır: sınıflandırma kategori, regresyon sayı tahmin eder.",
+   "Veri eğitim, doğrulama ve test diye ayrılır; test verisi model seçiminde kullanılmaz.",
+   "Aşırı öğrenme eğitimde yüksek, yeni veride düşük başarı demektir; daha fazla veri, sade model veya düzenlileştirme yardımcı olur.",
+   "Ölçütler: doğruluk, kesinlik = DP/(DP+YP), duyarlılık = DP/(DP+YN)."
+  ],
+  "ornek": "100 e-postalık testte model 20 iletiyi spam dedi, bunların 18'i gerçekten spam; gerçekte 24 spam var. Kesinlik 18/20 = 0,90, duyarlılık 18/24 = 0,75.",
+  "sorular": [
+   {
+    "s": "Ev fiyatı tahmini sınıflandırma mı regresyon mu?",
+    "c": "Regresyon"
+   },
+   {
+    "s": "Eğitim başarısı %99, test başarısı %60 ise sorun nedir?",
+    "c": "Aşırı öğrenme"
+   },
+   {
+    "s": "Sınıflar çok dengesizse doğruluk neden yanıltır?",
+    "c": "Hep çoğunluk sınıfını söyleyen model bile yüksek doğruluk alır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince küçük bir veri setinde sınıflandırıcı eğitip test verisinde kesinlik ve duyarlılığı raporlayabilirsin."
+ },
+ "87": {
+  "ozet": "Yazılım mühendisliği, ne yapılacağını belirlemekten tasarlamaya ve doğrulamaya kadar yazılımı düzenli biçimde geliştirmeyi kapsar. Hatalı gereksinim sonradan düzeltilmesi en pahalı sorunlardandır.",
+  "maddeler": [
+   "Fonksiyonel gereksinim sistemin ne yaptığını, fonksiyonel olmayan gereksinim hız, güvenlik gibi niteliklerini tanımlar.",
+   "İyi gereksinim ölçülebilir ve test edilebilirdir: \"hızlı olsun\" yerine \"arama 2 saniyede sonuç versin\".",
+   "Tasarımda hedef yüksek uyum (cohesion) ve düşük bağımlılıktır (coupling).",
+   "Test düzeyleri: birim, entegrasyon, sistem ve kabul testi.",
+   "Sınır değer analizi aralıkların uçlarını ve hemen dışını sınar.",
+   "Sürüm kontrolü, kod incelemesi ve otomatik test (CI) üretim kalitesini korur."
+  ],
+  "ornek": "Kural: not 0 ile 100 arasında olmalı. Sınır testleri: -1 reddedilmeli, 0 ve 100 kabul edilmeli, 101 reddedilmeli.",
+  "sorular": [
+   {
+    "s": "\"Sistem 1000 eşzamanlı kullanıcıyı kaldırmalı\" hangi tür gereksinimdir?",
+    "c": "Fonksiyonel olmayan"
+   },
+   {
+    "s": "Birim testi neyi sınar?",
+    "c": "Tek bir fonksiyon veya sınıfı yalıtılmış olarak"
+   },
+   {
+    "s": "Regresyon testi neden yapılır?",
+    "c": "Değişikliğin eski özellikleri bozmadığını görmek için"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince küçük bir özellik için ölçülebilir gereksinimler yazıp her birine en az bir test durumu hazırlayabilirsin."
+ },
+ "13": {
+  "ozet": "Bilgisayar ağları cihazların katmanlı protokollerle veri alışverişini inceler. Katmanları bilmek bir bağlantı sorununun nerede olduğunu bulmayı kolaylaştırır.",
+  "maddeler": [
+   "TCP/IP katmanları: ağ erişimi (bağlantı), internet, taşıma, uygulama.",
+   "TCP bağlantı kurar (SYN, SYN-ACK, ACK), sıralı ve güvenilir iletim sağlar; UDP bağlantısızdır ve teslimi garanti etmez.",
+   "IP adresi cihazın arayüzünü, port numarası uygulamayı belirtir: HTTP 80, HTTPS 443, DNS 53.",
+   "/24 ağda 256 adres vardır, genelde 254'ü cihazlara verilebilir.",
+   "Yönlendirici hedef IP için en uzun önek eşleşen rotayı seçer; aynı ağ dışındaki trafik varsayılan ağ geçidine gider.",
+   "Teşhis sırası: IP ayarı (ipconfig), ağ geçidine ping, dış IP'ye ping, DNS sorgusu (nslookup), tracert."
+  ],
+  "ornek": "Siteler açılmıyor ama ping 8.8.8.8 yanıt veriyor, nslookup example.com ise hata veriyor. İnternet bağlantısı var; sorun DNS ayarında.",
+  "sorular": [
+   {
+    "s": "Canlı ses görüşmesinde neden çoğunlukla UDP seçilir?",
+    "c": "Gecikme, kaybolan paketi yeniden istemekten daha önemlidir."
+   },
+   {
+    "s": "192.168.1.10/24 ile 192.168.2.10/24 aynı ağda mı?",
+    "c": "Hayır"
+   },
+   {
+    "s": "DNS ne işe yarar?",
+    "c": "Alan adını IP adresine çevirir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince ping, nslookup ve tracert çıktılarına bakarak bir bağlantı sorununun hangi katmanda olduğunu belirleyebilirsin."
+ },
+ "46": {
+  "ozet": "Dağıtık sistem, ağ üzerinden haberleşip kullanıcıya tek sistem gibi görünen birçok bilgisayardan oluşur. Ölçeklenme ve dayanıklılık sağlar ama kısmi arıza ve tutarlılık sorunlarını getirir.",
+  "maddeler": [
+   "Dikey ölçekleme makineyi büyütür, yatay ölçekleme makine sayısını artırır; durumsuz servisler yatayda kolay ölçeklenir.",
+   "Çoğaltma erişilebilirliği, parçalama (sharding) kapasiteyi artırır.",
+   "CAP: ağ bölünmesi sırasında sistem güçlü tutarlılık ile erişilebilirlik arasında seçim yapmak zorundadır.",
+   "Güçlü tutarlılıkta her okuma son yazmayı görür; nihai tutarlılıkta kopyalar zamanla aynı değere ulaşır.",
+   "Yeter sayı: N kopyada W + R > N ise okuma ve yazma kümeleri en az bir kopyada kesişir.",
+   "Zaman aşımı, artan bekleme ile yeniden deneme ve aynı isteğin tekrarında sonucu değiştirmeyen (idempotent) işlemler temel dayanıklılık araçlarıdır."
+  ],
+  "ornek": "N=3 kopyalı bir depoda W=2, R=2 seçilirse 2+2>3 olduğundan okuma, son onaylanan yazmayı almış en az bir kopyaya uğrar. Bir kopya çökse de okuma ve yazma sürer.",
+  "sorular": [
+   {
+    "s": "Ödeme isteği zaman aşımına uğrarsa güvenle tekrar için ne gerekir?",
+    "c": "İsteğe benzersiz bir idempotency anahtarı"
+   },
+   {
+    "s": "N=5, W=3 ise kesişim için en küçük R kaçtır?",
+    "c": "3"
+   },
+   {
+    "s": "Yük dengeleyici ne yapar?",
+    "c": "İstekleri servis kopyaları arasında dağıtır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir servis için çoğaltma ve tutarlılık seçimini arıza senaryosuyla birlikte gerekçelendirebilirsin."
+ },
+ "82": {
+  "ozet": "Bitirme projesi, gerçek bir problemi tanımlayıp literatürü inceleyerek çözüm geliştirmeyi ve sonucu ölçmeyi içerir. Mühendislik bilgisini planlama ve anlatım becerisiyle birleştirir.",
+  "maddeler": [
+   "Problem cümlesi kimin, hangi sorunu, hangi koşulda yaşadığını ve başarı ölçütünü içerir.",
+   "Literatür taramasında benzer çalışmaların yöntemini, verisini ve eksiklerini bir tabloda karşılaştır.",
+   "Deneyde bir temel çözüm (baseline) belirle ve her seferinde neyi değiştirdiğini kaydet.",
+   "Kapsamı haftalık kilometre taşlarına böl; riskleri ve yedek planı yaz.",
+   "Tekrarlanabilirlik için kod sürümünü, veriyi, ayarları ve rastgelelik tohumunu sakla.",
+   "Rapor sırası: giriş, ilgili çalışmalar, yöntem, bulgular, tartışma ve sınırlılıklar, sonuç."
+  ],
+  "ornek": "Konu: yemekhane yoğunluk tahmini. Ölçüt: öğle saati kişi sayısında ortalama mutlak hata. Temel çözüm \"geçen haftanın aynı günü\" (hata 40 kişi), geliştirilen regresyon modeli 28 kişi hata verirse iyileşme (40−28)/40 = %30 olur.",
+  "sorular": [
+   {
+    "s": "Temel çözüm neden gerekir?",
+    "c": "Yeni yöntemin gerçekten katkı sağlayıp sağlamadığını görmek için"
+   },
+   {
+    "s": "\"Daha iyi bir uygulama yapmak\" neden zayıf hedeftir?",
+    "c": "Ölçülebilir başarı ölçütü yoktur."
+   },
+   {
+    "s": "Olumsuz sonuç rapora yazılmalı mı?",
+    "c": "Evet, nedenleri ve sınırlılıklarıyla birlikte"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince ölçülebilir hedefi, temel çözümü ve zaman planı olan iki sayfalık bir proje önerisi hazırlayabilirsin."
+ },
+ "8": {
+  "ozet": "Ohm ve Kirchhoff kanunları bir devredeki gerilim ve akımları hesaplamanın temelidir. Daha ileri tüm devre analiz yöntemleri bunlara dayanır.",
+  "maddeler": [
+   "Ohm kanunu: V = I·R; güç P = V·I = I²R = V²/R.",
+   "Kirchhoff akım kanunu: bir düğüme giren akımların toplamı çıkanların toplamına eşittir.",
+   "Kirchhoff gerilim kanunu: kapalı bir çevrede gerilimlerin cebirsel toplamı sıfırdır.",
+   "Seri dirençler: R = R1 + R2; akım aynıdır.",
+   "Paralel dirençler: 1/R = 1/R1 + 1/R2; gerilim aynıdır.",
+   "Gerilim bölücü: V2 = Vkaynak · R2/(R1+R2)."
+  ],
+  "ornek": "12 V kaynağa 2 Ω seri, ardından paralel 6 Ω ve 3 Ω bağlı. Paralel eşdeğer 2 Ω, toplam 4 Ω, kaynak akımı 3 A. Paralel kol gerilimi 6 V; 6 Ω'dan 1 A, 3 Ω'dan 2 A geçer.",
+  "sorular": [
+   {
+    "s": "10 V altında 5 Ω dirençten kaç amper geçer?",
+    "c": "2 A"
+   },
+   {
+    "s": "İki adet 100 Ω paralel bağlanırsa eşdeğer nedir?",
+    "c": "50 Ω"
+   },
+   {
+    "s": "Düğüme 5 A giriyor, bir koldan 2 A çıkıyorsa diğer koldan?",
+    "c": "3 A çıkar."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince seri-paralel bir dirençli devrede tüm akım ve gerilimleri hesaplayıp güç dengesiyle doğrulayabilirsin."
+ },
+ "81": {
+  "ozet": "Diyot ve transistör yarı iletken temelli elemanlardır; akımı yönlendirme, anahtarlama ve yükseltme yaparlar. Bütün modern elektroniğin yapı taşıdır.",
+  "maddeler": [
+   "Diyot ileri yönde iletir, ters yönde neredeyse iletmez; silisyum diyotta ileri gerilim yaklaşık 0,7 V alınır.",
+   "Zener diyot ters kırılma bölgesinde yaklaşık sabit gerilim sağlamak için kullanılır.",
+   "LED akımı mutlaka seri dirençle sınırlanır: R = (Vk − Vf)/I.",
+   "BJT akım kontrollüdür; aktif bölgede IC = β·IB, IE = IB + IC.",
+   "BJT anahtar olarak kesim (kapalı) ve doyum (açık) bölgelerinde çalışır.",
+   "MOSFET gerilim kontrollüdür; kapı-kaynak gerilimi eşik değerini aşınca kanal oluşur."
+  ],
+  "ornek": "5 V kaynaktan ileri gerilimi 2 V olan LED'i 10 mA ile sürmek: R = (5 − 2)/0,01 = 300 Ω. Standart 330 Ω seçilirse akım yaklaşık 9,1 mA olur.",
+  "sorular": [
+   {
+    "s": "β=100, IB=20 µA ise aktif bölgede IC?",
+    "c": "2 mA"
+   },
+   {
+    "s": "Ters kutuplanmış normal diyot nasıl davranır?",
+    "c": "Yaklaşık açık devre gibi (çok küçük sızıntı akımı)"
+   },
+   {
+    "s": "MOSFET'in kapı ucu DC'de akım çeker mi?",
+    "c": "İdealde hayır"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir LED sürücü ve transistörlü anahtar devresinin direnç değerlerini hesaplayabilirsin."
+ },
+ "4": {
+  "ozet": "Sinyaller ve sistemler, girişlerin çıkışlara nasıl dönüştüğünü inceler. Doğrusal ve zamanla değişmeyen (LTI) bir sistem yalnız dürtü yanıtıyla tamamen tanımlanır.",
+  "maddeler": [
+   "Doğrusallık: a·x1 + b·x2 girişi a·y1 + b·y2 çıkışı verir.",
+   "Zamanla değişmezlik: giriş t0 kadar gecikirse çıkış da aynı kadar gecikir.",
+   "Ayrık konvolüsyon: y[n] = Σ x[k]·h[n−k]; sürekli: y(t) = ∫ x(τ)h(t−τ)dτ.",
+   "N ve M uzunluklu iki dizinin konvolüsyonu N + M − 1 uzunlukludur.",
+   "Nedensel LTI sistemde n<0 için h[n]=0; BIBO kararlılık için Σ|h[n]| sonlu olmalıdır.",
+   "Zaman alanındaki konvolüsyon frekans alanında çarpmaya dönüşür: Y = H·X."
+  ],
+  "ornek": "x = [1, 2, 3], h = [1, 1] için: y[0]=1, y[1]=2+1=3, y[2]=3+2=5, y[3]=3. Sonuç [1, 3, 5, 3].",
+  "sorular": [
+   {
+    "s": "x[n] ile δ[n] konvolüsyonu nedir?",
+    "c": "x[n]'in kendisi"
+   },
+   {
+    "s": "y[n] = x[n]² doğrusal mıdır?",
+    "c": "Hayır"
+   },
+   {
+    "s": "h[n] = (0,5)^n u[n] kararlı mı?",
+    "c": "Evet; mutlak toplamı 2'dir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince iki kısa dizinin konvolüsyonunu elle hesaplayıp sistemin nedensel ve kararlı olup olmadığını belirleyebilirsin."
+ },
+ "58": {
+  "ozet": "Alternatif akım devrelerinde gerilim ve akım sinüs biçiminde değişir ve aralarında faz farkı olabilir. Fazör ve empedans, diferansiyel denklemleri karmaşık sayı cebirine indirger.",
+  "maddeler": [
+   "DC kararlı durumda ideal bobin kısa devre, kondansatör açık devre gibidir.",
+   "Empedanslar: ZR = R, ZL = jωL, ZC = 1/(jωC); ω = 2πf.",
+   "Fazör yalnız genlik ve fazı taşır; tüm kaynaklar aynı frekansta olmalıdır.",
+   "Bobinde akım gerilimden 90° geridedir, kondansatörde 90° ileridedir.",
+   "Seri RLC: Z = R + j(ωL − 1/(ωC)); rezonans ω0 = 1/√(LC).",
+   "Sinüste etkin değer Vrms = Vtepe/√2; aktif güç P = Vrms·Irms·cos φ."
+  ],
+  "ornek": "R = 30 Ω ile XL = 40 Ω seri, kaynak 100 V rms. |Z| = √(30² + 40²) = 50 Ω, I = 2 A, φ = 53,1° (akım geride), güç katsayısı 0,6, P = 100·2·0,6 = 120 W.",
+  "sorular": [
+   {
+    "s": "Frekans artarsa kondansatörün reaktansı ne olur?",
+    "c": "Azalır."
+   },
+   {
+    "s": "311 V tepe değerli sinüsün etkin değeri?",
+    "c": "Yaklaşık 220 V"
+   },
+   {
+    "s": "Seri RLC rezonansta empedans nedir?",
+    "c": "Yalnızca R"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince seri veya paralel RLC devresini fazörlerle çözüp akımın fazını ve harcanan gücü bulabilirsin."
+ },
+ "67": {
+  "ozet": "Kontrol sistemleri, çıkışı ölçüp hedefle karşılaştırarak istenen davranışı sağlar. Geri besleme hatayı ve bozucu etkileri azaltabilir ama yanlış ayarlanırsa sistemi kararsız yapar.",
+  "maddeler": [
+   "Negatif geri beslemede kapalı çevrim transfer fonksiyonu: T(s) = G(s)/(1 + G(s)H(s)).",
+   "Sürekli zamanlı sistem, tüm kapalı çevrim kutupları sol yarı düzlemde ise kararlıdır.",
+   "Routh-Hurwitz ölçütü kökleri hesaplamadan kararlılığı sınar.",
+   "PID: P hızlandırır, I kalıcı hatayı giderir, D aşımı ve salınımı azaltır ama gürültüyü büyütür.",
+   "Kazanç ve faz payı kararsızlığa ne kadar yakın olunduğunu gösterir.",
+   "Birim geri beslemede tip 0 sistemin birim basamak kalıcı hatası 1/(1+Kp)'dir."
+  ],
+  "ornek": "G(s) = K/(s+2), H=1 için T(s) = K/(s+2+K). Kutup −(2+K) olduğundan K > −2 için kararlıdır. K=8'de basamak hatası 1/(1+4) = 0,2, yani %20.",
+  "sorular": [
+   {
+    "s": "Kutbu s=+1 olan sistem kararlı mı?",
+    "c": "Hayır"
+   },
+   {
+    "s": "Kalıcı hatayı sıfırlamak için hangi terim eklenir?",
+    "c": "İntegral"
+   },
+   {
+    "s": "s³ + 2s² + 3s + 10 kararlı mı?",
+    "c": "Hayır; 2·3 < 1·10 olduğu için Routh koşulu sağlanmaz."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir transfer fonksiyonunun kararlı kazanç aralığını Routh ölçütüyle bulup kalıcı hatayı hesaplayabilirsin."
+ },
+ "7": {
+  "ozet": "Dijital sistemler 0 ve 1 ile çalışır; kombinasyonel lojik yalnız o anki girişe, ardışıl lojik geçmişe de bağlıdır. İşlemciler ve denetleyiciler bu yapılardan kurulur.",
+  "maddeler": [
+   "Temel kapılar: AND, OR, NOT, NAND, NOR, XOR; NAND ve NOR tek başına her fonksiyonu kurabilir.",
+   "Boole sadeleştirmesi ve Karnaugh haritası kapı sayısını azaltır.",
+   "D flip-flop saat kenarında D değerini saklar: Q(sonraki) = D.",
+   "JK flip-flop J=K=1 iken durum değiştirir; T flip-flop T=1 iken tersler.",
+   "FSM: Moore'da çıkış yalnız duruma, Mealy'de duruma ve girişe bağlıdır.",
+   "n flip-flop en fazla 2^n durum kodlar; kurulum ve tutma sürelerine uyulmalıdır."
+  ],
+  "ornek": "Art arda \"11\" algılayan Moore makinesi (örtüşmeli): S0 başlangıç, S1 bir adet 1, S2 algılandı (çıkış 1). 1 gelirse S0→S1→S2→S2, 0 gelirse her durumdan S0. 3 durum için 2 flip-flop gerekir.",
+  "sorular": [
+   {
+    "s": "A·B + A·B' neye sadeleşir?",
+    "c": "A"
+   },
+   {
+    "s": "5 durumlu FSM için en az kaç flip-flop gerekir?",
+    "c": "3"
+   },
+   {
+    "s": "T=1 sabit flip-flop çıkış frekansı saatin kaçıdır?",
+    "c": "Yarısı"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince basit bir sıra algılayıcının durum diyagramını, durum tablosunu ve flip-flop giriş denklemlerini çıkarabilirsin."
+ },
+ "21": {
+  "ozet": "Güç elektroniği, elektrik enerjisini yarı iletken anahtarlarla istenen gerilim ve biçime verimli şekilde dönüştürür. Şarj cihazlarından elektrikli araçlara kadar her yerde bulunur.",
+  "maddeler": [
+   "Doğrultucu AC'yi DC'ye çevirir; ideal tam dalgada ortalama çıkış 2Vm/π (yaklaşık 0,637·Vm).",
+   "Çıkış kondansatörü dalgalanmayı azaltır; yaklaşık tam dalga dalgalanması ΔV ≈ I/(2fC).",
+   "Anahtarlamalı dönüştürücüde anahtar tam açık veya kapalı çalıştığı için kayıp doğrusal regülatöre göre düşüktür.",
+   "Sürekli iletimde ideal buck: Vo = D·Vin; boost: Vo = Vin/(1−D).",
+   "Buck-boost: çıkış büyüklüğü Vin·D/(1−D) ve polaritesi terstir.",
+   "Anahtarlama frekansı artınca bobin ve kondansatör küçülür, anahtarlama kayıpları artar."
+  ],
+  "ornek": "Buck dönüştürücüde Vin = 24 V, istenen Vo = 6 V: D = 6/24 = 0,25. 100 kHz'de periyot 10 µs olduğundan anahtar her periyotta 2,5 µs açıktır.",
+  "sorular": [
+   {
+    "s": "Boost dönüştürücüde Vin=12 V, D=0,5 ise Vo?",
+    "c": "24 V"
+   },
+   {
+    "s": "50 Hz tam dalga doğrultucunun dalgalanma frekansı?",
+    "c": "100 Hz"
+   },
+   {
+    "s": "Doğrusal regülatörle 12 V'tan 5 V, 1 A alınırsa kayıp güç?",
+    "c": "7 W"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince verilen giriş ve çıkış gerilimine uygun dönüştürücü tipini seçip görev oranını hesaplayabilirsin."
+ },
+ "89": {
+  "ozet": "Bu projede bir elektronik tasarım şemadan baskı devre kartına, teste ve rapora dönüştürülür. Çalışan bir prototipi güvenilir bir ürüne yaklaştırmayı öğretir.",
+  "maddeler": [
+   "Akış: gereksinim, blok diyagram, şema, eleman seçimi, yerleşim, yol çizimi, üretim dosyaları (Gerber, delik, malzeme listesi).",
+   "Entegre besleme bacağına yakın dekuplaj kondansatörü (çoğunlukla 100 nF) koy.",
+   "Kesintisiz toprak düzlemi ve kısa dönüş yolu gürültüyü azaltır.",
+   "Yol genişliğini akıma ve izin verilen ısınmaya göre seç; üretim öncesi ERC ve DRC çalıştır.",
+   "İlk güç vermeden önce kısa devre ölçümü yap ve akım sınırlı kaynak kullan.",
+   "Her test için koşul, beklenen değer, ölçülen değer ve sonuç (geçti/kaldı) kaydet."
+  ],
+  "ornek": "5 V regülatör kartı testi: hedef 5 V ±%3 (4,85 ile 5,15 V). Yüksüz 5,03 V, 500 mA yükte 4,96 V ölçülür; ikisi de aralıkta olduğundan test geçer.",
+  "sorular": [
+   {
+    "s": "DRC neyi denetler?",
+    "c": "Yol aralığı, genişlik gibi üretim kurallarını"
+   },
+   {
+    "s": "Dekuplaj kondansatörü neden bacağa yakın konur?",
+    "c": "Yol endüktansını azaltıp ani akımı yerelden sağlamak için"
+   },
+   {
+    "s": "Test noktası neden eklenir?",
+    "c": "Ölçüm ve arıza bulmayı kolaylaştırmak için"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince DRC hatasız bir kart tasarlayıp ölçüm sonuçlu bir test raporu hazırlayabilirsin."
+ },
+ "6": {
+  "ozet": "Genel kimya atomun yapısını, atomların nasıl bağlandığını ve madde miktarının nasıl sayıldığını açıklar. Mol kavramı tartılan kütle ile tanecik sayısı arasındaki köprüdür.",
+  "maddeler": [
+   "Atom numarası proton sayısıdır; kütle numarası proton + nötron. İzotopların proton sayısı aynı, nötron sayısı farklıdır.",
+   "İyonik bağda elektron aktarılır, kovalent bağda paylaşılır, metalik bağda elektronlar ortak bir deniz oluşturur.",
+   "1 mol = 6,022×10²³ tanecik (Avogadro sayısı).",
+   "Mol sayısı n = kütle / mol kütlesi.",
+   "Molarite M = çözünen mol / çözelti hacmi (L).",
+   "Tepkime hesabında önce denklemi denkleştir, sonra katsayılarla mol oranı kur; sınırlayıcı bileşen ürün miktarını belirler."
+  ],
+  "ornek": "2H₂ + O₂ → 2H₂O. 8 g H₂ (M=2 g/mol) 4 mol eder. Yeterli oksijenle 4 mol su oluşur; su 18 g/mol olduğundan 72 g.",
+  "sorular": [
+   {
+    "s": "36 g su kaç moldür?",
+    "c": "2 mol"
+   },
+   {
+    "s": "NaCl'de hangi tür bağ vardır?",
+    "c": "İyonik bağ"
+   },
+   {
+    "s": "2 L çözeltide 0,5 mol çözünen varsa molarite?",
+    "c": "0,25 M"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince denkleşmiş bir tepkimede kütleden mole geçip ürün kütlesini hesaplayabilirsin."
+ },
+ "27": {
+  "ozet": "Genel biyoloji canlıların temel birimi hücreyi, kalıtsal bilginin aktarımını ve enerjinin nasıl elde edildiğini inceler. Diğer yaşam bilimlerinin temelidir.",
+  "maddeler": [
+   "Prokaryotlarda zarla çevrili çekirdek yoktur; ökaryotlarda çekirdek ve organeller bulunur.",
+   "Hücre zarı seçici geçirgen fosfolipit çift tabakasıdır.",
+   "Genetik bilgi DNA'da saklanır; akış genellikle DNA → RNA → protein şeklindedir.",
+   "Mitoz genetik olarak aynı iki hücre, mayoz kromozom sayısı yarıya inmiş dört hücre verir.",
+   "Hücresel solunum glikozdan ATP üretir: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + enerji.",
+   "Fotosentez ışık enerjisiyle CO₂ ve sudan organik madde üretir ve oksijen açığa çıkarır."
+  ],
+  "ornek": "Aa × Aa çaprazlamasında (A baskın) yavrular 1 AA : 2 Aa : 1 aa oranında beklenir. Baskın özelliği gösterme olasılığı 3/4, çekinik 1/4'tür.",
+  "sorular": [
+   {
+    "s": "ATP'nin çoğu ökaryot hücrede nerede üretilir?",
+    "c": "Mitokondride"
+   },
+   {
+    "s": "46 kromozomlu insan hücresinden mayozla oluşan gametlerde kaç kromozom olur?",
+    "c": "23"
+   },
+   {
+    "s": "Ribozomun görevi nedir?",
+    "c": "Protein sentezi"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince tek genli bir çaprazlamanın olasılıklarını hesaplayıp solunum ile fotosentezi karşılaştırabilirsin."
+ },
+ "41": {
+  "ozet": "Organik kimya karbon bileşiklerini inceler. Fonksiyonel grup molekülün nasıl tepki vereceğini büyük ölçüde belirler; onu tanımak yapıyı okumanın anahtarıdır.",
+  "maddeler": [
+   "Karbon nötr bileşiklerde genellikle dört bağ yapar; çizgi formülde köşeler ve uçlar karbondur, H'ler çoğunlukla gösterilmez.",
+   "Başlıca gruplar: alkol (−OH), aldehit (−CHO), keton (C=O, iki karbon arasında), karboksilik asit (−COOH), ester (−COO−), amin (−NH₂ ve türevleri).",
+   "Alkanlar yer değiştirme, alkenler çoğunlukla katılma tepkimesi verir.",
+   "Nükleofil elektron çifti verir, elektrofil alır.",
+   "SN1 iki basamaklıdır ve kararlı karbokatyonla kolaylaşır; SN2 tek basamaklıdır ve az engelli karbonda hızlıdır.",
+   "Birincil alkol yükseltgenince aldehit ve ardından asit, ikincil alkol keton verir."
+  ],
+  "ornek": "Asetik asit + etanol, asit katalizörlüğünde etil asetat + su verir (Fischer esterleşmesi): CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O. Su uzaklaştırılırsa denge ürünlere kayar.",
+  "sorular": [
+   {
+    "s": "CH₃COCH₃ hangi sınıftandır?",
+    "c": "Keton (aseton)"
+   },
+   {
+    "s": "Etene Br₂ katılınca ne oluşur?",
+    "c": "1,2-dibromoetan"
+   },
+   {
+    "s": "2-propanol yükseltgenince ne oluşur?",
+    "c": "Propanon (aseton)"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir yapıdaki fonksiyonel grupları tanıyıp beklenen temel tepkime türünü söyleyebilirsin."
+ },
+ "31": {
+  "ozet": "Klasik mekanik, kuvvetlerin cisimlerin hareketini nasıl değiştirdiğini inceler. Enerji ve momentum korunumu birçok problemi kuvvetleri tek tek izlemeden çözer.",
+  "maddeler": [
+   "Newton 1: net kuvvet sıfırsa cisim durur ya da sabit hızla gider. 2: ΣF = m·a. 3: etki ve tepki eşit, zıt yönlü ve farklı cisimlere etkir.",
+   "Çözüm adımları: serbest cisim diyagramı çiz, eksen seç, her eksende ΣF = ma yaz.",
+   "Kinetik enerji K = ½mv²; yer yakınında potansiyel enerji U = mgh.",
+   "İş W = F·d·cos θ; net iş kinetik enerji değişimine eşittir.",
+   "Yalnız korunumlu kuvvetler iş yapıyorsa K + U sabittir.",
+   "Momentum p = mv; net dış kuvvet yoksa korunur. Esnek olmayan çarpışmada momentum korunur, kinetik enerji korunmaz."
+  ],
+  "ornek": "Sürtünmesiz rampada 5 m yükseklikten bırakılan cismin alttaki hızı: mgh = ½mv², v = √(2·9,8·5) = √98 ≈ 9,9 m/s.",
+  "sorular": [
+   {
+    "s": "4 kg cisme 12 N net kuvvet etkirse ivme?",
+    "c": "3 m/s²"
+   },
+   {
+    "s": "2 kg, 3 m/s cisim duran 1 kg cisme yapışırsa ortak hız?",
+    "c": "2 m/s"
+   },
+   {
+    "s": "Dairesel sabit süratli harekette merkezcil kuvvet iş yapar mı?",
+    "c": "Hayır; harekete diktir."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir hareket problemini Newton yasaları veya korunum yasalarından uygun olanıyla çözebilirsin."
+ },
+ "70": {
+  "ozet": "Termodinamik enerjinin ısı ve iş olarak aktarımını ve dönüşümlerin hangi yönde kendiliğinden olacağını inceler. Motorlar, soğutucular ve kimyasal dengeler bu yasalara uyar.",
+  "maddeler": [
+   "Açık sistem madde ve enerji, kapalı sistem yalnız enerji alışverişi yapar; yalıtılmış sistem ikisini de yapmaz.",
+   "Birinci yasa (kapalı sistem): ΔU = Q − W; Q sisteme verilen ısı, W sistemin yaptığı iştir.",
+   "İdeal gaz: PV = nRT, R = 8,314 J/(mol·K).",
+   "İkinci yasa: yalıtılmış sistemde toplam entropi azalmaz; tersinir aktarımda ΔS = Q_tr/T.",
+   "Carnot verimi η = 1 − Tsoğuk/Tsıcak (Kelvin); hiçbir ısı makinesi aynı sıcaklıklar arasında bunu aşamaz.",
+   "Sabit T ve P'de ΔG = ΔH − TΔS < 0 ise süreç kendiliğinden olabilir."
+  ],
+  "ornek": "500 K ve 300 K arasında çalışan makinenin en yüksek verimi 1 − 300/500 = 0,4. 1000 J ısı alırsa en fazla 400 J iş yapar, en az 600 J atar.",
+  "sorular": [
+   {
+    "s": "Gaza 200 J ısı verilip gaz 50 J iş yaparsa ΔU?",
+    "c": "150 J"
+   },
+   {
+    "s": "0 °C'de 334 J ısı alarak eriyen 1 g buzun entropi değişimi?",
+    "c": "Yaklaşık 1,22 J/K"
+   },
+   {
+    "s": "Sabit hacimde gaz sınır işi yapar mı?",
+    "c": "Hayır, W = 0"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince bir süreçte ısı, iş ve iç enerji değişimini hesaplayıp verim sınırını belirleyebilirsin."
+ },
+ "66": {
+  "ozet": "Moleküler biyoloji genetik bilginin DNA'da nasıl saklandığını, kopyalandığını ve proteine çevrildiğini inceler. Tanı testleri ve biyoteknolojinin temelidir.",
+  "maddeler": [
+   "DNA çift sarmaldır; A-T iki, G-C üç hidrojen bağıyla eşleşir. RNA'da T yerine U bulunur.",
+   "Replikasyon yarı korunumludur; DNA polimeraz 5'→3' yönünde sentezler ve primere ihtiyaç duyar.",
+   "Transkripsiyonda RNA polimeraz kalıp zinciri 3'→5' okuyup RNA'yı 5'→3' yazar.",
+   "Ökaryotlarda mRNA'ya 5' başlık ve poli-A kuyruğu eklenir, intronlar kesilip çıkarılır.",
+   "Translasyonda ribozom üçlü kodonları okur; AUG başlatır, UAA, UAG, UGA durdurur.",
+   "PCR adımları: denatürasyon, primer bağlanması, uzama; her döngüde hedef ideal olarak iki katına çıkar."
+  ],
+  "ornek": "Kalıp zincir 3'-TAC GGA ATT-5' ise mRNA 5'-AUG CCU UAA-3' olur. Protein: metiyonin, prolin, ardından dur kodonu.",
+  "sorular": [
+   {
+    "s": "DNA'da %30 A varsa G oranı nedir?",
+    "c": "%20"
+   },
+   {
+    "s": "İntron nedir?",
+    "c": "Olgun mRNA'dan çıkarılan bölüm"
+   },
+   {
+    "s": "10 döngü ideal PCR'da tek çift sarmal kaç kopyaya ulaşır?",
+    "c": "Yaklaşık 1024"
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince verilen bir DNA dizisinden mRNA ve amino asit dizisini çıkarabilirsin."
+ },
+ "50": {
+  "ozet": "Deney tasarımı, bir soruyu güvenilir biçimde yanıtlayacak ölçümleri baştan planlamaktır. İyi tasarım, sonucun başka etkenlerden kaynaklanma olasılığını azaltır.",
+  "maddeler": [
+   "Hipotez sınanabilir ve yanlışlanabilir olmalıdır; H0 etki yok der, H1 etki olduğunu söyler.",
+   "Bağımsız değişken değiştirilir, bağımlı değişken ölçülür, kontrol değişkenleri sabit tutulur.",
+   "Kontrol grubu karşılaştırma sağlar; rastgele atama karıştırıcı etkenleri dağıtır.",
+   "Tekrar ve yeterli örneklem rastlantı etkisini azaltır.",
+   "Doğruluk gerçek değere yakınlık, kesinlik ölçümlerin birbirine yakınlığıdır.",
+   "Sonuçları ortalama ve standart sapma ile ver; birimleri ve belirsizliği yaz."
+  ],
+  "ornek": "Gübrenin fide boyuna etkisi: 40 fide rastgele 20'şer iki gruba ayrılır; ışık, su, toprak aynı tutulur. 3 hafta sonra gübreli ortalama 14 cm, gübresiz 11 cm ölçülür; farkın anlamlılığı uygun bir testle (ör. t testi) sınanır.",
+  "sorular": [
+   {
+    "s": "Bu gübre örneğinde bağımsız değişken nedir?",
+    "c": "Gübre uygulanıp uygulanmaması"
+   },
+   {
+    "s": "Hep 2 g fazla gösteren terazi hangi hata türüdür?",
+    "c": "Sistematik hata"
+   },
+   {
+    "s": "Körleme ne işe yarar?",
+    "c": "Beklentinin ölçüm ve davranışı etkilemesini azaltır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince hipotezi, değişkenleri, kontrol grubu ve ölçüm planı belli bir deney tasarlayabilirsin."
+ },
+ "34": {
+  "ozet": "Bilimsel araştırma, mevcut bilgiyi tarayıp bir soruyu veriyle yanıtlamayı ve bunu başkalarının denetleyebileceği biçimde raporlamayı içerir. Açık iletişim olmadan bulgu bilime katkı sağlamaz.",
+  "maddeler": [
+   "Araştırma sorusu dar, açık ve yanıtlanabilir olsun.",
+   "Akademik veri tabanlarında anahtar kelimeleri VE, VEYA ile birleştir; arama tarihini ve seçim ölçütlerini kaydet.",
+   "Kaynağın hakemli olup olmadığına, yöntemine ve güncelliğine bak.",
+   "Ham veriyi değiştirmeden sakla, temizleme adımlarını ayrı kaydet.",
+   "Rapor yapısı: özet, giriş, yöntem, bulgular, tartışma, kaynakça (IMRaD).",
+   "Başkasının fikir ve sözünü kaynak göster; veri uydurmak, çarpıtmak ve intihal etik ihlaldir."
+  ],
+  "ornek": "Soru: \"Üniversite öğrencilerinde uyku süresi sınav puanıyla ilişkili mi?\" 80 öğrenciden izinle anonim veri toplanır, korelasyon hesaplanır. r = 0,35 bulunursa orta-zayıf pozitif ilişki raporlanır ve bunun nedensellik göstermediği belirtilir.",
+  "sorular": [
+   {
+    "s": "Özet neleri içerir?",
+    "c": "Amaç, yöntem, temel bulgu ve sonuç"
+   },
+   {
+    "s": "Korelasyon nedensellik kanıtlar mı?",
+    "c": "Hayır"
+   },
+   {
+    "s": "Bulgular ile tartışma farkı nedir?",
+    "c": "Bulgular sonucu sunar, tartışma onu yorumlayıp literatürle karşılaştırır."
+   }
+  ],
+  "kazanim": "Bu konuyu bitirince en az 5 hakemli kaynağa dayanan, yöntem ve sınırlılıkları belirtilmiş kısa bir araştırma raporu yazabilirsin."
+ }
+}

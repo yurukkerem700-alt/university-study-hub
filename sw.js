@@ -1,5 +1,5 @@
-const CACHE_NAME="notora-shell-v12";
-const APP_SHELL=["/","/index.html","/styles.css?v=11","/app.js?v=11","/study-room.js?v=10","/manifest.json","/icon.svg","/icon-32.png","/icon-180.png","/icon-192.png","/offline.html","/data/catalog/universities.json","/data/catalog/programs.json","/data/catalog/offers.json"];
+const CACHE_NAME="notora-shell-v16";
+const APP_SHELL=["/","/index.html","/styles.css?v=13","/app.js?v=15","/study-room.js?v=11","/roadmap.js?v=1","/data/notes/part1.json","/data/notes/part2.json","/data/notes/part3.json","/manifest.json","/icon.svg","/icon-32.png","/icon-180.png","/icon-192.png","/offline.html","/data/catalog/universities.json","/data/catalog/programs.json","/data/catalog/offers.json"];
 self.addEventListener("install",(event)=>{event.waitUntil(caches.open(CACHE_NAME).then((cache)=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",(event)=>{event.waitUntil(caches.keys().then((keys)=>Promise.all(keys.filter((key)=>key!==CACHE_NAME).map((key)=>caches.delete(key))).then(()=>self.clients.claim())))});
 self.addEventListener("fetch",(event)=>{
