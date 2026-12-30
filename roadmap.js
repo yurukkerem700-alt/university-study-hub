@@ -5,7 +5,7 @@
 const PATH_KEY = "notora_path";
 const DONE_KEY = "notora_done_topics";
 const PLAN_KEY = "notora_study_plans"; // alan adı -> plan ayarları
-const NOTE_FILES = ["part1", "part2", "part3"];
+const NOTE_FILES = ["part1", "part2", "part3", "part4", "part5", "part6", "part7"];
 let readyNotes = null;
 let openTopic = null;
 let roadmapView = "genel"; // genel | plan | notlar
@@ -31,8 +31,8 @@ function currentPath() {
   const domains = [...$("#roadmapDomain").options].map((o) => o.value);
   const saved = readJson(PATH_KEY, {});
   return {
-    domain: domains.includes(saved.domain) ? saved.domain : "Bilgisayar",
-    year: [1, 2, 3, 4].includes(saved.year) ? saved.year : 1,
+    domain: domains.includes(saved.domain) ? saved.domain : "Niksar MYO Bilgisayar Programcılığı",
+    year: [1, 2, 3, 4].includes(saved.year) ? saved.year : 2,
   };
 }
 
@@ -86,6 +86,16 @@ async function renderRoadmap() {
   const empty = !all ? "Konular yüklenemedi. İnternet bağlantını kontrol et." : "Bu alan ve sınıf için henüz konu yok.";
   $$(".path-board").forEach((board) => {
     board.innerHTML = items.length ? progress + '<div class="path-grid">' + cards + "</div>" : '<div class="loading">' + empty + "</div>";
+    // Ana sayfa uzamasın: ilk 9 konu görünür, gerisi düğmeyle açılır.
+    if (items.length > 9 && board.closest("#pageHome")) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "secondary-btn show-all";
+      const label = () => (more.textContent = board.classList.contains("all") ? "Daha az göster" : "Tüm konuları göster (" + items.length + ")");
+      more.addEventListener("click", () => { board.classList.toggle("all"); label(); });
+      label();
+      board.append(more);
+    }
     board.items = items;
   });
   renderPlanner(domain, all);

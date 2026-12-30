@@ -41,3 +41,6 @@
   body.rm-printing::before,body.rm-printing::after{display:none!important}
   body.rm-printing #rmPrint{display:block;margin:0;color:#000;font:12pt/1.5 sans-serif;white-space:pre-wrap}
 }
+
+#pageHome .path-board:not(.all) .path-card:nth-child(n+10){display:none}
+#pageHome .show-all{width:100%;margin-top:12px}
