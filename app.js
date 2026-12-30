@@ -22,6 +22,20 @@ const normalizeSearchTerm = (value) =>
     .trim()
     .slice(0, 120);
 
+// Türkçe duyarlı arama: büyük/küçük harf ve ı-i farkı önemsizdir. "dongu" yazan "döngü"yü bulur;
+// ama "yök" yazınca "yok" gelmez.
+const foldTr = (value) => String(value ?? "").toLocaleLowerCase("tr-TR").replace(/ı/g, "i");
+const PLAIN = { "ç": "c", "ğ": "g", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u" };
+const stripTr = (value) => value.replace(/[çğöşüâîû]/g, (char) => PLAIN[char]);
+const queryWords = (query) => foldTr(normalizeSearchTerm(query)).split(" ").filter(Boolean);
+// text, foldTr'den geçmiş olmalı.
+const foldedHas = (words, text) => {
+  const plain = stripTr(text);
+  return words.every((word) => (stripTr(word) === word ? plain : text).includes(word));
+};
+const hasWords = (words, ...fields) => foldedHas(words, foldTr(fields.join(" ")));
+const textMatches = (query, ...fields) => hasWords(queryWords(query), ...fields);
+
 const state = {
   q: "",
   tab: "all",
@@ -37,7 +51,6 @@ const cache = {
   resources: [],
   notes: [],
   events: [],
-  catalog: [],
   universities: [],
   programs: [],
   catalogOffers: [],
@@ -160,6 +173,8 @@ async function refreshAuthUi(sessionOverride = undefined) {
   if (!button) return;
   button.textContent = session ? "Hesabım" : "Giriş Yap";
   button.title = session ? session.user.email + " · Hesap açık" : "Giriş yap";
+  $("#signOutBtn")?.classList.toggle("hidden", !session);
+  $("#authProfileBtn")?.classList.toggle("hidden", !!session);
 }
 
 
@@ -209,10 +224,10 @@ function noteCard(note) {
         <span>${Number(note.rating || 0).toFixed(1)}</span>
       </div>
       <div class="result-foot">
-        <small>${compact(note.downloads)} · · ${compact(note.likes_count)}</small>
+        <small>${compact(note.downloads)} indirme · ${compact(note.likes_count)} beğeni</small>
         <div class="result-actions">
           <button class="ghost-btn" data-note-preview="${note.id}">Önizle</button>
-          <button class="ghost-btn" data-note-like="${note.id}"></button>
+          <button class="ghost-btn" data-note-like="${note.id}">Beğen</button>
           <button class="ghost-btn" data-note-save="${note.id}">Kaydet</button>
           <button class="ghost-btn" data-note-rate="${note.id}">Puanla</button>
           <button class="secondary-btn" data-note-download="${note.id}">İndir</button>
@@ -255,96 +270,15 @@ function eventCard(event) {
 }
 
 async function fetchResources() {
-  let query = db.from("knowledge_resources").select("*");
-
-  if (state.authority !== "all") {
-    query = query.eq("authority", state.authority);
-  }
-
-  if (state.q) {
-    const term = normalizeSearchTerm(state.q);
-    query = query.or(
-      `title.ilike.%${term}%,summary.ilike.%${term}%,source_name.ilike.%${term}%,category.ilike.%${term}%`
-    );
-  }
-
-  query =
-    state.sort === "newest"
-      ? query.order("verified_at", { ascending: false })
-      : query.order("featured", { ascending: false }).order("verified_at", { ascending: false });
-
-  const { data, error } = await query.limit(60);
+  const { data, error } = await db.from("knowledge_resources").select("*").limit(1000);
   if (error) throw error;
   return data || [];
 }
 
 async function fetchNotes() {
-  let query = db.from("notes").select("*").eq("status", "published");
-
-  if (state.department !== "all") query = query.eq("department", state.department);
-  if (state.year !== "all") query = query.eq("study_year", Number(state.year));
-  if (state.topic !== "all") query = query.eq("topic", state.topic);
-  if (state.type !== "all") query = query.eq("content_type", state.type);
-
-  if (state.q) {
-    const term = normalizeSearchTerm(state.q);
-    query = query.or(
-      `title.ilike.%${term}%,description.ilike.%${term}%,topic.ilike.%${term}%,lecturer.ilike.%${term}%,university.ilike.%${term}%`
-    );
-  }
-
-  query =
-    state.sort === "newest"
-      ? query.order("created_at", { ascending: false })
-      : state.sort === "rating"
-        ? query.order("rating", { ascending: false })
-        : query.order("downloads", { ascending: false });
-
-  const { data, error } = await query.limit(60);
+  const { data, error } = await db.from("notes").select("*").eq("status", "published").limit(1000);
   if (error) throw error;
   return data || [];
-}
-
-
-async function fetchCatalogMatches() {
-  if (!state.q) return [];
-
-  const term = normalizeSearchTerm(state.q);
-  if (!term) return [];
-
-  const { data, error } = await db
-    .from("study_catalog")
-    .select("*")
-    .or(
-      `subject.ilike.%${term}%,topic.ilike.%${term}%,skill.ilike.%${term}%,domain.ilike.%${term}%`
-    )
-    .order("year_level", { ascending: true })
-    .limit(10);
-
-  if (error) throw error;
-  return data || [];
-}
-
-function catalogCard(item) {
-  return `
-    <article class="result-card catalog-result">
-      <div class="result-top">
-        <span class="source-badge official">DERS HARİTASI</span>
-        <span class="result-kind">${escapeHtml(item.domain)} · ${item.year_level}. sınıf</span>
-      </div>
-      <h3>${escapeHtml(item.subject)} — ${escapeHtml(item.topic)}</h3>
-      <p>${escapeHtml(item.skill || "Konunun temel kavramlarını ve uygulamasını çalış.")}</p>
-      <div class="source-line">
-        <span>${item.semester}. dönem</span><span>·</span><span>${escapeHtml(item.level)}</span>
-      </div>
-      <div class="result-foot">
-        <small>Genel akademik yol haritası</small>
-        <div class="result-actions">
-          <button class="secondary-btn" data-open-roadmap data-domain="${escapeHtml(item.domain)}" data-year="${item.year_level}">Haritayı aç</button>
-        </div>
-      </div>
-    </article>
-  `;
 }
 
 async function fetchEvents() {
@@ -358,19 +292,19 @@ async function fetchEvents() {
   return sortEvents(data || []);
 }
 
-async function loadAll() {
+let liveLoad = null;
+function loadAll() {
+  liveLoad = loadLiveData();
+  return liveLoad;
+}
+
+async function loadLiveData() {
   $("#resultsLoading").style.display = "block";
 
   hydrateLiveCache();
 
-  const results = await Promise.allSettled([
-    fetchResources(),
-    fetchNotes(),
-    fetchEvents(),
-    fetchCatalogMatches(),
-  ]);
-
-  const [resources, notes, events, catalog] = results;
+  const results = await Promise.allSettled([fetchResources(), fetchNotes(), fetchEvents()]);
+  const [resources, notes, events] = results;
 
   if (resources.status === "fulfilled") {
     cache.resources = resources.value;
@@ -384,71 +318,102 @@ async function loadAll() {
     cache.events = events.value;
     writeLocalCache("events", cache.events);
   }
-  cache.catalog = catalog.status === "fulfilled" ? catalog.value : cache.catalog;
 
   renderResults();
   renderEvents();
   updateStats();
   $("#resultsLoading").style.display = "none";
 
-  const successful = [resources, notes, events].some((item) => item.status === "fulfilled");
-  if ($("#lastSync")) $("#lastSync").textContent = successful
-    ? "Canlı veri kontrolü: " +
-      new Date().toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" })
-    : "Canlı bağlantı bekleniyor · önbellekteki veriler gösteriliyor";
-
   const failed = results.filter((item) => item.status === "rejected");
   if (failed.length) {
     console.warn("Kısmi Supabase yükleme hatası:", failed.map((item) => item.reason));
-    if (!successful) {
-      showToast("Canlı bağlantı kurulamadı; daha önce yüklenen veriler gösteriliyor.");
-    } else {
-      showToast("Bazı canlı kaynaklar yüklenemedi; mevcut veriler korunuyor.");
-    }
+    showToast(failed.length === results.length
+      ? "Canlı bağlantı kurulamadı; daha önce yüklenen veriler gösteriliyor."
+      : "Bazı canlı kaynaklar yüklenemedi; mevcut veriler korunuyor.");
   }
 }
 
+const noteFilterActive = () => ["department", "year", "topic", "type"].some((key) => state[key] !== "all");
+
+// Kullanılamayan filtreleri gizler (ör. hiç öğrenci notu yokken not filtreleri).
+function syncFilters() {
+  const hasNotes = cache.notes.length > 0;
+  const tab = state.tab;
+  const show = (selector, visible) => $(selector)?.closest("label")?.classList.toggle("hidden", !visible);
+  const noteFilters = hasNotes && (tab === "all" || tab === "note");
+  const authority = tab === "all" || tab === "resource";
+  ["#departmentSelect", "#yearSelect", "#topicSelect", "#typeSelect"].forEach((id) => show(id, noteFilters));
+  show("#authoritySelect", authority);
+  $(".filters")?.classList.toggle("hidden", !noteFilters && !authority);
+  $(".browse-grid")?.classList.toggle("no-filters", !noteFilters && !authority);
+  $("#sortSelect")?.classList.toggle("hidden", tab === "event");
+  const rating = $('#sortSelect option[value="rating"]');
+  if (rating) rating.hidden = !hasNotes;
+
+  const topicSelect = $("#topicSelect");
+  if (topicSelect && hasNotes) {
+    const topics = [...new Set(cache.notes.map((note) => note.topic).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
+    topicSelect.innerHTML = '<option value="all">Tümü</option>' +
+      topics.map((topic) => "<option>" + escapeHtml(topic) + "</option>").join("");
+    topicSelect.value = state.topic;
+  }
+}
+
+function filteredResources(words) {
+  const newest = (a, b) => String(b.verified_at || "").localeCompare(String(a.verified_at || ""));
+  return cache.resources
+    .filter((item) => (state.authority === "all" || item.authority === state.authority) &&
+      hasWords(words, item.title, item.summary, item.source_name, item.category, (item.tags || []).join(" ")))
+    .sort((a, b) => (state.sort === "newest" ? 0 : (b.featured === true) - (a.featured === true)) || newest(a, b));
+}
+
+function filteredNotes(words) {
+  const key = state.sort === "rating" ? "rating" : "downloads";
+  return cache.notes
+    .filter((note) =>
+      (state.department === "all" || textMatches(state.department, note.department)) &&
+      (state.year === "all" || String(note.study_year) === state.year) &&
+      (state.topic === "all" || note.topic === state.topic) &&
+      (state.type === "all" || note.content_type === state.type) &&
+      hasWords(words, note.title, note.description, note.topic, note.lecturer, note.university, note.department))
+    .sort((a, b) => state.sort === "newest"
+      ? String(b.created_at).localeCompare(String(a.created_at))
+      : (b[key] || 0) - (a[key] || 0));
+}
+
 function renderResults() {
-  let markup = "";
+  syncFilters();
+  const words = queryWords(state.q);
+  const tab = state.tab;
+  const parts = [];
 
-  if (state.tab === "all" || state.tab === "resource") {
-    markup += cache.resources.map(resourceCard).join("");
+  if (tab === "resource" || (tab === "all" && !noteFilterActive())) {
+    parts.push(...filteredResources(words).map(resourceCard));
+  }
+  if (tab === "note" || (tab === "all" && state.authority === "all")) {
+    parts.push(...filteredNotes(words).map(noteCard));
+  }
+  if (tab === "event" || (tab === "all" && words.length && state.authority === "all" && !noteFilterActive())) {
+    parts.push(...cache.events.filter((item) => hasWords(words, item.title, item.organizer, item.category)).map(eventCard));
+  }
+  if (tab === "all" && words.length && state.authority === "all" && !noteFilterActive()) {
+    parts.unshift(...(window.NotoraSearch?.topicCards(state.q) || []));
   }
 
-  if (state.tab === "all" || state.tab === "note") {
-    markup += cache.notes.map(noteCard).join("");
-  }
-
-  if (state.tab === "event") {
-    markup += cache.events.map(eventCard).join("");
-  }
-
-  if (state.q && state.tab === "all") {
-    const term = state.q.toLocaleLowerCase("tr-TR");
-    markup += cache.events.filter((item) => item.title.toLocaleLowerCase("tr-TR").includes(term)).map(eventCard).join("");
-    markup += cache.catalog.map(catalogCard).join("");
-  }
-
-  if (!markup) {
-    markup =
-      '<div class="loading" style="grid-column:1/-1">Bu arama ve filtrelerle eşleşen kaynak bulunamadı.</div>';
-  }
-
-  $("#resultsGrid").innerHTML = markup;
+  const emptyText = tab === "note" && !cache.notes.length
+    ? "Henüz paylaşılmış öğrenci notu yok."
+    : "Bu arama ve filtrelerle eşleşen kayıt bulunamadı.";
+  $("#resultsGrid").innerHTML = parts.join("") ||
+    '<div class="loading" style="grid-column:1/-1">' + emptyText + "</div>";
 
   const titles = {
     all: "Öne çıkan kaynaklar",
     resource: "Güvenilir kaynaklar",
     note: "Öğrenci notları",
-    event: "Yaklaşanlar",
+    event: "Takvim",
   };
-
-  $("#resultTitle").textContent =
-    state.q ? `"${state.q}" için sonuçlar` : titles[state.tab];
-  $("#resultEyebrow").textContent =
-    state.tab === "event"
-      ? `${cache.events.length} kayıt`
-      : `${cache.resources.length + cache.notes.length} sonuç`;
+  $("#resultTitle").textContent = words.length ? `"${state.q}" için sonuçlar` : titles[tab];
+  $("#resultEyebrow").textContent = `${parts.length} sonuç`;
 }
 
 function updateStats() {
@@ -459,14 +424,42 @@ function updateStats() {
   $("#communityCount").textContent = cache.notes.length;
 }
 
+// Ana sayfa: en yakın 3 tarih ve kalan gün sayısı.
+function renderHomeEvents() {
+  const box = $("#homeDates");
+  if (!box) return;
+  const midnight = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const today = midnight(new Date());
+  const next = cache.events
+    .map((event) => ({ event, date: new Date(event.event_date) }))
+    .map((row) => ({ ...row, days: Math.round((midnight(row.date) - today) / 86400000) }))
+    .filter((row) => row.days >= 0)
+    .sort((a, b) => a.date - b.date)
+    .slice(0, 3);
+  box.innerHTML = next.map(({ event, date, days }) =>
+    '<a class="home-date" target="_blank" rel="noopener" href="' + escapeHtml(event.source_url) + '">' +
+    '<span class="home-days">' + (days === 0 ? "<b>Bugün</b>" : "<b>" + days + "</b> gün kaldı") + "</span>" +
+    "<span><b>" + escapeHtml(event.title) + "</b><small>" +
+    escapeHtml(date.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) + " · " + event.organizer) +
+    " ↗</small></span></a>"
+  ).join("") || '<p class="home-lead">Yaklaşan tarih bulunamadı.</p>';
+}
+
 function renderEvents() {
+  renderHomeEvents();
   $("#eventsList").innerHTML = cache.events.length
     ? cache.events.map(eventCard).join("")
     : '<div class="loading">Yaklaşan kayıt bulunamadı.</div>';
 }
 
 
-async function loadCatalog() {
+let catalogLoad = null;
+function loadCatalog() {
+  if (!catalogLoad) catalogLoad = loadCatalogData().then(() => { if (!catalogLoaded) catalogLoad = null; });
+  return catalogLoad;
+}
+
+async function loadCatalogData() {
   if (catalogLoaded) return;
 
   try {
@@ -604,9 +597,8 @@ async function renderUniversity(grid) {
   });
 
   if (!catalogState.dept) {
-    const q = catalogState.q.toLocaleLowerCase("tr-TR").trim();
     const rows = [...departments.values()]
-      .filter((item) => !q || item.name.toLocaleLowerCase("tr-TR").includes(q))
+      .filter((item) => textMatches(catalogState.q, item.name))
       .sort((a, b) => a.name.localeCompare(b.name, "tr"));
     info.textContent = university.name + " · " + rows.length + " bölüm / program";
     grid.innerHTML = back("list", "Tüm üniversiteler") + (rows.map((item) =>
@@ -641,23 +633,23 @@ async function renderUniversity(grid) {
 
 function renderCatalog() {
   const grid=$("#catalogGrid"); if(!grid||!catalogLoaded)return;
-  const q=normalizeSearchTerm(catalogState.q).toLocaleLowerCase("tr-TR");
+  const words=queryWords(catalogState.q);
   const isTurkey=(item)=>String(item?.region||"").toLocaleLowerCase("tr-TR")==="türkiye";
   if(catalogState.kind==="levels"){grid.innerHTML=catalogLevelOverview();$("#catalogResultInfo").textContent="5 eğitim düzeyi";renderCatalogPagination(0);return;}
   const paginate=(rows,renderer)=>{const total=rows.length;const pageCount=Math.max(1,Math.ceil(total/catalogState.pageSize));catalogState.page=Math.min(Math.max(1,catalogState.page),pageCount);const begin=(catalogState.page-1)*catalogState.pageSize;grid.innerHTML=rows.slice(begin,begin+catalogState.pageSize).map(renderer).join("")||'<div class="loading" style="grid-column:1/-1">Aramana uygun kayıt bulunamadı.</div>';renderCatalogPagination(total);};
   if(catalogState.kind==="universities"){
     if(catalogState.uni!==null){renderUniversity(grid);return;}
-    const rows=cache.universities.map((item,index)=>({...item,index})).filter((item)=>{const haystack=[item.name,item.city,item.type].join(" ").toLocaleLowerCase("tr-TR");return isTurkey(item)&&(!q||haystack.includes(q))&&(catalogState.city==="all"||item.city===catalogState.city);}).sort((a,b)=>(b.name===PINNED_UNIVERSITY)-(a.name===PINNED_UNIVERSITY));
+    const rows=cache.universities.map((item,index)=>({...item,index})).filter((item)=>{return isTurkey(item)&&hasWords(words,item.name,item.city,item.type)&&(catalogState.city==="all"||item.city===catalogState.city);}).sort((a,b)=>(b.name===PINNED_UNIVERSITY)-(a.name===PINNED_UNIVERSITY));
     paginate(rows,(item)=>{const count=cache.catalogOffers.filter((offer)=>offer[0]===item.index&&isTurkey(item)).length;return '<article class="catalog-card" role="button" tabindex="0" style="cursor:pointer" data-uni="'+item.index+'"><div class="catalog-card-top"><span class="catalog-badge">'+escapeHtml(item.type)+'</span><span class="catalog-city">'+escapeHtml(item.city||"—")+'</span></div><h3>'+escapeHtml(item.name)+'</h3><p>'+count.toLocaleString("tr-TR")+' program / tercih kaydı · Bölümleri gör →</p><div class="catalog-meta"><span>'+escapeHtml(item.region||"Türkiye")+'</span><span>'+CATALOG_SOURCE_YEAR+' verisi</span></div></article>';});
     $("#catalogResultInfo").textContent=rows.length.toLocaleString("tr-TR")+" Türkiye yükseköğretim kurumu";return;
   }
   if(catalogState.kind==="offers"){
-    const rows=cache.catalogOffers.map((offer,index)=>({index,university:cache.universities[offer[0]],program:cache.programs[offer[1]],code:offer[2]||""})).filter(({university,program})=>{if(!isTurkey(university)||!program)return false;const haystack=[university.name,university.city,program.name,program.level,program.score_type].join(" ").toLocaleLowerCase("tr-TR");return(!q||haystack.includes(q))&&(catalogState.city==="all"||university.city===catalogState.city)&&(catalogState.level==="all"||program.level===catalogState.level);});
+    const rows=cache.catalogOffers.map((offer,index)=>({index,university:cache.universities[offer[0]],program:cache.programs[offer[1]],code:offer[2]||""})).filter(({university,program})=>{if(!isTurkey(university)||!program)return false;return hasWords(words,university.name,university.city,program.name,program.level,program.score_type)&&(catalogState.city==="all"||university.city===catalogState.city)&&(catalogState.level==="all"||program.level===catalogState.level);});
     paginate(rows,({university,program,code})=>'<article class="catalog-card offer-card"><div class="catalog-card-top"><span class="catalog-badge">'+escapeHtml(program.level||"Program")+'</span><span class="catalog-city">'+escapeHtml(university.city||"—")+'</span></div><h3>'+escapeHtml(program.name)+'</h3><p><strong>'+escapeHtml(university.name)+'</strong><br>'+escapeHtml(program.score_type||"Puan türü yok")+' · '+escapeHtml(program.duration_years||"—")+' yıl</p><div class="catalog-meta"><span>'+escapeHtml(code||"Program kodu yok")+'</span><span>'+CATALOG_SOURCE_YEAR+'</span></div></article>');
     $("#catalogResultInfo").textContent=rows.length.toLocaleString("tr-TR")+" Türkiye program–üniversite kaydı";return;
   }
   const turkeyProgramIndexes=new Set(cache.catalogOffers.filter((offer)=>isTurkey(cache.universities[offer[0]])).map((offer)=>offer[1]));
-  const rows=cache.programs.map((item,index)=>({...item,index})).filter((item)=>{const haystack=[item.name,item.level,item.score_type,...(item.faculties||[])].join(" ").toLocaleLowerCase("tr-TR");return turkeyProgramIndexes.has(item.index)&&(!q||haystack.includes(q))&&(catalogState.level==="all"||item.level===catalogState.level);});
+  const rows=cache.programs.map((item,index)=>({...item,index})).filter((item)=>{return turkeyProgramIndexes.has(item.index)&&hasWords(words,item.name,item.level,item.score_type,...(item.faculties||[]))&&(catalogState.level==="all"||item.level===catalogState.level);});
   paginate(rows,(item)=>{const count=cache.catalogOffers.filter((offer)=>offer[1]===item.index&&isTurkey(cache.universities[offer[0]])).length;return '<article class="catalog-card"><div class="catalog-card-top"><span class="catalog-badge">'+escapeHtml(item.level)+'</span><span class="catalog-city">'+escapeHtml(item.score_type||"—")+'</span></div><h3>'+escapeHtml(item.name)+'</h3><p>'+count.toLocaleString("tr-TR")+' Türkiye program kaydında yer alıyor · '+escapeHtml(item.duration_years||"—")+' yıl</p><div class="catalog-meta"><span>'+escapeHtml((item.faculties||[]).slice(0,2).join(" · ")||"Fakülte bilgisi yok")+'</span><span>'+CATALOG_SOURCE_YEAR+'</span></div></article>';});
   $("#catalogResultInfo").textContent=rows.length.toLocaleString("tr-TR")+" Türkiye programı";
 }
@@ -730,11 +722,12 @@ async function submitAuth(event) {
 
 async function shareNote(event) {
   event.preventDefault();
+  const formElement = event.currentTarget;
+  const form = new FormData(formElement);
 
   const user = await requireUser();
   if (!user) return;
 
-  const form = new FormData(event.currentTarget);
   const file = form.get("file");
 
   if (!(file instanceof File) || !file.size) {
@@ -773,7 +766,7 @@ async function shareNote(event) {
   }
 
   closeModals();
-  event.currentTarget.reset();
+  formElement.reset();
   showToast("Kaynak yayınlandı.");
   await loadAll();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
@@ -1015,8 +1008,8 @@ function addTask(event) {
   if (!text) return;
 
   const tasks = readTasks();
-  if (tasks.length >= 5) {
-    showToast("En fazla 5 aktif görev tutabilirsin.");
+  if (tasks.length >= 3) {
+    showToast("En fazla 3 görev tutabilirsin. Birini sil, yenisini ekle.");
     return;
   }
 
@@ -1045,23 +1038,25 @@ function removeTask(id) {
   renderTasks();
 }
 
-const preferenceDefaults={education_level:"Lisans",university:"",department:"",study_year:"",goal:"",daily_minutes:60,focus_mode:"pomodoro",theme:"light",notifications:true,preferred_topics:[]};
+const preferenceDefaults={education_level:"Lisans",university:"",department:"",study_year:"",goal:"",daily_minutes:50,focus_mode:"pomodoro",theme:"light",notifications:true,preferred_topics:[]};
 function readLocalPreferences(){try{const raw=JSON.parse(localStorage.getItem("notora_preferences")||"null");return{...preferenceDefaults,...(raw||{})};}catch{return{...preferenceDefaults};}}
 function writeLocalPreferences(prefs){try{localStorage.setItem("notora_preferences",JSON.stringify(prefs));}catch{}}
 function applyTheme(theme){
   const mode = theme === "dark" || (theme !== "light" && window.matchMedia?.("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   document.body.dataset.theme = mode;
 }
-function preferencesFromForm(){return{education_level:$("#prefEducationLevel")?.value||"Lisans",university:$("#prefUniversity")?.value.trim()||"",department:$("#prefDepartment")?.value.trim()||"",study_year:$("#prefYear")?.value||"",goal:$("#prefGoal")?.value.trim()||"",daily_minutes:Number($("#prefDailyMinutes")?.value||60),focus_mode:$("#prefFocusMode")?.value||"pomodoro",theme:$("#prefTheme")?.value||"system",notifications:true,preferred_topics:($("#prefTopics")?.value||"").split(",").map((x)=>x.trim()).filter(Boolean).slice(0,12)};}
-function renderPreferences(prefs=readLocalPreferences()){const map=[["prefEducationLevel","education_level"],["prefUniversity","university"],["prefDepartment","department"],["prefYear","study_year"],["prefGoal","goal"],["prefDailyMinutes","daily_minutes"],["prefFocusMode","focus_mode"],["prefTheme","theme"]];for(const[id,key]of map){const el=$("#"+id);if(el&&prefs[key]!==undefined&&prefs[key]!==null)el.value=String(prefs[key]);}if($("#prefTopics"))$("#prefTopics").value=(prefs.preferred_topics||[]).join(", ");applyTheme(prefs.theme);updatePersonalWelcome(prefs);renderPreferenceChips(prefs);}
+function preferencesFromForm(){return{education_level:$("#prefEducationLevel")?.value||"Lisans",university:$("#prefUniversity")?.value.trim()||"",department:$("#prefDepartment")?.value.trim()||"",study_year:$("#prefYear")?.value||"",goal:$("#prefGoal")?.value.trim()||"",daily_minutes:Number($("#prefDailyMinutes")?.value||50),focus_mode:$("#prefFocusMode")?.value||"pomodoro",theme:"light",notifications:true,preferred_topics:($("#prefTopics")?.value||"").split(",").map((x)=>x.trim()).filter(Boolean).slice(0,12)};}
+function renderPreferences(prefs=readLocalPreferences()){const map=[["prefEducationLevel","education_level"],["prefUniversity","university"],["prefDepartment","department"],["prefYear","study_year"],["prefGoal","goal"],["prefDailyMinutes","daily_minutes"],["prefFocusMode","focus_mode"]];for(const[id,key]of map){const el=$("#"+id);if(el&&prefs[key]!==undefined&&prefs[key]!==null)el.value=String(prefs[key]);}if($("#prefDailyMinutes")&&!$("#prefDailyMinutes").value)$("#prefDailyMinutes").value="50";if($("#prefTopics"))$("#prefTopics").value=(prefs.preferred_topics||[]).join(", ");applyTheme("light");updatePersonalWelcome(prefs);renderPreferenceChips(prefs);}
 function updatePersonalWelcome(prefs){const welcome=$("#personalWelcome");if(!welcome)return;const title=prefs.department||prefs.goal||prefs.university?"Çalışma alanın hazır":"Hoş geldin";const detail=[prefs.department,prefs.study_year?prefs.study_year+". sınıf":"",prefs.goal].filter(Boolean).join(" · ");welcome.querySelector("strong")&&(welcome.querySelector("strong").textContent=title);welcome.querySelector("span")&&(welcome.querySelector("span").textContent=detail||"Profilini tamamladığında ana sayfa sana göre şekillenecek.");}
 async function loadPreferences(){const local=readLocalPreferences();renderPreferences(local);const session=await getSession();if(!session?.user?.id)return;const{data,error}=await db.from("user_preferences").select("*").eq("id",session.user.id).maybeSingle();if(!error&&data){writeLocalPreferences({...local,...data});renderPreferences({...local,...data});}}
 async function savePreferences(event){event.preventDefault();const prefs=preferencesFromForm();writeLocalPreferences(prefs);renderPreferences(prefs);const status=$("#preferencesStatus");if(status)status.textContent="Cihazında kaydedildi.";const session=await getSession();if(session?.user?.id){const{error}=await db.from("user_preferences").upsert({...prefs,id:session.user.id,study_year:prefs.study_year?Number(prefs.study_year):null,updated_at:new Date().toISOString()},{onConflict:"id"});if(error){if(status)status.textContent="Cihazında kaydedildi; hesap senkronu başarısız.";console.warn("Tercihler senkronlanamadı:",error);}else if(status)status.textContent="Hesabınla da senkronlandı."; } renderTodayFocus(); showToast("Kişisel ayarların kaydedildi.");}
-function renderPreferenceChips(prefs=readLocalPreferences()){const box=$("#preferenceChips");if(box){const chips=[prefs.education_level,prefs.university,prefs.department,prefs.study_year?prefs.study_year+". sınıf":"",prefs.goal].filter(Boolean);box.innerHTML=chips.map((chip)=>"<span>"+escapeHtml(chip)+"</span>").join("");}if($("#profileSummary"))$("#profileSummary").textContent=[prefs.university,prefs.department,prefs.study_year?prefs.study_year+". sınıf":"",prefs.goal].filter(Boolean).join(" · ")||"Profilini doldurduğunda önerilerin daha kişisel hale gelir.";if($("#profileTitle"))$("#profileTitle").textContent=prefs.university||prefs.department||"Öğrenci";}
-function getFocusState(){try{const raw=JSON.parse(localStorage.getItem("notora_focus_state")||"null");const today=new Date().toISOString().slice(0,10);if(!raw||raw.date!==today)return{date:today,minutes:0,streak:raw?.streak||0};return raw;}catch{return{date:new Date().toISOString().slice(0,10),minutes:0,streak:0};}}
-function addFocusMinutes(minutes){const s=getFocusState();s.minutes+=Number(minutes||0);if(s.minutes>0&&!s.dayCounted){s.streak=Math.max(1,s.streak);s.dayCounted=true;}localStorage.setItem("notora_focus_state",JSON.stringify(s));updateTodayDashboard();}
+function renderPreferenceChips(prefs=readLocalPreferences()){const box=$("#preferenceChips");if(box){const chips=[prefs.university,prefs.department,prefs.study_year?prefs.study_year+". sınıf":"",prefs.goal].filter(Boolean);box.innerHTML=chips.map((chip)=>"<span>"+escapeHtml(chip)+"</span>").join("");}if($("#profileSummary"))$("#profileSummary").textContent=[prefs.university,prefs.department,prefs.study_year?prefs.study_year+". sınıf":"",prefs.goal].filter(Boolean).join(" · ")||"Profilini doldurduğunda önerilerin daha kişisel hale gelir.";if($("#profileTitle"))$("#profileTitle").textContent=prefs.university||prefs.department||"Öğrenci";}
+const localDay=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return d.toLocaleDateString("sv-SE");};
+// Seri: art arda çalışılan gün sayısı. Bir gün atlanırsa sıfırlanır.
+function getFocusState(){const fresh={date:localDay(),minutes:0,streak:0};try{const raw=JSON.parse(localStorage.getItem("notora_focus_state")||"null");if(!raw)return fresh;if(raw.date===fresh.date)return raw;return{...fresh,streak:raw.date===localDay(-1)&&raw.dayCounted?raw.streak||0:0};}catch{return fresh;}}
+function addFocusMinutes(minutes){const s=getFocusState();s.minutes+=Number(minutes||0);if(s.minutes>0&&!s.dayCounted){s.streak=(s.streak||0)+1;s.dayCounted=true;}localStorage.setItem("notora_focus_state",JSON.stringify(s));updateTodayDashboard();}
 function updateTodayDashboard(){const focus=getFocusState();const tasks=readTasks();if($("#todayMinutes"))$("#todayMinutes").textContent=String(focus.minutes||0);if($("#todayTasks"))$("#todayTasks").textContent=String(tasks.filter((t)=>t.done).length);if($("#todayStreak"))$("#todayStreak").textContent=String(focus.streak||0);}
-function renderTodayFocus(){const prefs=readLocalPreferences();if($("#todayFocusTitle"))$("#todayFocusTitle").textContent=prefs.goal?"Bugünkü hedef: "+prefs.goal:"Bugünkü çalışma oturumunu başlat.";if($("#todayFocusText"))$("#todayFocusText").textContent="Günlük hedefin "+(prefs.daily_minutes||60)+" dakika. Bir oturum başlatıp tek konuya odaklan.";updateTodayDashboard();}
+function renderTodayFocus(){const prefs=readLocalPreferences();if($("#todayFocusTitle"))$("#todayFocusTitle").textContent=prefs.goal?"Bugünkü hedef: "+prefs.goal:"Bugünkü çalışma oturumunu başlat.";if($("#todayFocusText"))$("#todayFocusText").textContent="Günlük hedefin "+(prefs.daily_minutes||50)+" dakika. Bir oturum başlatıp tek konuya odaklan.";updateTodayDashboard();}
 const routeTitles={home:"Ana Sayfa",discover:"Keşfet",catalog:"Üniversite & Bölüm",roadmap:"Yol Haritası",calendar:"Takvim",tools:"Çalışma",defter:"Çalışma Defteri",community:"Topluluk",profile:"Profil"};
 
 function initNotoraMotion(){
@@ -1126,43 +1121,6 @@ function initNotoraMotion(){
     });
   });
 
-  if(!initNotoraMotion.counterObserver){
-    const counterTargets=$$("#statResources,#statNotes,#statEvents,#heroUniversityCount,#catalogUniversityCount,#catalogProgramCount,#catalogOfferCount,#todayMinutes,#todayTasks,#todayStreak,#gpaResult");
-    const animateValue=(element)=>{
-      if(!element || element.dataset.counterBusy==="1") return;
-      const raw=element.textContent.trim();
-      if(!/^\d[\d.,]*$/.test(raw)) return;
-      const target=Number(raw.replace(/\./g,"").replace(",",".")) || 0;
-      if(!Number.isFinite(target) || target>1000000) return;
-      if(element.dataset.counterTarget===String(target)) return;
-      element.dataset.counterTarget=String(target);
-      element.dataset.counterBusy="1";
-      const start=Number(element.dataset.counterLast||0);
-      const started=performance.now();
-      const duration=520;
-      const tick=(now)=>{
-        const progress=Math.min(1,(now-started)/duration);
-        const eased=1-Math.pow(1-progress,3);
-        const value=Math.round(start+(target-start)*eased);
-        element.textContent=String(value);
-        if(progress<1) requestAnimationFrame(tick);
-        else {
-          element.textContent=raw;
-          element.dataset.counterLast=String(target);
-          element.dataset.counterBusy="0";
-        }
-      };
-      requestAnimationFrame(tick);
-    };
-    initNotoraMotion.counterObserver=new MutationObserver((records)=>{
-      records.forEach((record)=>{
-        const element=record.target.closest?.("#statResources,#statNotes,#statEvents,#heroUniversityCount,#catalogUniversityCount,#catalogProgramCount,#catalogOfferCount,#todayMinutes,#todayTasks,#todayStreak,#gpaResult");
-        if(element) animateValue(element);
-      });
-    });
-    counterTargets.forEach((element)=>initNotoraMotion.counterObserver.observe(element,{childList:true,characterData:true,subtree:true}));
-  }
-
   if(!initNotoraMotion.domObserver){
     const root=document.querySelector("main");
     if(root){
@@ -1196,37 +1154,12 @@ function renderRoute(){
 }
 function openNoteReader(note){const modal=$("#readerModal"),frame=$("#readerFrame"),fallback=$("#readerFallback");if(!modal||!frame)return;const url=SUPABASE_URL+"/storage/v1/object/public/note-files/"+note.file_path.split("/").map(encodeURIComponent).join("/");const isPdf=/\.pdf$/i.test(note.file_name||note.file_path);$("#readerTitle").textContent=note.title||"Öğrenci kaynağı";$("#readerMeta").textContent=[note.department,note.study_year?note.study_year+". sınıf":"",note.content_type].filter(Boolean).join(" · ");frame.classList.toggle("hidden",!isPdf);fallback.classList.toggle("hidden",isPdf);if(isPdf){frame.src=url;fallback.innerHTML='<a class="primary-btn" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">PDF’yi aç</a>';}else{frame.removeAttribute("src");fallback.innerHTML='<b>Bu dosya türü tarayıcı içinde önizlenemiyor.</b><p>Dosya Notora kütüphanesinde tutuluyor.</p><a class="secondary-btn" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">Dosyayı aç</a>';}modal.classList.remove("hidden");}
 async function shareProfileView(){const url=new URL(window.location.href);url.search="";url.hash="#/profile";try{await navigator.clipboard.writeText(url.toString());showToast("Profil bağlantısı kopyalandı.");}catch{window.prompt("Bağlantıyı kopyala:",url.toString());}}
-function buildShareUrl() {
-  const url = new URL(window.location.href);
-  url.hash = "#/discover";
-  url.search = "";
-  const params = new URLSearchParams();
-  if (state.q) params.set("q", state.q);
-  if (state.tab !== "all") params.set("tab", state.tab);
-  if (state.department !== "all") params.set("department", state.department);
-  if (state.year !== "all") params.set("year", state.year);
-  if (state.topic !== "all") params.set("topic", state.topic);
-  if (state.type !== "all") params.set("type", state.type);
-  url.search = params.toString();
-  return url.toString();
-}
-
-async function shareCurrentView() {
-  const url = buildShareUrl();
-  try {
-    await navigator.clipboard.writeText(url);
-    showToast("Bölüm/filtre bağlantısı panoya kopyalandı.");
-  } catch {
-    window.prompt("Bağlantıyı kopyala:", url);
-  }
-}
-
 function applySharedView() {
   const params = new URLSearchParams(window.location.search);
   const allowedTabs = new Set(["all", "resource", "note", "event"]);
   const tab = params.get("tab");
   const assignments = {
-    q: "searchInput",
+    q: "discoverSearch",
     department: "departmentSelect",
     year: "yearSelect",
     topic: "topicSelect",
@@ -1235,7 +1168,7 @@ function applySharedView() {
 
   if (params.get("q")) {
     state.q = params.get("q").slice(0, 120);
-    $("#searchInput").value = state.q;
+    $("#discoverSearch").value = state.q;
   }
 
   for (const [key, id] of Object.entries(assignments)) {
@@ -1250,7 +1183,7 @@ function applySharedView() {
 
   if (tab && allowedTabs.has(tab)) {
     state.tab = tab;
-    $$(".tab").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+    $$(".result-tabs .tab").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
   }
 }
 
@@ -1284,18 +1217,6 @@ function bindCatalogEvents() {
   $("#catalogGrid")?.addEventListener("click",(event)=>{const levelButton=event.target.closest("[data-education-level]");if(!levelButton)return;const key=levelButton.dataset.educationLevel;if(key==="undergrad"||key==="associate"){catalogState.kind="programs";catalogState.level=key==="associate"?"Ön Lisans":"Lisans";catalogState.page=1;$$(".catalog-tab").forEach((item)=>item.classList.toggle("active",item.dataset.kind==="programs"));if($("#catalogLevel"))$("#catalogLevel").value=catalogState.level;renderCatalog();}else showToast("Bu düzey için resmî veri eklenmeden sayı gösterilmiyor; kaynak alanı hazır.");});
   $$(".level-card").forEach((button)=>button.addEventListener("click",()=>{$$(".level-card").forEach((item)=>item.classList.remove("active"));button.classList.add("active");const view=button.dataset.levelView;if(view==="undergraduate"){catalogState.kind="programs";catalogState.level="all";}else catalogState.kind="levels";catalogState.page=1;$$(".catalog-tab").forEach((item)=>item.classList.toggle("active",item.dataset.kind===catalogState.kind));renderCatalog();}));
 }
-// Arama ana sayfadan yapılınca sonuçların olduğu Keşfet sayfasına geçer.
-function runSearch(query) {
-  state.q = query.trim();
-  state.tab = "all";
-  $$(".tab").forEach((button) => button.classList.toggle("active", button.dataset.tab === "all"));
-  if (currentRoute() === "discover") loadAll();
-  else {
-    window.location.hash = "#/discover";
-    window.scrollTo(0, 0);
-  }
-}
-
 function bindEvents() {
   [
     ["department", "departmentSelect"],
@@ -1306,32 +1227,25 @@ function bindEvents() {
   ].forEach(([key, id]) => {
     const control = $("#" + id);
     const eventName = control?.tagName === "INPUT" ? "input" : "change";
-    control?.addEventListener(eventName, (event) => { state[key] = event.target.value || "all"; loadAll(); });
+    control?.addEventListener(eventName, (event) => { state[key] = event.target.value || "all"; renderResults(); });
   });
 
   $("#sortSelect").addEventListener("change", (event) => {
     state.sort = event.target.value;
-    loadAll();
+    renderResults();
   });
 
-  $("#searchForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-    runSearch($("#searchInput").value);
+  $("#discoverSearch").addEventListener("input", (event) => {
+    state.q = event.target.value.trim();
+    renderResults();
   });
 
-  $$(".hint").forEach((button) => {
+  $$(".result-tabs .tab").forEach((button) => {
     button.addEventListener("click", () => {
-      $("#searchInput").value = button.dataset.query;
-      runSearch(button.dataset.query);
-    });
-  });
-
-  $$(".tab").forEach((button) => {
-    button.addEventListener("click", () => {
-      $$(".tab").forEach((item) => item.classList.remove("active"));
+      $$(".result-tabs .tab").forEach((item) => item.classList.remove("active"));
       button.classList.add("active");
       state.tab = button.dataset.tab;
-      loadAll();
+      renderResults();
     });
   });
 
@@ -1346,11 +1260,11 @@ function bindEvents() {
       sort: "popular",
     });
 
-    $("#searchInput").value = "";
+    $("#discoverSearch").value = "";
     ["departmentSelect", "yearSelect", "topicSelect", "typeSelect", "authoritySelect", "sortSelect"]
       .forEach((id) => ($("#" + id).value = id === "sortSelect" ? "popular" : "all"));
 
-    loadAll();
+    renderResults();
     showToast("Filtreler temizlendi.");
   });
 
@@ -1361,7 +1275,6 @@ function bindEvents() {
     const likeButton = event.target.closest("[data-note-like]");
     const saveButton = event.target.closest("[data-note-save]");
     const rateButton = event.target.closest("[data-note-rate]");
-    const roadmapButton = event.target.closest("[data-open-roadmap]");
 
     if (resourceButton) {
       const resource = cache.resources.find(
@@ -1379,10 +1292,6 @@ function bindEvents() {
     if (likeButton) toggleLike(Number(likeButton.dataset.noteLike));
     if (saveButton) toggleSave(Number(saveButton.dataset.noteSave));
     if (rateButton) rateNote(Number(rateButton.dataset.noteRate));
-    if (roadmapButton) {
-      setPath({ domain: roadmapButton.dataset.domain, year: Number(roadmapButton.dataset.year) });
-      window.location.hash = "#/roadmap";
-    }
   });
 
   ["#shareBtn", "#shareBtn2"].forEach((selector) => {
@@ -1428,7 +1337,6 @@ function bindEvents() {
   $("#authForm").addEventListener("submit", submitAuth);
   $("#shareForm").addEventListener("submit", shareNote);
 
-  $("#sharePageBtn")?.addEventListener("click", shareCurrentView);
   $("#shareProfileBtn")?.addEventListener("click", shareProfileView);
   $("#preferencesForm")?.addEventListener("submit", savePreferences);
   $("#authProfileBtn")?.addEventListener("click", () => $("#authBtn")?.click());
@@ -1468,8 +1376,8 @@ function bindEvents() {
       event.key === "/" &&
       !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)
     ) {
-      event.preventDefault();
-      $("#searchInput").focus();
+      const box = $(".page-view.active input[type=search]");
+      if (box) { event.preventDefault(); box.focus(); }
     }
 
     if (event.key === "Escape") closeModals();

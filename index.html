@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="styles.css?v=13"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
-</head>
+  <link rel="stylesheet" href="styles.css?v=14"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="roadmap.css?v=1"><link rel="stylesheet" href="mascots.css?v=1"></head>
 <body data-theme="light">
 <div class="shell">
 <div class="app-frame">
@@ -18,19 +18,19 @@
   <a class="rail-brand" href="#/home" data-route-link="home"><span class="rail-logo"><img src="icon-192.png" alt="" width="44" height="44"></span><span><b>Notora</b><small>Academic OS</small></span></a>
   <div class="rail-section-label">Workspace</div>
   <nav class="rail-nav">
-    <a href="#/home" data-route-link="home"><span class="rail-index">01</span><span>Ana Sayfa</span></a>
-    <a href="#/discover" data-route-link="discover"><span class="rail-index">02</span><span>Keşfet</span></a>
-    <a href="#/catalog" data-route-link="catalog"><span class="rail-index">03</span><span>Üniversite & Bölüm</span></a>
-    <a href="#/roadmap" data-route-link="roadmap"><span class="rail-index">04</span><span>Yol Haritası</span></a>
-    <a href="#/calendar" data-route-link="calendar"><span class="rail-index">05</span><span>Takvim</span></a>
-    <a href="#/tools" data-route-link="tools"><span class="rail-index">06</span><span>Çalışma</span></a>
-    <a href="#/defter" data-route-link="defter"><span class="rail-index">07</span><span>Çalışma Defteri</span></a>
-    <a href="#/community" data-route-link="community"><span class="rail-index">08</span><span>Topluluk</span></a>
+    <a href="#/home" data-route-link="home"><span class="rail-index">01</span><span data-short="Ana Sayfa">Ana Sayfa</span></a>
+    <a href="#/discover" data-route-link="discover"><span class="rail-index">02</span><span data-short="Keşfet">Keşfet</span></a>
+    <a href="#/catalog" data-route-link="catalog"><span class="rail-index">03</span><span data-short="Okullar">Üniversite & Bölüm</span></a>
+    <a href="#/roadmap" data-route-link="roadmap"><span class="rail-index">04</span><span data-short="Harita">Yol Haritası</span></a>
+    <a href="#/calendar" data-route-link="calendar"><span class="rail-index">05</span><span data-short="Takvim">Takvim</span></a>
+    <a href="#/tools" data-route-link="tools"><span class="rail-index">06</span><span data-short="Çalışma">Çalışma</span></a>
+    <a href="#/defter" data-route-link="defter"><span class="rail-index">07</span><span data-short="Defter">Çalışma Defteri</span></a>
+    <a href="#/community" data-route-link="community"><span class="rail-index">08</span><span data-short="Topluluk">Topluluk</span></a>
+    <a class="nav-mobile-only" href="#/profile" data-route-link="profile"><span class="rail-index">09</span><span data-short="Profil">Profil</span></a>
   </nav>
   <div class="rail-spacer"></div>
   <a class="rail-profile-link" href="#/profile" data-route-link="profile"><span class="rail-avatar">P</span><span><b>Profil</b><small>Kişisel merkez</small></span></a>
   <div class="rail-tools">
-    <button class="rail-btn" id="sharePageBtn">Bölüm bağlantısı</button>
     <button class="rail-btn rail-btn-primary" id="shareBtn">Not paylaş</button>
     <button class="rail-btn" id="authBtn">Giriş Yap</button>
   </div>
@@ -39,15 +39,31 @@
 <main>
 <section class="page-view" data-route="home" id="pageHome">
   <section class="panel home-search">
-    <h1>Bölümünü ve sınıfını seç, ders notların hazır.</h1>
+    <h1 id="homeGreeting">Merhaba! Bugün ne çalışıyoruz?</h1>
+    <p class="home-lead">Ders konusu, sınav, üniversite ya da bölüm ara.</p>
     <form class="global-search" id="searchForm">
-      <span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Konu, sınav veya kaynak ara" aria-label="Notora'da ara"><button class="primary-btn" type="submit">Ara</button>
+      <span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Konu, sınav, bölüm ara" aria-label="Notora'da ara"><button class="search-clear hidden" type="button" id="searchClear" aria-label="Aramayı temizle">×</button><button class="primary-btn" type="submit">Ara</button>
     </form>
+    <div id="homeResults" class="home-results hidden" aria-live="polite"></div>
   </section>
-  <section class="panel">
+  <section class="panel home-card home-continue hidden" id="homeContinue" aria-live="polite"></section>
+  <section class="panel home-card">
+    <h2>Ders notların</h2>
+    <p class="home-lead">Alanını ve sınıfını seç.</p>
     <div class="roadmap-controls"><select class="path-domain" aria-label="Alan"><option value="Genel Akademik">Genel Akademik</option><option value="Bilgisayar">Bilgisayar</option><option value="Mühendislik">Mühendislik</option><option value="Elektrik-Elektronik">Elektrik-Elektronik</option><option value="İktisat">İktisat</option><option value="İşletme">İşletme</option><option value="Hukuk">Hukuk</option><option value="Sağlık">Sağlık</option><option value="Fen Bilimleri">Fen Bilimleri</option><option value="Sosyal Bilimler">Sosyal Bilimler</option></select><div class="year-tabs"><button class="year-tab active" type="button" data-year="1">1. sınıf</button><button class="year-tab" type="button" data-year="2">2. sınıf</button><button class="year-tab" type="button" data-year="3">3. sınıf</button><button class="year-tab" type="button" data-year="4">4. sınıf</button></div></div>
     <div class="path-board"></div>
   </section>
+  <section class="panel home-card">
+    <h2>Yaklaşan tarihler</h2>
+    <div id="homeDates" class="home-dates"><p class="home-lead">Takvim yükleniyor…</p></div>
+    <a class="text-btn home-all" href="#/calendar">Bütün takvimi gör →</a>
+  </section>
+  <nav class="home-tiles" id="homeShortcuts" aria-label="Kısayollar">
+    <a class="home-tile" href="#/roadmap" data-roadmap-view="plan"><b>Çalışma planım</b><small>Konuları haftalara böl</small></a>
+    <a class="home-tile" href="#/defter"><b>Çalışma Defteri</b><small>Not yaz, işaretle, kart yap</small></a>
+    <a class="home-tile" href="#/catalog"><b>Okulum ve bölümüm</b><small>Üniversite ve bölümleri incele</small></a>
+    <a class="home-tile" href="#/tools"><b>Ders araçları</b><small>Sayaç, görevler, not ortalaması</small></a>
+  </nav>
 </section>
 
 <section class="page-view" data-route="discover" id="pageDiscover">
@@ -57,13 +73,14 @@
       <div class="panel-head"><div><span class="eyebrow">Daralt</span><h3>Akıllı filtreler</h3></div><button class="text-btn" id="resetFilters">Temizle</button></div>
       <label>Bölüm / program<input id="departmentSelect" list="departmentOptions" placeholder="Bölüm veya program ara…"><datalist id="departmentOptions"></datalist></label>
       <label>Sınıf<select id="yearSelect"><option value="all">Tümü</option><option value="1">1. sınıf</option><option value="2">2. sınıf</option><option value="3">3. sınıf</option><option value="4">4. sınıf</option></select></label>
-      <label>Konu<select id="topicSelect"><option value="all">Tümü</option><option>Veri Yapıları</option><option>Makro Ekonomi</option><option>İnternet Hukuku</option><option>Anatomi</option><option>Devre Analizi</option><option>İstatistik</option></select></label>
+      <label>Konu<select id="topicSelect"><option value="all">Tümü</option></select></label>
       <label>İçerik<select id="typeSelect"><option value="all">Tümü</option><option>Ders Notu</option><option>Sınav Hazırlık</option><option>Özet</option><option>Slayt</option></select></label>
       <label>Kaynak türü<select id="authoritySelect"><option value="all">Hepsi</option><option value="official">Resmî kurum</option><option value="verified_external">Doğrulanmış dış kaynak</option></select></label>
       <div class="filter-note"><b>Güven modeli</b><p><strong>Resmî</strong> = kurumun kendi yayını. <strong>Doğrulanmış dış kaynak</strong> = güvenilir eğitim kurumu/platformu. <strong>Öğrenci</strong> = topluluk içeriği.</p></div>
     </aside>
     <section class="panel results-panel">
-      <div class="results-head"><div><span class="eyebrow" id="resultEyebrow">Kütüphane</span><h3 id="resultTitle">Öne çıkan kaynaklar</h3></div><select id="sortSelect"><option value="popular">En erişilebilir</option><option value="newest">En yeni</option><option value="rating">En yüksek puan</option></select></div>
+      <div class="results-head"><div><span class="eyebrow" id="resultEyebrow">Kütüphane</span><h3 id="resultTitle">Öne çıkan kaynaklar</h3></div><select id="sortSelect"><option value="popular">Öne çıkanlar</option><option value="newest">En yeni</option><option value="rating">En yüksek puan</option></select></div>
+      <input id="discoverSearch" class="discover-search" type="search" autocomplete="off" placeholder="Kaynaklarda ara" aria-label="Keşfet içinde ara">
       <div id="resultsGrid" class="results-grid"></div>
       <div id="resultsLoading" class="loading">Kaynaklar yükleniyor…</div>
     </section>
@@ -72,7 +89,7 @@
 
 <section class="page-view" data-route="catalog" id="pageCatalog">
   <section class="panel catalog-panel">
-    <div class="section-head"><div><span class="eyebrow">Türkiye kataloğu</span><h2>Üniversite, bölüm ve programları ayrı ayrı incele.</h2><p>YÖK Atlas 2025 tabanlı açık veri görünümünü sonuçları kesmeden sayfalı ve düzey bazlı sunuyoruz. Lisans ve ön lisans mevcut veri setinde; yüksek lisans, doktora ve lise alanları ayrı kaynak katmanlarına hazırlanıyor.</p></div></div>
+    <div class="section-head"><div><span class="eyebrow">Türkiye kataloğu</span><h2>Üniversite, bölüm ve programları ayrı ayrı incele.</h2><p>YÖK Atlas 2025 açık verisine göre lisans ve ön lisans programları. Bir üniversiteye dokunup bölümlerini gör.</p></div></div>
     <div class="catalog-stats">
       <div><span>Üniversite / kurum</span><strong id="catalogUniversityCount">—</strong></div>
       <div><span>Program türü</span><strong id="catalogProgramCount">—</strong></div>
@@ -137,7 +154,7 @@
 
 <section class="page-view" data-route="community" id="pageCommunity">
   <section class="panel community-panel"><div class="section-head"><div><span class="eyebrow">Topluluk</span><h2>Notunu paylaş, başkasının önünü aç.</h2><p>Dosya yüklemeleri bölüm, sınıf, konu ve üniversite bilgileriyle sınıflandırılır; böylece arkadaşların doğrudan kendi alanlarına ulaşabilir.</p></div><button class="primary-btn" id="shareBtn2">＋ Kaynak paylaş</button></div></section>
-  <section class="panel community-info"><div><b>Notora kuralı</b><span>Öğrenci kaynağı, resmî kaynakla aynı güven seviyesinde gösterilmez.</span></div><div><b>Dosya akışı</b><span>PDF, Word, PowerPoint ve TXT kaynakları uygulamanın not kütüphanesine eklenir.</span></div><div><b>Paylaşım bağlantısı</b><span>Filtrelenmiş bölüm/sınıf görünümünü tek tıkla arkadaşına gönderebilirsin.</span></div></section>
+  <section class="panel community-info"><div><b>Notora kuralı</b><span>Öğrenci kaynağı, resmî kaynakla aynı güven seviyesinde gösterilmez.</span></div><div><b>Dosya akışı</b><span>PDF, Word, PowerPoint ve TXT kaynakları uygulamanın not kütüphanesine eklenir.</span></div></section>
 </section>
 
 <section class="page-view" data-route="profile" id="pageProfile">
@@ -151,7 +168,6 @@
           <label>Sınıf / seviye<select id="prefYear"><option value="">Belirtmek istemiyorum</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
           <label>Hedef<input id="prefGoal" placeholder="Örn. GANO 3.20 / YKS / ALES / staj"></label>
           <label>Günlük çalışma süresi<select id="prefDailyMinutes"><option value="25">25 dk</option><option value="50">50 dk</option><option value="90">90 dk</option><option value="120">120 dk</option><option value="180">180 dk+</option></select></label>
-          <label>Görünüm<select id="prefTheme"><option value="system">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label>
         </div>
         <button class="primary-btn" type="submit">Tercihleri kaydet</button>
         <span class="form-status" id="preferencesStatus"></span>
@@ -169,7 +185,7 @@
 <div class="modal hidden" id="readerModal"><div class="modal-backdrop" data-close></div><div class="modal-card wide reader-card"><button class="modal-close" data-close>×</button><span class="eyebrow">Notora içi görüntüleme</span><h3 id="readerTitle">Kaynak</h3><p id="readerMeta" class="modal-sub"></p><iframe id="readerFrame" title="Not görüntüleyici"></iframe><div id="readerFallback" class="reader-fallback hidden"></div></div></div>
 <div class="modal hidden" id="topicModal"><div class="modal-backdrop" data-close></div><div class="modal-card wide topic-card"><button class="modal-close" data-close>×</button><span class="eyebrow" id="topicMeta"></span><h3 id="topicTitle"></h3><div id="topicBody"></div><div class="topic-actions"><button class="primary-btn" id="topicDone" type="button"></button><button class="secondary-btn" id="topicSave" type="button">Defterime ekle</button></div></div></div>
 <div class="toast" id="toast" aria-live="polite"></div>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 <script src="study-room.js?v=11"></script>
-<script src="roadmap.js?v=1"></script>
+<script src="roadmap.js?v=2"></script><script src="search.js?v=1"></script><script src="mascots.js?v=1"></script>
 </body></html>

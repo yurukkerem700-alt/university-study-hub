@@ -1,0 +1,43 @@
+/* Yol Haritası: genel bakış ve çalışma planı */
+#pageRoadmap [hidden]{display:none!important}
+.rm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.rm-tab{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-soft);font:700 14px inherit;font-family:inherit;cursor:pointer}
+.rm-tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+#rmRoot{margin-top:16px;font-size:14px;min-width:0}
+.rm-summary{display:grid;gap:6px;padding:16px;border-radius:16px;background:var(--brand-soft);color:#17221e}
+.rm-summary b{font-size:17px}
+#rmRoot progress{width:100%;height:10px;accent-color:var(--brand)}
+.rm-muted{color:var(--muted);line-height:1.5;margin:10px 0}
+.rm-year{margin-top:20px}
+.rm-year h3,.rm-semester h4,.rm-week h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 8px}
+.rm-year h3{font-size:19px}
+.rm-year h3 span,.rm-semester h4 span,.rm-week h4 span{color:var(--muted);font-size:13px;font-weight:600}
+.rm-semesters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rm-semester,.rm-week{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);min-width:0}
+#rmRoot ul{list-style:none;margin:8px 0 0;padding:0}
+.rm-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.rm-item input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brand);cursor:pointer}
+.rm-open{flex:1;min-width:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.45;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.rm-open:hover{color:var(--brand)}
+.rm-open small{display:block;color:var(--muted);font-size:12px}
+.rm-item.done .rm-open{color:var(--muted);text-decoration:line-through}
+.rm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;margin-bottom:14px}
+.rm-form label{display:grid;gap:5px;font-weight:700;min-width:0}
+.rm-form input:not([type=checkbox]),.rm-form select{width:100%;box-sizing:border-box;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+.rm-form .rm-check{display:flex;gap:8px;align-items:center;padding:10px 0;font-weight:600}
+.rm-form .primary-btn,.rm-actions button{font-size:14px}
+.rm-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.rm-weeks{display:grid;gap:10px}
+.rm-week.current{border:2px solid var(--brand);background:var(--brand-soft);color:#17221e}
+.rm-week.current .rm-open{color:#17221e}
+.rm-week.late{border-color:var(--amber)}
+.rm-week h4 em{margin-left:auto;padding:2px 8px;border-radius:999px;background:var(--lime);color:#17221e;font-size:12px;font-style:normal}
+.rm-week.late h4 em{background:var(--amber)}
+@media(max-width:700px){.rm-semesters{grid-template-columns:1fr}.rm-tab{flex:1 1 auto}}
+#rmPrint{display:none}
+@media print{
+  body.rm-printing>*:not(#rmPrint){display:none!important}
+  body.rm-printing{background:#fff!important}
+  body.rm-printing::before,body.rm-printing::after{display:none!important}
+  body.rm-printing #rmPrint{display:block;margin:0;color:#000;font:12pt/1.5 sans-serif;white-space:pre-wrap}
+}
