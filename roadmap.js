@@ -405,7 +405,7 @@ function setDone(id, value) {
 async function topicSources(item) {
   const domain = item.domain || currentPath().domain;
   const math = /matematik|kalkülüs|cebir/i.test(item.subject);
-  const { data } = await db.from("knowledge_resources").select("*").eq("domain", math ? "Matematik" : domain).limit(3);
+  const { data } = await db.from("knowledge_resources").select("*").eq("domain", math ? "Matematik" : domain.includes("Bilgisayar") ? "Bilgisayar" : domain).limit(3);
   const term = encodeURIComponent(item.topic);
   const links = (data || []).map((r) => [r.title, r.source_url]);
   links.push(["DergiPark'ta bu konuyu ara (Türkçe akademik makale)", "https://dergipark.org.tr/tr/search?q=" + term]);
